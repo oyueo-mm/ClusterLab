@@ -7,6 +7,16 @@ import { correlationEngines } from "./correlation";
 import { mixtureEngines } from "./mixture";
 import { neuralEngines } from "./neural";
 import { deepEngines } from "./deep";
+import { partitionEngines } from "./partition";
+import { fuzzyEngines } from "./fuzzy";
+import { coclusteringEngines } from "./coclustering";
+import { modesEngines } from "./modes";
+import { linkageEngines } from "./linkage";
+import { communityEngines } from "./community";
+import { subspaceEngines } from "./subspace";
+import { recordsEngines } from "./records";
+import { consensusEngines } from "./consensus";
+import { latentEngines } from "./latent";
 export const moreEngines = {
   ...centroidEngines,
   ...densityEngines,
@@ -17,4 +27,14 @@ export const moreEngines = {
   ...mixtureEngines,
   ...neuralEngines,
   ...deepEngines,
+  ...partitionEngines,
+  ...fuzzyEngines,
+  ...coclusteringEngines,
+  ...modesEngines,
+  ...linkageEngines,
+  ...communityEngines,
+  ...subspaceEngines,
+  ...recordsEngines,
+  ...consensusEngines,
+  ...latentEngines,
 };

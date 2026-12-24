@@ -1,3 +1,13 @@
+import { partitionIds } from "./partition/ids";
+import { fuzzyIds } from "./fuzzy/ids";
+import { coclusteringIds } from "./coclustering/ids";
+import { modesIds } from "./modes/ids";
+import { linkageIds } from "./linkage/ids";
+import { communityIds } from "./community/ids";
+import { subspaceIds } from "./subspace/ids";
+import { recordsIds } from "./records/ids";
+import { consensusIds } from "./consensus/ids";
+import { latentIds } from "./latent/ids";
 /** The second volume of the encyclopedia, grouped by the module that implements it. */
 export const moreIds = {
   centroid: [
@@ -78,6 +88,16 @@ export const moreIds = {
     "DipDECK",
     "DeepECT",
   ],
+  partition: partitionIds,
+  fuzzy: fuzzyIds,
+  coclustering: coclusteringIds,
+  modes: modesIds,
+  linkage: linkageIds,
+  community: communityIds,
+  subspace: subspaceIds,
+  records: recordsIds,
+  consensus: consensusIds,
+  latent: latentIds,
 } as const;
 export type MoreGroup = keyof typeof moreIds;
 export type MoreId<G extends MoreGroup = MoreGroup> =

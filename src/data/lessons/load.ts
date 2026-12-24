@@ -14,6 +14,17 @@ const families: Record<MoreGroup, () => Promise<Record<string, Lesson>>> = {
   mixture: () => import("./more/mixture").then((m) => m.mixtureLessons),
   neural: () => import("./more/neural").then((m) => m.neuralLessons),
   deep: () => import("./more/deep").then((m) => m.deepLessons),
+  partition: () => import("./more/partition").then((m) => m.partitionLessons),
+  fuzzy: () => import("./more/fuzzy").then((m) => m.fuzzyLessons),
+  coclustering: () =>
+    import("./more/coclustering").then((m) => m.coclusteringLessons),
+  modes: () => import("./more/modes").then((m) => m.modesLessons),
+  linkage: () => import("./more/linkage").then((m) => m.linkageLessons),
+  community: () => import("./more/community").then((m) => m.communityLessons),
+  subspace: () => import("./more/subspace").then((m) => m.subspaceLessons),
+  records: () => import("./more/records").then((m) => m.recordsLessons),
+  consensus: () => import("./more/consensus").then((m) => m.consensusLessons),
+  latent: () => import("./more/latent").then((m) => m.latentLessons),
 };
 const familyOf = (algorithm: string) =>
   (Object.keys(moreIds) as MoreGroup[]).find((group) =>

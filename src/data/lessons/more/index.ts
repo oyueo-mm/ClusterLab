@@ -7,6 +7,16 @@ import { correlationLessons } from "./correlation";
 import { mixtureLessons } from "./mixture";
 import { neuralLessons } from "./neural";
 import { deepLessons } from "./deep";
+import { partitionLessons } from "./partition";
+import { fuzzyLessons } from "./fuzzy";
+import { coclusteringLessons } from "./coclustering";
+import { modesLessons } from "./modes";
+import { linkageLessons } from "./linkage";
+import { communityLessons } from "./community";
+import { subspaceLessons } from "./subspace";
+import { recordsLessons } from "./records";
+import { consensusLessons } from "./consensus";
+import { latentLessons } from "./latent";
 export const moreLessons = {
   ...centroidLessons,
   ...densityLessons,
@@ -17,4 +27,14 @@ export const moreLessons = {
   ...mixtureLessons,
   ...neuralLessons,
   ...deepLessons,
+  ...partitionLessons,
+  ...fuzzyLessons,
+  ...coclusteringLessons,
+  ...modesLessons,
+  ...linkageLessons,
+  ...communityLessons,
+  ...subspaceLessons,
+  ...recordsLessons,
+  ...consensusLessons,
+  ...latentLessons,
 };

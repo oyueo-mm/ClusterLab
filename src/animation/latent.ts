@@ -4,7 +4,10 @@ import type { Algorithm } from "../engine/types";
 
 /** Methods whose clusters live in a space they learn, not in the given columns. */
 export const learnsSpace = (algorithm: Algorithm) =>
-  isMore(algorithm) && (moreIds.deep as readonly string[]).includes(algorithm);
+  isMore(algorithm) &&
+  ([...moreIds.deep, ...moreIds.latent] as readonly string[]).includes(
+    algorithm,
+  );
 
 export interface LatentFrame {
   points: Point[];
