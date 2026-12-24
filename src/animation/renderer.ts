@@ -638,7 +638,7 @@ export function draw(
             .join("")
         );
       };
-      a = from.responsibilities[i] ? mix(from.responsibilities[i]) : a;
+      a = from.responsibilities[i]?.length ? mix(from.responsibilities[i]) : a;
       b = mix(to.responsibilities[i]);
       shade = e;
     }
@@ -767,7 +767,7 @@ export function draw(
     ctx.fill();
     ctx.stroke();
     if (
-      !neuron &&
+      !networkNeuron &&
       !options.minimal &&
       (options.algorithm !== "Mean Shift" ||
         c.id === to.activeCenter ||

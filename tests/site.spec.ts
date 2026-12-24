@@ -71,9 +71,7 @@ test("all algorithms run to completion in actual Workers with dedicated analyses
       .selectOption(
         name === "LVQ" ? "labeled" : name === "ROCK" ? "categorical" : "tiny",
       );
-    await expect(page.locator(".status")).toHaveText("준비됨", {
-      timeout: 30000,
-    });
+    await ready(page, { timeout: 30000 });
     await expect(page.locator(".error")).toHaveCount(0);
     await expect(page.locator(".lab-page canvas")).toHaveAttribute(
       "aria-label",

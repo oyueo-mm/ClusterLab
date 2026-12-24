@@ -25,9 +25,28 @@ function membership(weights: number[] | undefined, label: number) {
   );
   return `rgb(${rgb.map(Math.round).join(",")})`;
 }
-export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
+export function previewPainter(
+  canvas: HTMLCanvasElement,
+  data: Dataset,
+  /** Final labels: records of one cluster are drawn as neighbouring rows. */
+  result?: number[],
+) {
   const ctx = canvas.getContext("2d")!;
   const points = displayPoints(data);
+  const shelf =
+    data.kind === "categorical"
+      ? data.values
+          .map((_, i) => i)
+          .sort((a, b) => (result?.[a] ?? 0) - (result?.[b] ?? 0) || a - b)
+      : [];
+  const place: number[] = [];
+  shelf.forEach((row, at) => (place[row] = at));
+  const shades =
+    data.kind === "categorical"
+      ? data.values[0].map((_, j) => [
+          ...new Set(data.values.map((row) => row[j])),
+        ])
+      : [];
   const rows = data.kind === "numeric" ? data.values : undefined;
   const axes = [0, Math.min(1, (rows?.[0].length ?? 2) - 1)];
   const lows = axes.map((axis) =>
@@ -131,7 +150,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
           ctx.globalAlpha =
             typeof v === "number"
               ? 0.15 + (0.85 * Math.abs(v)) / max
-              : 0.4 + (String(v).endsWith("0") ? 0.2 : 0.6);
+              : 1 - (0.75 * shades[j].indexOf(v)) / shades[j].length;
           if (
             frame.selectedRows?.includes(i) &&
             frame.selectedColumns?.includes(j)
@@ -141,7 +160,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
           }
           ctx.fillRect(
             12 + (j * 276) / cols,
-            10 + (i * 128) / rows.length,
+            10 + ((place[i] ?? i) * 128) / rows.length,
             Math.max(1, 276 / cols - 1),
             Math.max(1, 128 / rows.length - 0.5),
           );
@@ -359,34 +378,6 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
             true,
           ),
         );
-      }
-      if (frame.hierarchy?.length) {
-        // Small hierarchy inset uses actual parent relations and cluster sizes.
-        const nodes = frame.hierarchy;
-        const height = Math.max(
-          1e-9,
-          ...nodes.map((n) => (Number.isFinite(n.height) ? n.height : 0)),
-        );
-        const pos = (i: number) => ({
-          x: 0.73 + (0.24 * i) / Math.max(1, nodes.length - 1),
-          y:
-            0.72 +
-            0.23 *
-              Math.min(
-                1,
-                (Number.isFinite(nodes[i].height) ? nodes[i].height : height) /
-                  height,
-              ),
-        });
-        nodes.forEach((n, i) => {
-          const parent = nodes.findIndex((p) => p.id === n.parent);
-          if (parent >= 0) line(pos(i), pos(parent), field.warn);
-          dot(
-            pos(i),
-            Math.min(4, 1 + Math.sqrt(n.size) / 3),
-            n.selected ? field.alert : field.signal,
-          );
-        });
       }
     }
     if (frame.panel) {

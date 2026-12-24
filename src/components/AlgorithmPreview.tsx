@@ -59,7 +59,11 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
   }, [algorithm, visible, clip, error]);
   useEffect(() => {
     if (!visible || !data) return;
-    const draw = previewPainter(canvas.current!, data);
+    const draw = previewPainter(
+      canvas.current!,
+      data,
+      clip?.frames.at(-1)?.labels,
+    );
     // Merging methods renumber their groups; keep each region one colour throughout.
     const recorded = clip?.frames.map((f) => f.labels);
     const shown =

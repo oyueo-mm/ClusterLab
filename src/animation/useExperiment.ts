@@ -3,10 +3,13 @@ import type { Algorithm, Point, Params, Trace } from "../engine/types";
 import { advance } from "../engine/trace";
 import { tracePace } from "./pace";
 import type { Dataset } from "../engine/dataset";
-/** Set when someone picks an algorithm: they asked to see it run, so it does. */
+/**
+ * Set when someone picks an algorithm: they asked to see it run, so it does.
+ * Opening one particular step instead means standing still on that step.
+ */
 let arriving = false;
-export const playOnArrival = () => {
-  arriving = true;
+export const playOnArrival = (play = true) => {
+  arriving = play;
 };
 /** Edited points keep most of their objects; a different dataset shares none. */
 const sameData = (before: Point[], after: Point[]) => {

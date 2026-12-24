@@ -1,5 +1,5 @@
 import { algorithms } from "../src/engine/types";
-import { chooseAlgorithm, openSettings } from "./workspace-helpers";
+import { chooseAlgorithm, openSettings, ready } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 type Audit = {
   requests: { algorithm: string; points: string }[];
@@ -158,7 +158,7 @@ test("four-item navigation, thumb-zone tabs and dynamic parameters", async ({
   await expect(page.getByRole("alert")).toContainText("Bandwidth");
   await openSettings(page);
   await panel.getByLabel("Bandwidth", { exact: true }).fill("0.2");
-  await expect(page.locator(".status")).toHaveText("준비됨");
+  await ready(page);
   await expect(page.locator(".error")).toHaveCount(0);
   if (info.project.name === "mobile")
     await page.getByLabel("설정 닫기").click();

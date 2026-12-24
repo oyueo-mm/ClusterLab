@@ -890,6 +890,7 @@ export default function App() {
                       input,
                     ) => {
                       changeAlgorithm(a);
+                      playOnArrival(!event);
                       if (input) {
                         setStructuredRequest({
                           algorithm: a,
@@ -1254,6 +1255,7 @@ export default function App() {
                 onSelect={setGuideAlgorithm}
                 onExperiment={(a, presetId, event, experimentParams, input) => {
                   changeAlgorithm(a);
+                  playOnArrival(!event);
                   if (input) {
                     setStructuredRequest({
                       algorithm: a,

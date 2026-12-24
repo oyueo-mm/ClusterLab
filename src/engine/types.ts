@@ -494,8 +494,7 @@ export function algorithmDefaults(algorithm: Algorithm): Params {
   };
 }
 export const isPrototypeAlgorithm = (algorithm: Algorithm) =>
-  ["SOM", "Neural Gas", "Growing Neural Gas"].includes(algorithm) ||
-  (isMore(algorithm) && !!moreSpecs[algorithm].neurons);
+  ["SOM", "Neural Gas", "Growing Neural Gas"].includes(algorithm);
 export const supportsEuclideanSilhouette = (algorithm: Algorithm) =>
   !isPrototypeAlgorithm(algorithm) &&
   !(isMore(algorithm) && moreSpecs[algorithm].silhouette === false) &&
