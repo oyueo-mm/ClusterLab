@@ -1,9 +1,13 @@
+import { lazy, Suspense } from "react";
 import type { Algorithm, Point, State, TreeNode } from "../engine/types";
 import { palette } from "../animation/renderer";
 import { distance } from "../engine/math";
 import { ease } from "../engine/trace";
 import { isMore } from "../engine/more/ids";
-import { AlgorithmAnalysis } from "./AlgorithmAnalysis";
+/** Twelve kinds of panels; most visits never open one. */
+const AlgorithmAnalysis = lazy(() =>
+  import("./AlgorithmAnalysis").then((m) => ({ default: m.AlgorithmAnalysis })),
+);
 function Spark({ values, label }: { values: number[]; label: string }) {
   const finite = values.filter(Number.isFinite),
     lo = Math.min(0, ...finite),
@@ -165,7 +169,9 @@ export function Analysis({
 }) {
   return (
     <div className="analysis-content">
-      <AlgorithmAnalysis state={state} next={next} progress={progress} />
+      <Suspense fallback={null}>
+        <AlgorithmAnalysis state={state} next={next} progress={progress} />
+      </Suspense>
       {algorithm === "Fuzzy C-Means" && state.responsibilities.length > 0 && (
         <div className="chart">
           <h3>퍼지 소속도 U · 확률 아님</h3>

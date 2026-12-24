@@ -10,7 +10,7 @@ const fromSpecs = <T>(pick: (id: (typeof moreAlgorithms)[number]) => T) =>
 import type { Dataset } from "./dataset";
 import type { Recorder } from "./trace";
 import type { ExperimentPreset } from "../data/structuredPresets";
-import { algorithmDetails, type AlgorithmDetail } from "./algorithmDetails";
+import { metadata } from "../data/metadata";
 import { fields } from "./parameters";
 import { algorithmFamilies } from "../data/algorithmFamilies";
 export type Engine = (
@@ -295,7 +295,6 @@ function moreEntry(id: (typeof moreAlgorithms)[number]) {
       hierarchical: !!spec.hierarchical,
       overlap: !!spec.overlap,
     },
-    details: spec.detail,
     parameters: spec.fields,
     defaults: algorithmDefaults(id),
     unassignedLabel: spec.unassignedLabel ?? "노이즈",
@@ -305,9 +304,7 @@ function moreEntry(id: (typeof moreAlgorithms)[number]) {
     backend: "typescript-worker",
     parallelism: "independent-jobs",
     implementation: "implemented",
-    validation: spec.detail.validation,
-    limitations: spec.detail.limitations,
-    references: spec.detail.references,
+    validation: metadata[id].validation,
     load: spec.load,
   };
 }
@@ -454,7 +451,6 @@ export const registry = Object.fromEntries(
             "Clique Percolation",
           ].includes(id),
         },
-        details: algorithmDetails[id],
         parameters: fields[id],
         defaults: algorithmDefaults(id),
         unassignedLabel: ["BSAS", "MBSAS", "TTSAS"].includes(id)
@@ -516,27 +512,7 @@ export const registry = Object.fromEntries(
         backend: "typescript-worker",
         parallelism: "independent-jobs",
         implementation: "implemented",
-        validation:
-          algorithmDetails[id]?.validation ??
-          (id === "Fuzzy C-Means" || id === "Bisecting K-Means"
-            ? "analytical-tests"
-            : "v0.6-regression"),
-        limitations:
-          "2D engine; resource preflight and bounded detailed trace. No automatic approximation.",
-        references:
-          id === "Fuzzy C-Means"
-            ? ["https://doi.org/10.1016/0098-3004(84)90020-7"]
-            : id === "Bisecting K-Means"
-              ? [
-                  "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.BisectingKMeans.html",
-                ]
-              : [],
-        ...(algorithmDetails[id]
-          ? {
-              references: algorithmDetails[id]!.references,
-              limitations: algorithmDetails[id]!.limitations,
-            }
-          : {}),
+        validation: metadata[id].validation,
         load: loaders[id],
       },
     ];
@@ -550,7 +526,6 @@ export const registry = Object.fromEntries(
       hierarchical: boolean;
       overlap: boolean;
     };
-    details?: AlgorithmDetail;
     id: Algorithm;
     name: string;
     koreanName: string;
@@ -568,8 +543,6 @@ export const registry = Object.fromEntries(
     parallelism: string;
     implementation: string;
     validation: string;
-    limitations: string;
-    references: string[];
     load: () => Promise<Engine>;
   }
 >;

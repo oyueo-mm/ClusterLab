@@ -1,20 +1,14 @@
 /** Regenerate the light catalog text: npx vite-node scripts/catalog-metadata.ts */
 import { writeFileSync } from "node:fs";
+import { format } from "prettier";
 import { algorithms } from "../src/engine/types";
-import { lessons } from "../src/data/lessons";
+import { catalogEntry } from "./catalogEntry";
 writeFileSync(
   "src/data/catalogMetadata.json",
-  JSON.stringify(
-    Object.fromEntries(
-      algorithms.map((id) => [
-        id,
-        {
-          summary: lessons[id].purpose,
-          related: lessons[id].comparison.map((item) => item.other),
-        },
-      ]),
+  await format(
+    JSON.stringify(
+      Object.fromEntries(algorithms.map((id) => [id, catalogEntry(id)])),
     ),
-    null,
-    2,
-  ) + "\n",
+    { parser: "json" },
+  ),
 );

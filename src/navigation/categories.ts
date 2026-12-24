@@ -1,5 +1,5 @@
 import { algorithms, type Algorithm } from "../engine/types";
-import candidates from "../data/candidates.json";
+import { metadata } from "../data/metadata";
 
 export const categories = [
   {
@@ -49,47 +49,9 @@ export const categories = [
   },
 ] as const;
 export type CategoryId = (typeof categories)[number]["id"];
-// Use the master taxonomy for candidates; the original 13 have explicit assignments.
-const masterCategory: Record<string, CategoryId> = {
-  A: "centroid",
-  B: "fuzzy",
-  C: "density",
-  D: "hierarchy",
-  E: "graph",
-  F: "subspace",
-  G: "mixture",
-  H: "neural",
-  I: "special",
-};
-const original: Partial<Record<Algorithm, CategoryId>> = {
-  "K-Means": "centroid",
-  PAM: "centroid",
-  DBSCAN: "density",
-  HDBSCAN: "density",
-  OPTICS: "density",
-  "Mean Shift": "density",
-  AGNES: "hierarchy",
-  DIANA: "hierarchy",
-  BIRCH: "hierarchy",
-  ROCK: "hierarchy",
-  GMM: "mixture",
-  SOM: "neural",
-  LVQ: "neural",
-};
-const byName = new Map(
-  candidates.flatMap((c) => [
-    [c.name, c],
-    ...(c.engine ? ([[c.engine, c]] as const) : []),
-  ]),
-);
-export function categoryOf(name: string): CategoryId {
-  const candidate = byName.get(name);
-  return (
-    original[name as Algorithm] ??
-    masterCategory[candidate?.family[0] ?? ""] ??
-    "special"
-  );
-}
+/** Written by scripts/catalog-metadata.ts, so the page does not carry the research records. */
+export const categoryOf = (name: string): CategoryId =>
+  metadata[name as Algorithm]?.category ?? "special";
 /** Every algorithm in shelf order, for turning the pages one by one. */
 export const shelfOrder: Algorithm[] = categories.flatMap((c) =>
   algorithms.filter((a) => categoryOf(a) === c.id),
