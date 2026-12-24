@@ -58,9 +58,24 @@ test("real bundled display/UI fonts, forest tokens and aligned responsive layout
   expect(result.displayLoaded && result.uiLoaded).toBe(true);
   expect(fonts.some((u) => u.includes("BlackHanSans-title.ttf"))).toBe(true);
   expect(fonts.some((u) => u.includes("PretendardVariable.woff2"))).toBe(true);
-  expect(result.primary.toLowerCase()).toBe("#34564d");
-  expect(result.color).toBe("rgb(52, 86, 77)");
-  expect(result.subtitleColor).toBe("rgb(17, 23, 21)");
+  // The bundled display face must actually contain the title's Latin glyphs:
+  // a missing glyph falls back silently and measures the same as the fallback.
+  expect(
+    await page.evaluate(() => {
+      const ctx = document.createElement("canvas").getContext("2d")!;
+      const width = (font: string) => {
+        ctx.font = font;
+        return ctx.measureText("ClusterLab").width;
+      };
+      return (
+        width('400 80px "Black Han Sans", monospace') !==
+        width("400 80px monospace")
+      );
+    }),
+  ).toBe(true);
+  expect(result.primary.toLowerCase()).toBe("#17392d");
+  expect(result.color).toBe("rgb(255, 255, 255)");
+  expect(result.subtitleColor).toBe("rgb(191, 240, 214)");
   expect(result.titleSize).toBeGreaterThan(result.subtitleSize);
   expect(result.topDiff).toBeLessThan(1);
   expect(result.heightDiff).toBeLessThan(1);
@@ -69,14 +84,14 @@ test("real bundled display/UI fonts, forest tokens and aligned responsive layout
   expect(result.sections).toEqual(["H1", "P", "DIV"]);
   await expect(page.getByText("클러스터링을 이해하는 공간")).toHaveCount(0);
   expect(palette).toEqual([
-    "#61ad95",
-    "#db8ca9",
-    "#a491cf",
-    "#709ed0",
-    "#dbab65",
-    "#74b9bb",
-    "#bd9982",
-    "#a9b66c",
+    "#25a37e",
+    "#cc7200",
+    "#1d8ef5",
+    "#b924a1",
+    "#724de7",
+    "#f33968",
+    "#da60e6",
+    "#177820",
   ]);
   await page.screenshot({
     path: `test-results/design-${info.project.name}.png`,

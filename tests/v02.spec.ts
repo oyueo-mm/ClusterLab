@@ -121,7 +121,7 @@ test("four real home Workers share exactly the same source data and stop when no
     "Mean Shift 데이터 및 실제 연산 시각화",
   );
 });
-test("simplified chrome, white surfaces, mobile menu and dynamic parameters", async ({
+test("simplified chrome, forest navigation, mobile menu and dynamic parameters", async ({
   page,
 }, info) => {
   await page.goto("");
@@ -141,7 +141,7 @@ test("simplified chrome, white surfaces, mobile menu and dynamic parameters", as
     await page
       .locator(".sidebar")
       .evaluate((n) => getComputedStyle(n).backgroundColor),
-  ).toBe("rgb(255, 255, 255)");
+  ).toBe("rgb(13, 31, 25)");
   if (info.project.name === "mobile") {
     await page.getByLabel("메뉴 열기").click();
     await page

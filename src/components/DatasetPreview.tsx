@@ -1,5 +1,5 @@
 import { displayPoints, type Dataset } from "../engine/dataset";
-import { palette } from "../animation/renderer";
+import { palette, field } from "../animation/renderer";
 import type { Center } from "../engine/types";
 import type { Bicluster } from "../engine/matrixTypes";
 export function DatasetPreview({
@@ -18,9 +18,11 @@ export function DatasetPreview({
   const color = (i: number) =>
     labels
       ? labels[i] < 0
-        ? "#a3ada7"
+        ? labels[i] === -1
+          ? field.noise
+          : field.unassigned
         : palette[labels[i] % palette.length]
-      : "#57856a";
+      : field.unassigned;
   const points = ["matrix", "timeseries", "categorical"].includes(data.kind)
     ? []
     : displayPoints(data);
@@ -143,7 +145,7 @@ export function DatasetPreview({
                 y1={140 - a.y * 130}
                 x2={10 + b.x * 280}
                 y2={140 - b.y * 130}
-                stroke="#a5b9ac"
+                stroke={field.edge}
                 strokeWidth=".8"
               />
             );

@@ -96,7 +96,6 @@ export default function Catalog({
   );
   return (
     <div className="catalog-page">
-      <p className="eyebrow">ALGORITHM ENCYCLOPEDIA</p>
       <h1>알고리즘 도감</h1>
       <p>
         실행 가능 {Object.keys(registry).length}개 · 신규 후보{" "}

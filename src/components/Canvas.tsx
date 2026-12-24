@@ -5,6 +5,29 @@ import { stateAt } from "../engine/trace";
 import { draw, unproject, type View } from "../animation/renderer";
 import { PointStroke } from "../editor/stroke";
 import { TypicalityInspector } from "./TypicalityInspector";
+/** Home plates are not zoomable, so frame the data instead of the unit square. */
+function fitView(points: Point[], w: number, h: number): View {
+  const xs = points.map((p) => p.x),
+    ys = points.map((p) => p.y),
+    left = Math.min(...xs),
+    right = Math.max(...xs),
+    bottom = Math.min(...ys),
+    top = Math.max(...ys),
+    base = Math.min(w - 70, h - 60),
+    zoom = Math.max(
+      0.5,
+      Math.min(
+        2,
+        (w - 104) / Math.max(0.1, right - left) / base,
+        (h - 104) / Math.max(0.1, top - bottom) / base,
+      ),
+    );
+  return {
+    zoom,
+    panX: base * zoom * (0.5 - (left + right) / 2),
+    panY: base * zoom * ((bottom + top) / 2 - 0.5),
+  };
+}
 interface Gesture {
   mode:
     | "moving-point"
@@ -116,6 +139,7 @@ export function Canvas(props: Props) {
       from: ReturnType<typeof emptyState>;
       to: ReturnType<typeof emptyState>;
     } | null = null;
+    let fitted: { points: Point[]; w: number; h: number } | null = null;
     const observer = new ResizeObserver((entries) => {
       const rect = entries[0].contentRect;
       if (w && (w !== rect.width || h !== rect.height)) cancelInput();
@@ -159,6 +183,14 @@ export function Canvas(props: Props) {
               },
           to = p.trace ? stateAt(p.trace, index + 1) : from;
         cache = { trace: p.trace, points, index, from, to };
+      }
+      if (
+        p.minimal &&
+        points.length &&
+        (fitted?.points !== points || fitted.w !== w || fitted.h !== h)
+      ) {
+        fitted = { points, w, h };
+        view.current = fitView(points, w, h);
       }
       const ctx = canvas.getContext("2d")!;
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
@@ -457,7 +489,7 @@ export function Canvas(props: Props) {
         )}
       {!props.minimal && (
         <div className="canvas-corner">
-          <span className="live-dot" /> CANVAS 2D <span>{fps} FPS</span>
+          <span className="live-dot" /> {fps} FPS
         </div>
       )}
       {!props.minimal && (

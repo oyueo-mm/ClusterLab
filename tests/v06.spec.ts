@@ -642,13 +642,13 @@ test("larger home typography and editor toolbar fit requested viewport widths", 
     "Explicit viewport matrix; mobile behavior is covered separately.",
   );
   const sizes = [
-    [1920, 96, 30, 12],
-    [1440, 86.4, 27.36, 12],
-    [1024, 61.44, 24, 12],
-    [800, 48, 24, 12],
-    [768, 48, 24, 12],
-    [390, 54.6, 21.84, 12],
-    [320, 48, 20, 12],
+    [1920, 104, 30, 14],
+    [1440, 80.64, 27.36, 14],
+    [1024, 57.34, 24, 14],
+    [800, 48, 24, 14],
+    [768, 48, 24, 14],
+    [390, 54.6, 21.84, 14],
+    [320, 48, 20, 14],
   ];
   for (const [width, title, subtitle, button] of sizes) {
     await page.setViewportSize({ width, height: 900 });

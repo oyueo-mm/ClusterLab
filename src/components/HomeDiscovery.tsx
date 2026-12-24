@@ -6,6 +6,7 @@ import {
 } from "../navigation/categories";
 import { labHref } from "../router";
 import { AlgorithmPreview } from "./AlgorithmPreview";
+import { CategoryGlyph } from "./CategoryGlyph";
 import type { Algorithm } from "../engine/types";
 const featured: Algorithm[] = [
   "K-Means",
@@ -21,7 +22,6 @@ export function HomeDiscovery() {
       <section className="home-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">DISCOVER</p>
             <h2>대표 알고리즘</h2>
           </div>
           <a href="#/catalog">도감 전체 보기 →</a>
@@ -44,7 +44,6 @@ export function HomeDiscovery() {
       <section className="home-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">EXPLORE</p>
             <h2>카테고리별 탐색</h2>
           </div>
         </div>
@@ -55,13 +54,12 @@ export function HomeDiscovery() {
               href={`#/catalog?category=${c.id}`}
               className="category-card"
             >
-              <span className="category-number">
-                {String(categories.indexOf(c) + 1).padStart(2, "0")}
-              </span>
-              <h3>{c.name}</h3>
+              <CategoryGlyph id={c.id} />
+              <h3>
+                {c.name} <span>{categoryCount(c.id)}</span>
+              </h3>
               <p>{c.description}</p>
               <small>
-                실행 가능 {categoryCount(c.id)}개 ·{" "}
                 {Object.values(registry)
                   .filter((a) => categoryOf(a.id) === c.id)
                   .slice(0, 3)

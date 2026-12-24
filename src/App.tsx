@@ -31,7 +31,7 @@ import {
 } from "./engine/types";
 import { stateAt } from "./engine/trace";
 import { useExperiment } from "./animation/useExperiment";
-import { palette } from "./animation/renderer";
+import { palette, field } from "./animation/renderer";
 import { legacyDataset, type Dataset } from "./engine/dataset";
 import {
   dataset,
@@ -1478,7 +1478,7 @@ function MiniPlot({ id }: { id: string }) {
           height="24"
           patternUnits="userSpaceOnUse"
         >
-          <path d="M24 0H0V24" fill="none" stroke="#e9eeea" strokeWidth=".7" />
+          <path d="M24 0H0V24" fill="none" stroke={field.grid} strokeWidth=".7" />
         </pattern>
       </defs>
       <rect width="240" height="125" fill={`url(#grid-${id})`} />

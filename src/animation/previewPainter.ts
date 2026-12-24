@@ -1,10 +1,10 @@
 import { displayPoints, type Dataset } from "../engine/dataset";
 import type { PreviewFrame } from "../engine/preview";
 import type { Point } from "../engine/types";
-import { palette, interpolateCenters } from "./renderer";
+import { palette, field, interpolateCenters } from "./renderer";
 
 const color = (label: number) =>
-  label < 0 ? "#a3ada7" : palette[label % palette.length];
+  label < 0 ? field.unassigned : palette[label % palette.length];
 function membership(weights: number[] | undefined, label: number) {
   if (!weights?.length) return color(label);
   const rgb = [0, 0, 0];
@@ -46,9 +46,14 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
                 (0.8 * (row[axes[1]] - lows[1])) / (highs[1] - lows[1] || 1),
         }))
       : frame.centers;
-  const ratio = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = 300 * ratio;
-  canvas.height = 150 * ratio;
+  // Match the displayed size so the 300-unit drawing stays crisp on large plates.
+  const ratio = Math.min(
+    4,
+    Math.max(1, (canvas.clientWidth || 300) / 300) *
+      Math.min(2, window.devicePixelRatio || 1),
+  );
+  canvas.width = Math.round(300 * ratio);
+  canvas.height = Math.round(150 * ratio);
   ctx.scale(ratio, ratio);
   const xy = (p: Point) => [12 + p.x * 276, 138 - p.y * 126];
   const line = (a: Point, b: Point, stroke: string, width = 1) => {
@@ -104,7 +109,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
             frame.selectedRows?.includes(i) &&
             frame.selectedColumns?.includes(j)
           ) {
-            ctx.fillStyle = "#dbab65";
+            ctx.fillStyle = field.warn;
             ctx.globalAlpha = 1;
           }
           ctx.fillRect(
@@ -156,7 +161,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
       const edgePoints = frame.neuronEdges ? centers : positions;
       edges.forEach((e) => {
         if (edgePoints[e.a] && edgePoints[e.b])
-          line(edgePoints[e.a], edgePoints[e.b], "#b0c6b9", 0.7);
+          line(edgePoints[e.a], edgePoints[e.b], field.edge, 0.7);
       });
       // The initial native graph is input, not an invented calculation state.
       if (data.kind === "graph" && !edges.length && frame.kind === "initial") {
@@ -165,7 +170,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
           line(
             points[ids.get(e.source)!],
             points[ids.get(e.target)!],
-            "#b0c6b9",
+            field.edge,
             0.7,
           ),
         );
@@ -185,7 +190,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
             line(
               positions[a],
               positions[b],
-              violated ? "#d18132" : must ? "#34564d" : "#b65a72",
+              violated ? field.warn : must ? field.text : field.alert,
               violated ? 1.6 : 1,
             );
           });
@@ -208,18 +213,18 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
             ? 2 + (4 * frame.density[i]) / densityMax
             : data.kind === "graph"
               ? 3.5
-              : 2.5,
+              : 3,
           fill(i),
         );
         ctx.globalAlpha = 1;
         if (frame.focus.includes(i)) {
-          dot(p, 5, frame.kind === "defer" ? "#db8ca9" : "#c08536", true);
+          dot(p, 5, frame.kind === "defer" ? field.alert : field.warn, true);
         }
         if (
           frame.roles[i]?.includes("defer") ||
           frame.roles[i]?.includes("pending")
         )
-          dot(p, 4, "#db8ca9", true);
+          dot(p, 4, field.alert, true);
       });
       const query =
         (frame.activeCenter >= 0 ? centers[frame.activeCenter] : undefined) ??
@@ -234,7 +239,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
           0,
           Math.PI * 2,
         );
-        ctx.strokeStyle = "#dbab65";
+        ctx.strokeStyle = field.warn;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -279,12 +284,12 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
         }));
         frame.aggregateEdges?.forEach((e) => {
           if (aggregate[e.a] && aggregate[e.b])
-            line(aggregate[e.a], aggregate[e.b], "#709ed0");
+            line(aggregate[e.a], aggregate[e.b], field.signal);
         });
         aggregate.forEach((p, i) => dot(p, 3, color(i)));
       }
       if (frame.sequential) {
-        ctx.fillStyle = "#45614e";
+        ctx.fillStyle = field.text;
         ctx.font = "9px sans-serif";
         ctx.fillText(
           `pass ${frame.sequential.pass} · 미할당 ${frame.sequential.unassigned}`,
@@ -303,11 +308,11 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
               y: 0.1 + (0.8 * (c.y - lo[1])) / (hi[1] - lo[1] || 1),
             },
             Math.min(18, 3 + Math.sqrt(c.weight)),
-            c.potential ? "#57856a" : "#dbab65",
+            c.potential ? field.signal : field.warn,
             true,
           ),
         );
-        ctx.fillStyle = "#45614e";
+        ctx.fillStyle = field.text;
         ctx.font = "10px sans-serif";
         ctx.fillText(
           `t=${frame.time?.toFixed(1) ?? 0} · ${frame.processed ?? 0}/${points.length}`,
@@ -335,11 +340,11 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
         });
         nodes.forEach((n, i) => {
           const parent = nodes.findIndex((p) => p.id === n.parent);
-          if (parent >= 0) line(pos(i), pos(parent), "#c08536");
+          if (parent >= 0) line(pos(i), pos(parent), field.warn);
           dot(
             pos(i),
             Math.min(4, 1 + Math.sqrt(n.size) / 3),
-            n.selected ? "#db8ca9" : "#57856a",
+            n.selected ? field.alert : field.signal,
           );
         });
       }
@@ -347,14 +352,14 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
     if (frame.panel) {
       const rows = frame.panel.values;
       const max = Math.max(1e-12, ...rows.flat().map(Math.abs));
-      ctx.fillStyle = "#fffffff0";
+      ctx.fillStyle = field.ground + "f0";
       ctx.fillRect(8, 111, 284, 39);
       ctx.font = "8px sans-serif";
-      ctx.fillStyle = "#45614e";
+      ctx.fillStyle = field.text;
       ctx.fillText(frame.panel.title, 12, 120);
       rows.forEach((row, i) =>
         row.forEach((value, j) => {
-          ctx.fillStyle = value < 0 ? "#db8ca9" : "#61ad95";
+          ctx.fillStyle = value < 0 ? field.alert : field.signal;
           ctx.globalAlpha = 0.12 + (0.88 * Math.abs(value)) / max;
           ctx.fillRect(
             12 + (j * 276) / row.length,

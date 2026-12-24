@@ -24,15 +24,28 @@ export function interpolateCenters(
   });
 }
 export const palette = [
-  "#61ad95",
-  "#db8ca9",
-  "#a491cf",
-  "#709ed0",
-  "#dbab65",
-  "#74b9bb",
-  "#bd9982",
-  "#a9b66c",
+  "#25a37e",
+  "#cc7200",
+  "#1d8ef5",
+  "#b924a1",
+  "#724de7",
+  "#f33968",
+  "#da60e6",
+  "#177820",
 ];
+/** Every plotting surface shares one deep field; `palette` keeps 3:1 on it and on white. */
+export const field = {
+  ground: "#0d1f19",
+  grid: "#1a3229",
+  axis: "#7b978b",
+  text: "#d5e6dd",
+  signal: "#9fe0c4",
+  edge: "#4f7365",
+  noise: "#647a70",
+  unassigned: "#91a89d",
+  warn: "#ffb454",
+  alert: "#ff7d9c",
+} as const;
 const rgb = (hex: string) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const blend = (a: string, b: string, t: number) => {
@@ -42,10 +55,78 @@ const blend = (a: string, b: string, t: number) => {
 };
 const color = (label: number) =>
   label === -1
-    ? "#a9b0b5"
+    ? field.noise
     : label < 0
-      ? "#c7d1ce"
+      ? field.unassigned
       : palette[label % palette.length];
+const glows = new Map<string, HTMLCanvasElement>();
+function glow(hex: string) {
+  let sprite = glows.get(hex);
+  if (!sprite) {
+    sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 96;
+    const g = sprite.getContext("2d")!,
+      fade = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    fade.addColorStop(0, hex);
+    fade.addColorStop(0.45, hex + "70");
+    fade.addColorStop(1, hex + "00");
+    g.fillStyle = fade;
+    g.fillRect(0, 0, 96, 96);
+    glows.set(hex, sprite);
+  }
+  return sprite;
+}
+/** The light is blurry anyway, so it is painted at quarter size and scaled up. */
+const LIGHT_SCALE = 4;
+let lightLayer: HTMLCanvasElement | undefined;
+/** Soft light around assigned points. Decoration of real labels, not a computed boundary. */
+function drawTerritory(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  points: Point[],
+  from: number[],
+  to: number[],
+  progress: number,
+  xy: (p: Point) => number[],
+  scale: number,
+) {
+  if (typeof document === "undefined" || !points.length || points.length > 600)
+    return;
+  lightLayer ??= document.createElement("canvas");
+  // Setting the size also clears the previous frame.
+  lightLayer.width = Math.ceil(w / LIGHT_SCALE);
+  lightLayer.height = Math.ceil(h / LIGHT_SCALE);
+  const layer = lightLayer.getContext("2d")!,
+    size = Math.min(240, scale * 0.25) / LIGHT_SCALE,
+    // Accumulate strongly, then dim once: faint 8-bit layers would shift the hue.
+    strength = Math.min(0.5, 40 / points.length);
+  let painted = false;
+  const light = (label: number, x: number, y: number, amount: number) => {
+    if (!(label >= 0) || amount <= 0) return;
+    layer.globalAlpha = strength * amount;
+    layer.drawImage(glow(color(label)), x - size / 2, y - size / 2, size, size);
+    painted = true;
+  };
+  points.forEach((p, i) => {
+    const [x, y] = xy(p).map((v) => v / LIGHT_SCALE);
+    if (from[i] === to[i]) light(to[i], x, y, 1);
+    else {
+      light(from[i], x, y, 1 - progress);
+      light(to[i], x, y, progress);
+    }
+  });
+  if (!painted) return;
+  ctx.globalAlpha = 0.4;
+  ctx.drawImage(
+    lightLayer,
+    0,
+    0,
+    lightLayer.width * LIGHT_SCALE,
+    lightLayer.height * LIGHT_SCALE,
+  );
+  ctx.globalAlpha = 1;
+}
 export interface View {
   zoom: number;
   panX: number;
@@ -80,31 +161,35 @@ export function draw(
     oy = h / 2 + panY - scale / 2;
   const xy = (p: Point) => [ox + p.x * scale, oy + (1 - p.y) * scale];
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = field.ground;
   ctx.fillRect(0, 0, w, h);
   ctx.lineWidth = 1;
   ctx.font = "11px Pretendard, sans-serif";
+  // Thin the tick labels when the grid is tight, and keep both axes clear of corners.
+  const labelEvery = scale < 340 ? 2 : 1;
   for (let i = -10; !options.minimal && i <= 20; i++) {
     const v = i / 10,
       x = ox + v * scale,
       y = oy + v * scale;
     if (x >= 0 && x <= w) {
-      ctx.strokeStyle = "#edf1ef";
+      ctx.strokeStyle = field.grid;
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, h);
       ctx.stroke();
-      ctx.fillStyle = "#a4afaa";
-      ctx.fillText(v.toFixed(1), x + 4, h - 10);
+      ctx.fillStyle = field.axis;
+      if (i % labelEvery === 0 && x > 34)
+        ctx.fillText(v.toFixed(1), x + 4, h - 10);
     }
     if (y >= 0 && y <= h) {
-      ctx.strokeStyle = "#edf1ef";
+      ctx.strokeStyle = field.grid;
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
       ctx.stroke();
-      ctx.fillStyle = "#a4afaa";
-      ctx.fillText((1 - v).toFixed(1), 8, y - 5);
+      ctx.fillStyle = field.axis;
+      if (i % labelEvery === 0 && y > 48 && y < h - 26)
+        ctx.fillText((1 - v).toFixed(1), 8, y - 5);
     }
   }
   const nativeCenters = (state: State) =>
@@ -156,6 +241,7 @@ export function draw(
       }
     ctx.globalAlpha = 1;
   }
+  drawTerritory(ctx, w, h, points, from.labels, to.labels, e, xy, scale);
   const focus = to.focus[0];
   if (
     options.algorithm !== "Mean Shift" &&
@@ -172,16 +258,16 @@ export function draw(
     if (radius > 0) {
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = "#77b59c10";
+      ctx.fillStyle = field.signal + "14";
       ctx.fill();
-      ctx.strokeStyle = "#7bae9b";
+      ctx.strokeStyle = field.signal;
       ctx.setLineDash([5, 5]);
       ctx.stroke();
       ctx.setLineDash([]);
     }
     ctx.beginPath();
     ctx.arc(x, y, 10 + 2 * Math.sin(options.time / 240), 0, Math.PI * 2);
-    ctx.strokeStyle = "#344b43";
+    ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -203,7 +289,7 @@ export function draw(
         });
         const [x, y] = xy(c);
         ctx.lineTo(x, y);
-        ctx.strokeStyle = "#719e8b55";
+        ctx.strokeStyle = field.signal + "55";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -214,9 +300,9 @@ export function draw(
         radius = (from.radius + (to.radius - from.radius) * e) * scale;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = "#78b2970c";
+      ctx.fillStyle = field.signal + "14";
       ctx.fill();
-      ctx.strokeStyle = "#75a48c";
+      ctx.strokeStyle = field.signal;
       ctx.lineWidth = 1.2;
       ctx.stroke();
       if (to.meanTarget) {
@@ -242,7 +328,7 @@ export function draw(
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + (cx - x) * t, y + (cy - y) * t);
-    ctx.strokeStyle = to.learning.match === false ? "#ca829e" : "#79a58d";
+    ctx.strokeStyle = to.learning.match === false ? field.alert : field.signal;
     ctx.lineWidth = 1.5;
     ctx.setLineDash([4, 3]);
     ctx.stroke();
@@ -257,13 +343,13 @@ export function draw(
           [px, py] = xy(c);
         ctx.beginPath();
         ctx.arc(px, py, 5 + 10 * h, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(85,148,112,${h * 0.65})`;
+        ctx.strokeStyle = `rgba(159,224,196,${h * 0.65})`;
         ctx.stroke();
       });
     }
     ctx.beginPath();
     ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-    ctx.strokeStyle = "#446f55";
+    ctx.strokeStyle = "#ffffff";
     ctx.stroke();
   }
   const edgeKey = (a: number, b: number, source = from.centers) =>
@@ -297,17 +383,17 @@ export function draw(
     ctx.moveTo(x, y);
     ctx.lineTo(x + (bx - x) * progress, y + (by - y) * progress);
     ctx.strokeStyle = neuron
-      ? "#649b88"
+      ? "#5fa88c"
       : options.algorithm === "HDBSCAN"
-        ? "#90a89b"
-        : "#b6cbbf";
+        ? "#6d9484"
+        : field.edge;
     ctx.lineWidth = neuron ? 1.8 : 1.2;
     ctx.globalAlpha = options.algorithm === "ROCK" ? 0.3 : 0.7;
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
   if (edgeStride > 1) {
-    ctx.fillStyle = "#34564D";
+    ctx.fillStyle = field.text;
     ctx.fillText(
       `간선 표시 ${Math.ceil(to.edges.length / edgeStride)}/${to.edges.length} · 계산은 전체 그래프`,
       14,
@@ -340,7 +426,7 @@ export function draw(
       const [x, y] = xy(points[pair[0]]),
         [bx, by] = xy(points[pair[1]]);
       ctx.setLineDash(must ? [] : [5, 4]);
-      ctx.strokeStyle = violated ? "#d18132" : must ? "#34564D" : "#b65a72";
+      ctx.strokeStyle = violated ? field.warn : must ? field.text : field.alert;
       ctx.lineWidth = violated ? 2.5 : 1.5;
       ctx.beginPath();
       ctx.moveTo(x, y);
@@ -350,7 +436,7 @@ export function draw(
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
     if (!options.minimal) {
-      ctx.fillStyle = "#34564D";
+      ctx.fillStyle = field.text;
       ctx.fillText(
         `${a.kind === "pairwise" ? "원래 ML 실선 · CL 점선 · 주황=위반" : "ML 실선 · CL 점선"}${stride > 1 ? ` · 선 표시 대상 ${Math.ceil(total / stride)}/${total} (계산은 전체 제약)` : ""}`,
         14,
@@ -382,16 +468,12 @@ export function draw(
         ctx.stroke();
       });
     if (!options.minimal) {
-      ctx.fillStyle = "#34564D";
-      ctx.fillText(
-        "학습 대각 단면 d²=1 · 원본 전체 ND 계산",
-        14,
-        68,
-      );
+      ctx.fillStyle = field.text;
+      ctx.fillText("학습 대각 단면 d²=1 · 원본 전체 ND 계산", 14, 68);
     }
   }
   if (to.analysis?.kind === "cure") {
-    ctx.strokeStyle = "#34564D";
+    ctx.strokeStyle = field.text;
     ctx.lineWidth = 1.5;
     for (const point of to.analysis.selected ?? []) {
       const [x, y] = xy(point);
@@ -491,7 +573,8 @@ export function draw(
     }
     ctx.fillStyle = blend(a, b, e);
     const highlighted = focusedPoints.has(i),
-      r = highlighted ? 4.5 + Math.sin(t * Math.PI) * 1.5 : 3.7;
+      base = points.length > 1500 ? 3.4 : 4.4,
+      r = highlighted ? base + 1 + Math.sin(t * Math.PI) * 1.5 : base;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     if (
@@ -508,7 +591,7 @@ export function draw(
     ctx.fill();
     ctx.globalAlpha = 1;
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "#ffffff";
+    ctx.strokeStyle = field.ground;
     ctx.stroke();
     if (to.roles[i] === "core") {
       ctx.beginPath();
@@ -517,7 +600,7 @@ export function draw(
       ctx.stroke();
     }
     if (to.labels[i] === -1) {
-      ctx.strokeStyle = "#7c8782";
+      ctx.strokeStyle = "#b9cbc2";
       ctx.beginPath();
       ctx.moveTo(x - 2, y - 2);
       ctx.lineTo(x + 2, y + 2);
@@ -526,18 +609,18 @@ export function draw(
       ctx.stroke();
     }
     if (selectedPoints.has(i)) {
-      ctx.strokeStyle = "#1d4435";
+      ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 2;
       ctx.strokeRect(x - 8, y - 8, 16, 16);
     }
     if (points[i].label !== undefined && options.algorithm === "LVQ") {
-      ctx.fillStyle = "#3d4e46";
+      ctx.fillStyle = field.text;
       ctx.font = "11px Pretendard, sans-serif";
       ctx.fillText(String(points[i].label), x + 6, y - 5);
     }
   }
   if (stride > 1) {
-    ctx.fillStyle = "#34564D";
+    ctx.fillStyle = field.text;
     ctx.fillText(
       `화면 표본 표시 1/${stride} · 계산 입력 ${points.length}개 (전체)`,
       14,
@@ -569,13 +652,13 @@ export function draw(
             previous?.label !== undefined
               ? color(previous.label)
               : previous?.id === from.activeCenter
-                ? "#6b9e85"
-                : "#b8cbbf",
+                ? field.signal
+                : "#5b7a6d",
             c.label !== undefined
               ? color(c.label)
               : c.id === to.activeCenter
-                ? "#6b9e85"
-                : "#b8cbbf",
+                ? field.signal
+                : "#5b7a6d",
             e,
           )
         : color(c.label ?? i);
@@ -613,7 +696,7 @@ export function draw(
         c.id === to.activeCenter ||
         (to.activeCenter < 0 && centers.length < 15))
     ) {
-      ctx.fillStyle = "#3f5148";
+      ctx.fillStyle = field.text;
       ctx.font = "11px Pretendard, sans-serif";
       ctx.fillText(
         `${options.algorithm === "Mean Shift" ? "M" : "C"}${(options.algorithm === "Mean Shift" ? (c.id ?? i) : i) + 1}`,
