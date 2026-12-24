@@ -33,7 +33,7 @@ const bandwidth: Field = {
 };
 export const modesSpecs = {
   "DBSCAN++": {
-    koreanName: "DBSCAN++",
+    koreanName: "표본 DBSCAN",
     family: "밀도·표본 추출",
     aliases:
       "dbscanpp dbscan plus plus 디비스캔 플러스플러스 subsampled 부분표본 Jang Jiang",

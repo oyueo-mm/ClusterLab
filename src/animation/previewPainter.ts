@@ -1,3 +1,4 @@
+import { matrixOrder } from "./matrixOrder";
 import { displayPoints, type Dataset } from "../engine/dataset";
 import type { PreviewFrame } from "../engine/preview";
 import type { Point } from "../engine/types";
@@ -141,6 +142,10 @@ export function previewPainter(
         data.values.forEach((row) =>
           row.forEach((v) => (max = Math.max(max, Math.abs(v)))),
         );
+      const blocks =
+        data.kind === "matrix"
+          ? matrixOrder(rows.length, cols, frame.biclusters)
+          : undefined;
       rows.forEach((row, i) =>
         row.forEach((v, j) => {
           const b = frame.biclusters?.find(
@@ -159,8 +164,8 @@ export function previewPainter(
             ctx.globalAlpha = 1;
           }
           ctx.fillRect(
-            12 + (j * 276) / cols,
-            10 + ((place[i] ?? i) * 128) / rows.length,
+            12 + ((blocks?.columns[j] ?? j) * 276) / cols,
+            10 + ((blocks?.rows[i] ?? place[i] ?? i) * 128) / rows.length,
             Math.max(1, 276 / cols - 1),
             Math.max(1, 128 / rows.length - 0.5),
           );

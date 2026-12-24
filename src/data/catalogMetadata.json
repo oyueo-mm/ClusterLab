@@ -790,5 +790,301 @@
     "related": ["Bisecting K-Means", "DipDECK"],
     "category": "neural",
     "validation": "analytical-tests"
+  },
+  "Gustafson–Kessel": {
+    "summary": "군집마다 거리 재는 자를 달리해 타원 모양을 나눕니다. 소속은 퍼지 C-평균처럼 여러 군집에 나뉘어 있습니다.",
+    "related": ["Fuzzy C-Means", "Gath–Geva"],
+    "category": "fuzzy",
+    "validation": "independent-numpy"
+  },
+  "Gath–Geva": {
+    "summary": "크기, 밀도, 모양이 모두 다른 군집을 나눕니다. 군집마다 정규분포를 두고, 그럴듯하지 않은 만큼 거리를 크게 잽니다.",
+    "related": ["GMM", "Gustafson–Kessel"],
+    "category": "fuzzy",
+    "validation": "independent-numpy"
+  },
+  "Fuzzy C-Medoids": {
+    "summary": "실제 점을 대표로 세우고 소속을 여러 군집에 나눕니다. 평균을 낼 수 없는 자료도 점 사이의 거리만 있으면 다룹니다.",
+    "related": ["PAM", "Fuzzy C-Means"],
+    "category": "fuzzy",
+    "validation": "analytical-tests"
+  },
+  "Kernel Fuzzy C-Means": {
+    "summary": "커널로 옮긴 공간에서 퍼지 C-평균을 해 휘어진 군집을 나눕니다. 소속도가 반반인 경계가 직선이 아니라 곡선이 됩니다.",
+    "related": ["Kernel K-Means", "Fuzzy C-Means"],
+    "category": "fuzzy",
+    "validation": "analytical-tests"
+  },
+  "Noise Clustering": {
+    "summary": "어느 군집에도 가깝지 않은 점을 잡음 군집에 맡깁니다. 멀리 떨어진 점이 중심을 끌어당기지 못합니다.",
+    "related": [
+      "Fuzzy C-Means",
+      "Possibilistic C-Means",
+      "Gaussian–Uniform Mixture"
+    ],
+    "category": "fuzzy",
+    "validation": "independent-numpy"
+  },
+  "xMOTIFs": {
+    "summary": "정해진 열들에서 값이 변하지 않는 행을 찾아 묶습니다. 행마다 값의 높이는 달라도 됩니다.",
+    "related": ["Cheng–Church Biclustering", "Bimax"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "ISA": {
+    "summary": "행이 열을 고르고 그 열이 다시 행을 고르기를 되풀이합니다. 더 바뀌지 않는 행과 열의 짝이 하나의 묶음입니다.",
+    "related": ["Plaid Model", "Spectral Co-Clustering"],
+    "category": "special",
+    "validation": "independent-numpy"
+  },
+  "FLOC": {
+    "summary": "무작위 묶음 여러 개를 놓고 행과 열을 넣고 빼며 함께 고칩니다. 값이 나란히 오르내리는 큰 묶음을 남깁니다.",
+    "related": ["Cheng–Church Biclustering", "Plaid Model"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "Information-Theoretic Co-Clustering": {
+    "summary": "행과 열을 함께 묶되 둘 사이의 정보를 가장 덜 잃게 합니다. 문서와 단어의 빈도표처럼 0 이상의 표를 다룹니다.",
+    "related": ["Spectral Co-Clustering", "Multinomial Mixture"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "DBSCAN++": {
+    "summary": "점의 일부에서만 밀도를 재고 나머지는 가장 가까운 핵심점을 따르게 합니다. DBSCAN에서 가장 비싼 이웃 조회를 표본 수만큼으로 줄이면서 비슷한 결과를 얻습니다.",
+    "related": ["DBSCAN", "GriDBSCAN", "K-Center"],
+    "category": "density",
+    "validation": "independent-sklearn"
+  },
+  "RNN-DBSCAN": {
+    "summary": "다른 점들이 나를 이웃으로 꼽은 횟수로 밀도를 잽니다. 거리 문턱이 없어 이웃 수 하나로 밀도가 서로 다른 군집을 함께 찾습니다.",
+    "related": ["DBSCAN", "SNN Clustering", "HDBSCAN"],
+    "category": "density",
+    "validation": "independent-sklearn"
+  },
+  "Multi Density DBSCAN": {
+    "summary": "촘촘한 점부터 군집을 키우며 군집마다 다른 밀도 한도를 씁니다. 전체에 하나뿐인 ε 대신, 지금까지 모인 점들의 평균 간격이 기준이 됩니다.",
+    "related": ["DBSCAN", "LSDBC", "OPTICS"],
+    "category": "density",
+    "validation": "independent-numpy"
+  },
+  "FDBSCAN": {
+    "summary": "위치에 오차가 있는 점을 확률로 다뤄 밀도 군집을 찾습니다. 점마다 있을 수 있는 자리를 여럿 뽑아, 핵심점일 확률과 서로 닿을 확률이 기준을 넘는지 봅니다.",
+    "related": ["DBSCAN", "GMM"],
+    "category": "density",
+    "validation": "independent-sklearn"
+  },
+  "DBCLASD": {
+    "summary": "점이 고르게 퍼진 구역을 이웃까지의 거리 분포로 찾아냅니다. 점을 하나 더 넣어도 간격의 분포가 어긋나지 않으면 군집을 넓히므로, 거리나 밀도의 문턱을 정하지 않아도 됩니다.",
+    "related": ["DBSCAN", "Gaussian–Uniform Mixture", "Multi Density DBSCAN"],
+    "category": "density",
+    "validation": "analytical-tests"
+  },
+  "Quick Shift": {
+    "summary": "점마다 자기보다 촘촘한 곳의 가장 가까운 점에 한 번만 이어 나무를 만듭니다. 긴 연결을 끊으면 밀도 봉우리마다 나무가 하나씩 남고, 그 나무가 군집입니다.",
+    "related": ["Mean Shift", "Density Peaks / CFSFDP", "ToMATo"],
+    "category": "density",
+    "validation": "independent-sklearn"
+  },
+  "ToMATo": {
+    "summary": "밀도의 봉우리가 얼마나 솟았는지를 재어 뚜렷한 봉우리만 남깁니다. 작은 봉우리는 이웃 봉우리에 합쳐지고, 이웃 그래프를 따라 자라므로 굽은 모양도 찾습니다.",
+    "related": ["Quick Shift", "DENCLUE", "HDBSCAN"],
+    "category": "density",
+    "validation": "independent-numpy"
+  },
+  "SkinnyDip": {
+    "summary": "점을 축에 눌러 모아 유난히 몰린 구간을 딥 검정으로 찾습니다. 축마다 구간을 좁혀 가므로, 고르게 뿌려진 잡음이 대부분이어도 그 속의 작은 군집을 건져 냅니다.",
+    "related": ["DBSCAN", "Dip-Means", "CLIQUE"],
+    "category": "density",
+    "validation": "independent-numpy"
+  },
+  "Genie": {
+    "summary": "군집 크기가 한쪽으로 쏠리지 않게 가까운 것부터 합칩니다. 최단 연결법처럼 굽은 모양을 따라가면서도, 이상치가 군집 하나를 차지하는 일을 막습니다.",
+    "related": ["SLINK", "AGNES", "HDBSCAN"],
+    "category": "hierarchy",
+    "validation": "analytical-tests"
+  },
+  "Zahn MST Clustering": {
+    "summary": "점을 가장 짧게 이은 나무에서 주변보다 유난히 긴 간선을 끊습니다. 길이 자체가 아니라 양쪽 주변과의 비율을 보므로, 촘촘한 군집과 성긴 군집이 함께 있어도 찾습니다.",
+    "related": ["SLINK", "HDBSCAN", "DBSCAN"],
+    "category": "hierarchy",
+    "validation": "analytical-tests"
+  },
+  "Minimax Linkage": {
+    "summary": "두 군집을 덮는 가장 작은 공의 반경으로 거리를 재어 합칩니다. 공의 중심은 늘 실제 점이라서, 계층의 어디를 잘라도 군집마다 대표점이 하나 생깁니다.",
+    "related": ["AGNES", "HACAM", "K-Center"],
+    "category": "hierarchy",
+    "validation": "analytical-tests"
+  },
+  "Bayesian Hierarchical Clustering": {
+    "summary": "두 묶음이 한 군집일 확률을 구해 가장 높은 쌍부터 합칩니다. 확률이 절반보다 낮은 합치기를 되돌리면 군집 수까지 정해집니다.",
+    "related": ["Bayesian GMM / DP-GMM", "AGNES", "GMM"],
+    "category": "hierarchy",
+    "validation": "analytical-tests"
+  },
+  "Convex Clustering": {
+    "summary": "점마다 중심을 하나씩 두고 서로 끌어당겨 하나로 모읍니다. 볼록 최적화 문제라 시작점에 따라 답이 달라지지 않고, 당기는 힘을 키우면 계층 같은 경로가 나옵니다.",
+    "related": ["K-Means", "Mean Shift", "AGNES"],
+    "category": "hierarchy",
+    "validation": "analytical-tests"
+  },
+  "Power Iteration Clustering": {
+    "summary": "점마다 숫자 하나를 두고 이웃의 평균으로 바꾸기를 되풀이합니다. 같은 군집의 값이 먼저 같아지는 때에 멈추면, 고유벡터를 구하지 않고도 그 숫자로 군집을 나눕니다.",
+    "related": ["Spectral Clustering", "Markov Clustering (MCL)"],
+    "category": "graph",
+    "validation": "analytical-tests"
+  },
+  "Self-Tuning Spectral Clustering": {
+    "summary": "점마다 주변의 붐빔에 맞는 거리 척도를 스스로 정해 나눕니다. 고유벡터를 돌려 좌표축에 가장 잘 맞는 수를 군집 수로 고르므로 K도 직접 정하지 않습니다.",
+    "related": ["Spectral Clustering", "HDBSCAN"],
+    "category": "graph",
+    "validation": "analytical-tests"
+  },
+  "SpecialK": {
+    "summary": "두 군집이 한 무리였을 확률의 상한이 작을 때만 군집 수를 늘립니다. 데이터가 어떤 분포를 따른다고 가정하지 않으며, 구조가 없으면 한 군집이라고 답합니다.",
+    "related": [
+      "Self-Tuning Spectral Clustering",
+      "Dip-Means",
+      "Spectral Clustering"
+    ],
+    "category": "graph",
+    "validation": "analytical-tests"
+  },
+  "SCAN (Structural Clustering)": {
+    "summary": "이웃이 겹치는 노드끼리 묶고 허브와 이상치를 가려냅니다. DBSCAN의 핵심점 규칙을 그래프로 옮긴 방법입니다.",
+    "related": ["DBSCAN", "Louvain"],
+    "category": "graph",
+    "validation": "independent-sklearn"
+  },
+  "SLPA": {
+    "summary": "이웃에게 들은 이름을 기억해 겹치는 모임을 찾습니다. 오래 자주 들은 이름이 둘 이상이면 그 노드는 여러 모임에 속합니다.",
+    "related": ["Label Propagation", "BigCLAM"],
+    "category": "graph",
+    "validation": "analytical-tests"
+  },
+  "DEMON": {
+    "summary": "노드마다 본 동네 모임을 합쳐 전체 모임을 만듭니다. 한눈에 전체를 보지 않고 한 노드의 이웃만 보는 일을 되풀이합니다.",
+    "related": ["Clique Percolation", "Label Propagation"],
+    "category": "graph",
+    "validation": "analytical-tests"
+  },
+  "Spinglass": {
+    "summary": "온도를 내리며 자석의 방향을 맞추듯 모임을 찾습니다. 에너지가 가장 낮은 상태가 모듈성이 가장 높은 분할입니다.",
+    "related": ["Louvain", "Leading Eigenvector"],
+    "category": "graph",
+    "validation": "independent-igraph"
+  },
+  "Leading Eigenvector": {
+    "summary": "모듈성 행렬의 고유벡터 부호로 모임을 둘씩 나눕니다. 더 나눠도 모듈성이 오르지 않으면 멈춥니다.",
+    "related": ["Spectral Clustering", "Louvain"],
+    "category": "graph",
+    "validation": "independent-igraph"
+  },
+  "Paris": {
+    "summary": "함께 뽑힐 확률이 높은 노드부터 합쳐 계층을 만듭니다. 작은 모임과 큰 모임을 한 덴드로그램에서 함께 볼 수 있습니다.",
+    "related": ["Louvain", "NN-Chain HAC"],
+    "category": "graph",
+    "validation": "independent-scikit-network"
+  },
+  "COPRA": {
+    "summary": "이웃의 소속 계수를 평균 내어 겹치는 모임을 찾습니다. 한 노드가 가질 수 있는 이름의 수를 v로 제한합니다.",
+    "related": ["Label Propagation", "SLPA"],
+    "category": "graph",
+    "validation": "analytical-tests"
+  },
+  "LFM": {
+    "summary": "노드 하나에서 시작해 적합도가 오르는 동안 모임을 키웁니다. 이미 다른 모임에 든 노드도 다시 들어올 수 있어 겹침이 생깁니다.",
+    "related": ["OSLOM", "Louvain"],
+    "category": "graph",
+    "validation": "independent-cdlib"
+  },
+  "MCODE": {
+    "summary": "그래프에서 유난히 촘촘한 덩어리만 골라냅니다. 단백질 상호작용망에서 함께 일하는 분자 복합체를 찾으려고 만든 방법입니다.",
+    "related": ["Markov Clustering (MCL)", "Clique Percolation"],
+    "category": "graph",
+    "validation": "independent-networkx"
+  },
+  "Link Communities": {
+    "summary": "노드 대신 간선을 묶어 겹치는 모임을 드러냅니다. 간선은 한 모임에만 속해도 노드는 자기 간선이 속한 모든 모임에 속합니다.",
+    "related": ["Clique Percolation", "SLINK"],
+    "category": "graph",
+    "validation": "independent-reference"
+  },
+  "Squeezer": {
+    "summary": "범주형 기록을 한 번만 읽으며 닮은 군집에 넣습니다. 닮음이 기준에 못 미치면 새 군집을 만들므로 군집 수를 미리 정하지 않습니다.",
+    "related": ["Leader", "K-Modes"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "CLOPE": {
+    "summary": "장바구니처럼 품목을 담은 기록을 많이 겹치는 것끼리 묶습니다. 기록끼리 비교하지 않고, 군집의 품목 히스토그램이 좁고 높아지는 쪽을 고릅니다.",
+    "related": ["ROCK", "K-Modes"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "CACTUS": {
+    "summary": "두 속성의 값이 함께 나온 횟수만 보고 군집을 찾습니다. 기록을 요약한 뒤에는 요약에서 후보를 만들고, 마지막에 한 번 더 읽어 확인합니다.",
+    "related": ["K-Modes", "CLIQUE"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "LIMBO": {
+    "summary": "범주형 기록을 합칠 때 잃는 정보가 가장 적은 쌍부터 묶습니다. 먼저 나무로 기록을 요약하고, 요약끼리 합쳐 군집 K개를 남깁니다.",
+    "related": ["BIRCH", "COBWEB"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "STREAM": {
+    "summary": "끝없이 오는 점을 묶음으로 끊어 무게를 단 중앙점만 남깁니다. 점은 버리지만 중앙점이 몇 개를 대신하는지 기억해, 지나간 무리도 마지막 답에 들어갑니다.",
+    "related": ["StreamKM++", "CluStream"],
+    "category": "density",
+    "validation": "analytical-tests"
+  },
+  "ClusTree": {
+    "summary": "점이 몰려와도 멈추지 않고 요약을 나무에 넣습니다. 시간이 모자란 점은 중간에 맡겨 두고, 나중에 같은 길을 지나는 점이 데리고 내려갑니다.",
+    "related": ["BIRCH", "CluStream"],
+    "category": "density",
+    "validation": "analytical-tests"
+  },
+  "DBSTREAM": {
+    "summary": "작은 원으로 스트림을 요약하면서, 두 원이 겹친 곳에 온 점도 함께 셉니다. 겹친 곳이 비어 있으면 원이 붙어 있어도 다른 군집으로 봅니다.",
+    "related": ["DenStream", "D-Stream"],
+    "category": "density",
+    "validation": "analytical-tests"
+  },
+  "Soft-DTW K-Means": {
+    "summary": "빠르기가 달라도 모양이 같은 시계열을 묶습니다. 시간을 늘이고 줄이는 모든 정렬을 부드럽게 섞어, 중심 시계열을 기울기로 옮길 수 있게 합니다.",
+    "related": ["K-Shape", "K-Means"],
+    "category": "special",
+    "validation": "independent-numpy"
+  },
+  "CSPA": {
+    "summary": "여러 분할에서 자주 함께 묶인 점끼리 비슷한 크기로 모읍니다. 원래 좌표나 군집을 만든 방법을 몰라도 군집 번호만 있으면 합칠 수 있습니다.",
+    "related": ["Evidence Accumulation Clustering", "HGPA", "K-Means"],
+    "category": "hierarchy",
+    "validation": "independent-numpy"
+  },
+  "HGPA": {
+    "summary": "모은 군집을 끈으로 보고, 끈이 가장 적게 잘리도록 점을 나눕니다. 점의 쌍을 하나하나 비교하지 않아 메모리를 적게 씁니다.",
+    "related": ["CSPA", "MCLA", "K-Means"],
+    "category": "hierarchy",
+    "validation": "independent-numpy"
+  },
+  "MCLA": {
+    "summary": "여러 분할의 군집끼리 짝을 지은 뒤, 점마다 가장 자주 속한 묶음에 넣습니다. 분할마다 다른 군집 번호를 맞추는 효과가 있습니다.",
+    "related": ["CSPA", "HGPA", "Evidence Accumulation Clustering"],
+    "category": "hierarchy",
+    "validation": "independent-numpy"
+  },
+  "NR-Kmeans": {
+    "summary": "같은 점을 서로 다른 관점에서 두 가지로 나눕니다. 좌표축을 돌려 분할마다 자기에게 맞는 축을 갖게 하고, 그 축 안에서 K-Means를 합니다.",
+    "related": ["K-Means", "ORCLUS", "PROCLUS"],
+    "category": "subspace",
+    "validation": "independent-numpy"
+  },
+  "Co-Regularized Spectral Clustering": {
+    "summary": "두 시점의 스펙트럼 좌표를 서로 닮게 맞추며 군집을 찾습니다. 시점마다 일부만 보일 때, 한쪽이 아는 구분을 다른 쪽에 전합니다.",
+    "related": ["Spectral Clustering", "Constrained Spectral Clustering"],
+    "category": "graph",
+    "validation": "independent-numpy"
   }
 }

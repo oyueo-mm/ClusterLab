@@ -64,6 +64,8 @@ export interface MoreSpec {
     /** Cards use 48 rows; some methods need more, or a wider reach, to show their point. */
     previewCount?: number;
     previewParams?: Partial<Params>;
+    /** Cards keep the given columns although the method records a space of its own. */
+    previewGiven?: boolean;
   };
   load: () => Promise<MoreEngine>;
 }

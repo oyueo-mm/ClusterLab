@@ -281,5 +281,12 @@ export function compactPreview(trace: Trace): PreviewClip {
     frames.forEach((frame) => {
       frame.neuronEdges = true;
     });
+  if (
+    isMore(trace.algorithm) &&
+    moreSpecs[trace.algorithm].recommend.previewGiven
+  )
+    frames.forEach((frame) => {
+      delete frame.embedding;
+    });
   return { frames, elapsed: trace.elapsed, events: trace.steps.length };
 }

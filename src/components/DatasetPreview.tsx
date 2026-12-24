@@ -1,3 +1,4 @@
+import { matrixOrder } from "../animation/matrixOrder";
 import { displayPoints, type Dataset } from "../engine/dataset";
 import { palette, field } from "../animation/renderer";
 import type { Center } from "../engine/types";
@@ -37,31 +38,37 @@ export function DatasetPreview({
     const rows = data.values.slice(0, 24).map((row) => row.slice(0, 32)),
       cols = rows[0].length;
     const max = Math.max(1, ...rows.flat().map(Math.abs));
-    view = rows.flatMap((row, i) =>
-      row
-        .slice(0, 32)
-        .map((v, j) => (
-          <rect
-            key={`${i}-${j}`}
-            x={10 + (j * 280) / Math.min(cols, 32)}
-            y={10 + (i * 130) / rows.length}
-            width={280 / Math.min(cols, 32) - 1}
-            height={130 / rows.length - 1}
-            fill={
-              biclusters?.some(
-                (b) => b.rows.includes(i) && b.columns.includes(j),
-              )
-                ? palette[
-                    biclusters.findIndex(
-                      (b) => b.rows.includes(i) && b.columns.includes(j),
-                    ) % palette.length
-                  ]
-                : color(i)
-            }
-            opacity={0.1 + (0.9 * Math.abs(v)) / max}
-          />
-        )),
-    );
+    const shown = Math.min(cols, 32),
+      place = matrixOrder(rows.length, shown, biclusters);
+    view = rows.map((row, i) => (
+      <g
+        key={i}
+        className="record"
+        style={{
+          transform: `translateY(${10 + (place.rows[i] * 130) / rows.length}px)`,
+        }}
+      >
+        {row.map((v, j) => {
+          const block =
+            biclusters?.findIndex(
+              (b) => b.rows.includes(i) && b.columns.includes(j),
+            ) ?? -1;
+          return (
+            <rect
+              key={j}
+              className="record"
+              style={{
+                transform: `translateX(${10 + (place.columns[j] * 280) / shown}px)`,
+              }}
+              width={280 / shown - 1}
+              height={130 / rows.length - 1}
+              fill={block < 0 ? color(i) : palette[block % palette.length]}
+              opacity={0.1 + (0.9 * Math.abs(v)) / max}
+            />
+          );
+        })}
+      </g>
+    ));
   } else if (data.kind === "timeseries") {
     const series = data.series.slice(0, 16),
       max = Math.max(1, ...series.flatMap((s) => s.values.map(Math.abs)));
@@ -82,7 +89,7 @@ export function DatasetPreview({
     ));
   } else if (data.kind === "categorical") {
     // One line per record; its place follows its cluster, its shades are the values.
-    const rows = data.values.slice(0, 120),
+    const rows = data.values.slice(0, 180),
       columns = Math.min(12, rows[0].length);
     const shades = Array.from({ length: columns }, (_, j) => [
       ...new Set(rows.map((row) => row[j])),
@@ -229,7 +236,7 @@ export function DatasetPreview({
           : data.kind === "timeseries"
             ? ` · 표시 ${Math.min(16, data.series.length)}개 파형`
             : data.kind === "categorical"
-              ? ` · ${Math.min(120, data.values.length)}행`
+              ? ` · ${Math.min(180, data.values.length)}행`
               : ""}
       </figcaption>
     </figure>

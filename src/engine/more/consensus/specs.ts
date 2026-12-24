@@ -344,6 +344,7 @@ export const consensusSpecs = {
       observe:
         "시점 1만 보면 위아래를, 시점 2만 보면 좌우를 가르지 못합니다. 서로 맞춘 뒤에야 네 무리가 갈립니다.",
       params: { k: 4, lambda: 0.5, bandwidth: 1, iterations: 10 },
+      previewGiven: true,
       extraParams: { k: 3 },
       limitParams: { k: 3 },
       count: 120,
