@@ -28,7 +28,9 @@ export function DatasetPreview({
     : displayPoints(data);
   const categoricalGroups =
     data.kind === "categorical" && labels
-      ? [...new Set(labels.filter((label) => label >= 0))].slice(0, 4)
+      ? [...new Set(labels.filter((label) => label >= 0))]
+          .sort((a, b) => a - b)
+          .slice(0, 4)
       : [];
   let view;
   if (data.kind === "matrix") {

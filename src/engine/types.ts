@@ -66,7 +66,7 @@ export type Algorithm = (typeof firstVolume)[number] | MoreId;
 export const algorithms: readonly Algorithm[] = [
   ...firstVolume,
   // While a group is being written, only finished entries are listed.
-  ...moreAlgorithms.filter((id) => moreSpecs[id]),
+  ...moreAlgorithms,
 ];
 export interface Point {
   x: number;

@@ -15,9 +15,7 @@ export interface Field {
 }
 export const fields: Record<Algorithm, Field[]> = {
   ...(Object.fromEntries(
-    moreAlgorithms
-      .filter((id) => moreSpecs[id])
-      .map((id) => [id, moreSpecs[id].fields]),
+    moreAlgorithms.map((id) => [id, moreSpecs[id].fields]),
   ) as Record<MoreId, Field[]>),
   ...nextFields,
   "K-Medians": [

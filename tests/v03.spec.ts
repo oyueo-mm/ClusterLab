@@ -252,7 +252,7 @@ test(
       .getByRole("button", { name: "ROCK 실험실 열기", exact: true })
       .click();
     await expect(page.getByLabel("알고리즘 선택")).toHaveText("ROCK");
-    await expect(page.locator(".status")).toHaveText("준비됨");
+    await ready(page);
     await page.goto("#data");
     const next = page.waitForEvent("download");
     await page.getByRole("button", { name: "JSON", exact: true }).click();

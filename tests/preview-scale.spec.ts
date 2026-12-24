@@ -88,7 +88,7 @@ async function metrics(page: Page) {
 test("all real Worker clips survive catalog scrolling and filters, with bounded Workers", async ({
   page,
 }, info) => {
-  test.setTimeout(180000);
+  test.setTimeout(300000);
   await instrument(page);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));

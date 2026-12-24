@@ -232,6 +232,7 @@ export const deepSpecs = {
       ],
     },
     recommend: {
+      previewCount: 120,
       primary: "deep-bent",
       extra: "deep-glyphs",
       limit: "deep-arcs",
@@ -359,6 +360,7 @@ export const deepSpecs = {
     },
     workingBytes: (n, o) => bytes(n, o) + n * n * 48,
     recommend: {
+      previewCount: 120,
       primary: "deep-arcs",
       extra: "deep-bent",
       limit: "deep-sheet",

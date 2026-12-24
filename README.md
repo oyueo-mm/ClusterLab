@@ -8,7 +8,7 @@
 
 **군집화 알고리즘 도감 & 시뮬레이션**
 
-알고리즘 57가지가 점을 나누는 과정을 한 단계씩 재생하고 되감아 봅니다.
+알고리즘 132가지가 점을 나누는 과정을 한 단계씩 재생하고 되감아 봅니다.
 
 [**도감**](https://oyueo-mm.github.io/ClusterLab/#/catalog) &nbsp;·&nbsp; [**시뮬레이션**](https://oyueo-mm.github.io/ClusterLab/#/lab/K-Means) &nbsp;·&nbsp; [비교](https://oyueo-mm.github.io/ClusterLab/#/compare)
 
@@ -24,7 +24,7 @@
 
 <img src="docs/readme/lab.webp" alt="K-Means가 세 군집을 찾은 시뮬레이션 화면" width="100%" />
 
-미리 만든 애니메이션이 아니라, 브라우저가 계산한 기록을 그대로 재생합니다. 처음 몇 단계는 천천히, 반복은 빠르게 지나갑니다. 점과 파라미터를 바꾸면 바로 다시 계산합니다.
+미리 만든 애니메이션이 아니라, 브라우저가 계산한 기록을 그대로 재생합니다. 처음 몇 단계는 천천히, 반복은 빠르게 지나갑니다. 빈 화면에 점을 찍거나 파라미터를 바꾸면 결과가 바로 바뀝니다.
 
 <kbd>Space</kbd> 재생 &nbsp; <kbd>←</kbd> <kbd>→</kbd> 한 단계 &nbsp; <kbd>/</kbd> 알고리즘 찾기
 
@@ -41,17 +41,17 @@
 
 ## 수록 알고리즘
 
-| 계열 | 알고리즘 |
-| --- | --- |
-| 중심·대표점 | K-Means · PAM · Bisecting K-Means · K-Medians · Mini-Batch K-Means · CLARA · CLARANS · X-Means · G-Means · Dip-Means · DP-Means · K-Modes · K-Prototypes |
-| 밀도 | DBSCAN · HDBSCAN · OPTICS · Mean Shift · Density Peaks · DenStream |
-| 계층 | AGNES · DIANA · ROCK · BIRCH · CURE |
-| 그래프·네트워크 | Spectral Clustering · Affinity Propagation · Louvain · Leiden · Label Propagation · Girvan–Newman · Markov Clustering · Greedy Modularity (CNM) · Fluid Communities · Walktrap · Clique Percolation |
-| 퍼지·제약 | Fuzzy C-Means · Possibilistic C-Means · Fuzzy Possibilistic C-Means · COP-KMeans · PCKMeans · MPCKMeans |
-| 격자·부분공간 | CLIQUE · PROCLUS |
-| 확률·혼합모델 | GMM · Bernoulli Mixture · Poisson Mixture · Multinomial Mixture |
-| 신경망·경쟁 학습 | SOM · LVQ · Neural Gas · Growing Neural Gas |
-| 시계열·행렬·순차 | K-Shape · Bimax · Cheng–Church Biclustering · BSAS · MBSAS · TTSAS |
+| 계열                    | 알고리즘                                                                                                                                                                                                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 중심·대표점 기반        | K-Means · PAM · Bisecting K-Means · K-Medians · Mini-Batch K-Means · CLARA · CLARANS · X-Means · G-Means · Dip-Means · DP-Means · K-Modes · K-Prototypes · Spherical K-Means · Kernel K-Means · Balanced K-Means · K-Means-- · K-Center · Hartigan–Wong K-Means · PAMSIL · PAMMEDSIL |
+| 밀도 기반               | DBSCAN · HDBSCAN · OPTICS · Mean Shift · Density Peaks / CFSFDP · DenStream · SNN Clustering · DENCLUE · LSDBC · DeLiClu · Generalized DBSCAN · GriDBSCAN · ST-DBSCAN · D-Stream · CluStream · Support Vector Clustering                                                             |
+| 계층적 군집화           | AGNES · DIANA · ROCK · BIRCH · CURE · CHAMELEON · FINCH · HACAM · COBWEB · SLINK · CLINK · NN-Chain HAC · Evidence Accumulation Clustering                                                                                                                                           |
+| 그래프·네트워크 기반    | Spectral Clustering · Affinity Propagation · Louvain · Leiden · Label Propagation · Girvan–Newman · Markov Clustering (MCL) · Greedy Modularity (CNM) · Fluid Communities · Walktrap · Clique Percolation · Chinese Whispers · Infomap · BigCLAM · Stochastic Block Model · OSLOM    |
+| 퍼지·제약 기반          | Fuzzy C-Means · Possibilistic C-Means · Fuzzy Possibilistic C-Means · COP-KMeans · PCKMeans · MPCKMeans · Constrained Spectral Clustering                                                                                                                                            |
+| 격자·고차원 부분공간    | CLIQUE · PROCLUS · STING · WaveCluster · BANG · ORCLUS · SUBCLU · PreDeCon · DOC · P3C · DiSH · HiSC · 4C · CASH · LMCLUS · COPAC · ERiC                                                                                                                                             |
+| 확률·혼합모델           | GMM · Bernoulli Mixture · Poisson Mixture · Multinomial Mixture · Bayesian GMM / DP-GMM · Student-t Mixture · Mixture of Factor Analyzers · von Mises–Fisher Mixture · Latent Class Analysis · Gaussian–Uniform Mixture · Beta Mixture · Mixture of Probabilistic PCA                |
+| 신경망·학습 기반        | SOM · LVQ · Neural Gas · Growing Neural Gas · ART1 · Fuzzy ART · SOM-SC · SyncNet · HSyncNet · Sync-SOM · DEC · IDEC · VaDE · DeepCluster · Deep K-Means (DKM) · N2D · DipDECK · DeepECT                                                                                             |
+| 시계열·스트림·특수 기법 | Bimax · Cheng–Church Biclustering · K-Shape · BSAS · MBSAS · TTSAS · StreamKM++ · Leader · Canopy · Spectral Co-Clustering · Spectral Biclustering · Plaid Model                                                                                                                     |
 
 ## 개발
 
@@ -64,6 +64,7 @@ npm run dev
 
 ```
 src/engine/       알고리즘과 계산 기록
+src/engine/more/  계열별로 정의 하나에 묶은 알고리즘
 src/animation/    재생과 그리기
 src/components/   도감, 재생 컨트롤, 분석, 가이드
 src/lab/          시뮬레이션 작업 공간

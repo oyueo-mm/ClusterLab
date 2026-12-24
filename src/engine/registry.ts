@@ -3,9 +3,10 @@ import { algorithmDefaults, algorithms, legacyAlgorithms } from "./types";
 import { isMore, moreAlgorithms } from "./more/ids";
 import { moreSpecs } from "./more/specs";
 const fromSpecs = <T>(pick: (id: (typeof moreAlgorithms)[number]) => T) =>
-  Object.fromEntries(
-    moreAlgorithms.filter((id) => moreSpecs[id]).map((id) => [id, pick(id)]),
-  ) as Record<(typeof moreAlgorithms)[number], T>;
+  Object.fromEntries(moreAlgorithms.map((id) => [id, pick(id)])) as Record<
+    (typeof moreAlgorithms)[number],
+    T
+  >;
 import type { Dataset } from "./dataset";
 import type { Recorder } from "./trace";
 import type { ExperimentPreset } from "../data/structuredPresets";
@@ -191,7 +192,7 @@ export const structuredAlgorithms: readonly Algorithm[] = [
   "Possibilistic C-Means",
   "Fuzzy Possibilistic C-Means",
   "MPCKMeans",
-  ...moreAlgorithms.filter((id) => moreSpecs[id]?.inputs.length),
+  ...moreAlgorithms.filter((id) => moreSpecs[id].inputs.length),
 ];
 export const communityAlgorithms: readonly Algorithm[] = [
   "Louvain",

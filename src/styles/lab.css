@@ -212,6 +212,17 @@
 .canvas-wrap:has(.draw-tools [aria-pressed="true"]) canvas {
   cursor: crosshair;
 }
+.canvas-wrap .space-switch {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 34px;
+  background: var(--paper);
+}
+.canvas-wrap .space-switch button[aria-pressed="true"] {
+  background: var(--sheet);
+  box-shadow: none;
+}
 .canvas-constraint-options,
 select.canvas-constraint-options {
   position: absolute;

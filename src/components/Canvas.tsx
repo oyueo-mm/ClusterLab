@@ -2,8 +2,14 @@ import { Eraser, LocateFixed, Pencil } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Algorithm, Edge, Point, Trace } from "../engine/types";
 import { emptyState } from "../engine/types";
-import { stateAt } from "../engine/trace";
+import { ease, stateAt } from "../engine/trace";
 import { draw, unproject, type View } from "../animation/renderer";
+import {
+  between,
+  latentFrame,
+  latentPlace,
+  learnsSpace,
+} from "../animation/latent";
 import { LabelFlow } from "../animation/labelFlow";
 import { traceIdentity } from "../animation/identity";
 import { PointStroke } from "../editor/stroke";
@@ -91,8 +97,10 @@ export function Canvas(props: Props) {
   const [constraintLines, setConstraintLines] = useState<
     "original" | "violated" | "none"
   >("original");
+  const [space, setSpace] = useState<"latent" | "given">("latent");
+  const latent = learnsSpace(props.algorithm) && space === "latent";
   const ref = useRef<HTMLCanvasElement>(null),
-    latest = useRef(props),
+    latest = useRef<Props & { latent?: boolean }>(props),
     view = useRef<View>({ zoom: 1, panX: 0, panY: 0 }),
     drag = useRef<Gesture | null>(null),
     preview = useRef<Point[] | null>(null),
@@ -100,7 +108,7 @@ export function Canvas(props: Props) {
     touched = useRef(false),
     pointers = useRef(new Map<number, { x: number; y: number }>()),
     pinch = useRef(0);
-  latest.current = { ...props, constraintLines };
+  latest.current = { ...props, constraintLines, latent };
   const finish = useCallback((commit: boolean, release = true) => {
     const gesture = drag.current;
     drag.current = null;
@@ -221,46 +229,53 @@ export function Canvas(props: Props) {
       );
       if (trace && points === p.points)
         shown = { points, labels: cache.to.labels };
+      const framed = p.latent ? latentFrame : points;
       if (touched.current) fitted = null;
       if (
         (p.minimal || (!p.edit && !touched.current)) &&
         points.length &&
-        (fitted?.points !== points || fitted.w !== w || fitted.h !== h)
+        (fitted?.points !== framed || fitted.w !== w || fitted.h !== h)
       ) {
-        fitted = { points, w, h };
+        fitted = { points: framed, w, h };
         view.current = p.minimal
           ? fitView(
-              points,
+              framed,
               w,
               h,
               Math.min(104, w * 0.36),
               Math.min(112, h * 0.44),
             )
-          : fitView(points, w, h, 128, Math.min(156, h * 0.34));
+          : fitView(framed, w, h, 128, Math.min(156, h * 0.34));
+      }
+      const t = reducedMotion.matches ? 0 : position - index;
+      let places = points,
+        { from, to } = cache;
+      if (reducedMotion.matches) to = from;
+      const end = p.latent ? latentPlace(to) : null;
+      if (end) {
+        // Points travel from where they were to where the network now puts them.
+        const start = latentPlace(from);
+        places = between(start?.points ?? points, end.points, ease(t));
+        from = {
+          ...from,
+          centers: start?.centers ?? [],
+        };
+        to = { ...to, centers: end.centers };
       }
       const ctx = canvas.getContext("2d")!;
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-      draw(
-        ctx,
-        w,
-        h,
-        points,
-        cache.from,
-        reducedMotion.matches ? cache.from : cache.to,
-        reducedMotion.matches ? 0 : position - index,
-        {
-          algorithm: p.algorithm,
-          view: view.current,
-          selected: p.selected ?? [],
-          time: now,
-          decision: true,
-          minimal: p.minimal,
-          nativeAxes: p.nativeAxes,
-          constraintLines: p.constraintLines,
-          flow,
-          network: p.network,
-        },
-      );
+      draw(ctx, w, h, places, from, to, t, {
+        algorithm: p.algorithm,
+        view: view.current,
+        selected: p.selected ?? [],
+        time: now,
+        decision: true,
+        minimal: p.minimal,
+        nativeAxes: p.nativeAxes,
+        constraintLines: p.constraintLines,
+        flow,
+        network: p.network,
+      });
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -311,6 +326,22 @@ export function Canvas(props: Props) {
           <option value="violated">위반된 원래 관계</option>
           <option value="none">제약선 숨김</option>
         </select>
+      )}
+      {learnsSpace(props.algorithm) && !props.minimal && (
+        <div className="space-switch segmented" role="group" aria-label="좌표">
+          <button
+            aria-pressed={space === "latent"}
+            onClick={() => setSpace("latent")}
+          >
+            잠재 공간
+          </button>
+          <button
+            aria-pressed={space === "given"}
+            onClick={() => setSpace("given")}
+          >
+            원본
+          </button>
+        </div>
       )}
       <canvas
         ref={ref}

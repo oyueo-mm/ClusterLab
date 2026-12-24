@@ -98,37 +98,37 @@
     "number": 10,
     "name": "Spherical K-Means",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Spherical K-Means"
   },
   {
     "number": 11,
     "name": "Kernel K-Means",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Kernel K-Means"
   },
   {
     "number": 12,
     "name": "Balanced K-Means",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Balanced K-Means"
   },
   {
     "number": 13,
     "name": "K-Means--",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "K-Means--"
   },
   {
     "number": 14,
@@ -154,37 +154,37 @@
     "number": 16,
     "name": "K-Center",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "K-Center"
   },
   {
     "number": 17,
     "name": "Hartigan–Wong K-Means",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "변형",
+    "input": "points2d",
+    "engine": "Hartigan–Wong K-Means"
   },
   {
     "number": 18,
     "name": "PAMSIL",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "PAMSIL"
   },
   {
     "number": 19,
     "name": "PAMMEDSIL",
     "family": "A 중심·대표점 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "변형",
+    "input": "points2d",
+    "engine": "PAMMEDSIL"
   },
   {
     "number": 20,
@@ -253,10 +253,10 @@
     "number": 26,
     "name": "Constrained Spectral Clustering",
     "family": "B 퍼지·제약 기반",
-    "status": "원문·정의 예비 검토 · 엔진 미구현",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "constrained",
+    "engine": "Constrained Spectral Clustering",
     "research": "docs/research/NEXT_50_QUEUE.md: 부분 열람·정의 비교, oracle 미실행"
   },
   {
@@ -273,64 +273,64 @@
     "number": 28,
     "name": "SNN Clustering",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "SNN Clustering"
   },
   {
     "number": 29,
     "name": "DENCLUE",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "DENCLUE"
   },
   {
     "number": 30,
     "name": "LSDBC",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "LSDBC"
   },
   {
     "number": 31,
     "name": "DeLiClu",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "DeLiClu"
   },
   {
     "number": 32,
     "name": "Generalized DBSCAN",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "Generalized DBSCAN"
   },
   {
     "number": 33,
     "name": "GriDBSCAN",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "변형",
+    "input": "points2d",
+    "engine": "GriDBSCAN"
   },
   {
     "number": 34,
     "name": "ST-DBSCAN",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "ST-DBSCAN"
   },
   {
     "number": 35,
@@ -347,28 +347,28 @@
     "number": 36,
     "name": "D-Stream",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "stream",
+    "engine": "D-Stream"
   },
   {
     "number": 37,
     "name": "CluStream",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "stream",
+    "engine": "CluStream"
   },
   {
     "number": 38,
     "name": "Support Vector Clustering",
     "family": "C 밀도·온라인 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Support Vector Clustering"
   },
   {
     "number": 39,
@@ -384,76 +384,76 @@
     "number": 40,
     "name": "CHAMELEON",
     "family": "D 계층·혼합 접근",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "CHAMELEON"
   },
   {
     "number": 41,
     "name": "FINCH",
     "family": "D 계층·혼합 접근",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "FINCH"
   },
   {
     "number": 42,
     "name": "HACAM",
     "family": "D 계층·혼합 접근",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "HACAM"
   },
   {
     "number": 43,
     "name": "COBWEB",
     "family": "D 계층·혼합 접근",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "categorical",
+    "engine": "COBWEB"
   },
   {
     "number": 44,
     "name": "SLINK",
     "family": "D 계층·혼합 접근",
-    "status": "정의·관계 조사 · 미구현",
-    "classification": "최적화 (single linkage)",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "변형",
+    "input": "points2d",
+    "engine": "SLINK",
     "research": "docs/research/TAXONOMY.md: 원문/공식 문서 접근 여부 구분"
   },
   {
     "number": 45,
     "name": "CLINK",
     "family": "D 계층·혼합 접근",
-    "status": "정의·관계 조사 · 미구현",
-    "classification": "구현 기법 (complete 유사, 순서 의존성 주의)",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "변형",
+    "input": "points2d",
+    "engine": "CLINK",
     "research": "docs/research/TAXONOMY.md: 원문/공식 문서 접근 여부 구분"
   },
   {
     "number": 46,
     "name": "NN-Chain HAC",
     "family": "D 계층·혼합 접근",
-    "status": "정의·관계 조사 · 미구현",
-    "classification": "최적화 (linkage별 조건)",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "변형",
+    "input": "points2d",
+    "engine": "NN-Chain HAC",
     "research": "docs/research/TAXONOMY.md: 원문/공식 문서 접근 여부 구분"
   },
   {
     "number": 47,
     "name": "Evidence Accumulation Clustering",
     "family": "D 계층·혼합 접근",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Evidence Accumulation Clustering"
   },
   {
     "number": 48,
@@ -512,10 +512,10 @@
     "number": 53,
     "name": "Chinese Whispers",
     "family": "E 그래프·네트워크 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "graph|numeric",
+    "engine": "Chinese Whispers"
   },
   {
     "number": 54,
@@ -543,10 +543,10 @@
     "number": 56,
     "name": "Infomap",
     "family": "E 그래프·네트워크 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "graph|numeric",
+    "engine": "Infomap"
   },
   {
     "number": 57,
@@ -596,28 +596,28 @@
     "number": 61,
     "name": "BigCLAM",
     "family": "E 그래프·네트워크 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "graph|numeric",
+    "engine": "BigCLAM"
   },
   {
     "number": 62,
     "name": "Stochastic Block Model",
     "family": "E 그래프·네트워크 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "모형",
+    "input": "graph|numeric",
+    "engine": "Stochastic Block Model"
   },
   {
     "number": 63,
     "name": "OSLOM",
     "family": "E 그래프·네트워크 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "graph|numeric",
+    "engine": "OSLOM"
   },
   {
     "number": 64,
@@ -634,28 +634,28 @@
     "number": 65,
     "name": "STING",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "STING"
   },
   {
     "number": 66,
     "name": "WaveCluster",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "WaveCluster"
   },
   {
     "number": 67,
     "name": "BANG",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "BANG"
   },
   {
     "number": 68,
@@ -672,147 +672,147 @@
     "number": 69,
     "name": "ORCLUS",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "ORCLUS"
   },
   {
     "number": 70,
     "name": "SUBCLU",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "SUBCLU"
   },
   {
     "number": 71,
     "name": "PreDeCon",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "PreDeCon"
   },
   {
     "number": 72,
     "name": "DiSH",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "DiSH"
   },
   {
     "number": 73,
     "name": "HiSC",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "HiSC"
   },
   {
     "number": 74,
     "name": "4C",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "4C"
   },
   {
     "number": 75,
     "name": "CASH",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "CASH"
   },
   {
     "number": 76,
     "name": "LMCLUS",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "LMCLUS"
   },
   {
     "number": 77,
     "name": "DOC",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "DOC"
   },
   {
     "number": 78,
     "name": "P3C",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "P3C"
   },
   {
     "number": 79,
     "name": "COPAC",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "COPAC"
   },
   {
     "number": 80,
     "name": "ERiC",
     "family": "F 격자·고차원 부분공간 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "ERiC"
   },
   {
     "number": 81,
     "name": "Bayesian GMM / DP-GMM",
     "family": "G 확률·혼합모델",
-    "status": "정의·관계 조사 · 미구현",
-    "classification": "분리 검토 필요 (finite Bayesian/DP)",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Bayesian GMM / DP-GMM",
     "research": "docs/research/TAXONOMY.md: 원문/공식 문서 접근 여부 구분"
   },
   {
     "number": 82,
     "name": "Student-t Mixture",
     "family": "G 확률·혼합모델",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Student-t Mixture"
   },
   {
     "number": 83,
     "name": "Mixture of Factor Analyzers",
     "family": "G 확률·혼합모델",
-    "status": "정의·관계 조사 · 미구현",
-    "classification": "모형 (요인분석 혼합)",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "Mixture of Factor Analyzers",
     "research": "docs/research/TAXONOMY.md: 원문/공식 문서 접근 여부 구분"
   },
   {
     "number": 84,
     "name": "von Mises–Fisher Mixture",
     "family": "G 확률·혼합모델",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "von Mises–Fisher Mixture"
   },
   {
     "number": 85,
@@ -840,20 +840,20 @@
     "number": 87,
     "name": "Latent Class Analysis",
     "family": "G 확률·혼합모델",
-    "status": "정의·관계 조사 · 미구현",
-    "classification": "모델 (binary 경우 Bernoulli와 중복)",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "모형",
+    "input": "categorical",
+    "engine": "Latent Class Analysis",
     "research": "docs/research/TAXONOMY.md: 원문/공식 문서 접근 여부 구분"
   },
   {
     "number": 88,
     "name": "Gaussian–Uniform Mixture",
     "family": "G 확률·혼합모델",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Gaussian–Uniform Mixture"
   },
   {
     "number": 89,
@@ -870,19 +870,19 @@
     "number": 90,
     "name": "Beta Mixture",
     "family": "G 확률·혼합모델",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Beta Mixture"
   },
   {
     "number": 91,
     "name": "Mixture of Probabilistic PCA",
     "family": "G 확률·혼합모델",
-    "status": "정의·관계 조사 · 미구현",
-    "classification": "모형 변형 (PPCA 혼합)",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "Mixture of Probabilistic PCA",
     "research": "docs/research/TAXONOMY.md: 원문/공식 문서 접근 여부 구분"
   },
   {
@@ -909,127 +909,127 @@
     "number": 94,
     "name": "ART1",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric|matrix",
+    "engine": "ART1"
   },
   {
     "number": 95,
     "name": "Fuzzy ART",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Fuzzy ART"
   },
   {
     "number": 96,
     "name": "SOM-SC",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "변형",
+    "input": "points2d",
+    "engine": "SOM-SC"
   },
   {
     "number": 97,
     "name": "SyncNet",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "SyncNet"
   },
   {
     "number": 98,
     "name": "HSyncNet",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "HSyncNet"
   },
   {
     "number": 99,
     "name": "Sync-SOM",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Sync-SOM"
   },
   {
     "number": 100,
     "name": "DEC",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "DEC"
   },
   {
     "number": 101,
     "name": "IDEC",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "IDEC"
   },
   {
     "number": 102,
     "name": "VaDE",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "VaDE"
   },
   {
     "number": 103,
     "name": "DeepCluster",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "DeepCluster"
   },
   {
     "number": 104,
     "name": "Deep K-Means (DKM)",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "Deep K-Means (DKM)"
   },
   {
     "number": 105,
     "name": "N2D",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "N2D"
   },
   {
     "number": 106,
     "name": "DipDECK",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "DipDECK"
   },
   {
     "number": 107,
     "name": "DeepECT",
     "family": "H 신경망·딥러닝 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "numeric",
+    "engine": "DeepECT"
   },
   {
     "number": 108,
@@ -1065,38 +1065,38 @@
     "number": 111,
     "name": "Leader",
     "family": "I 순차·이중군집·특수 데이터 기반",
-    "status": "원문·정의 예비 검토 · 엔진 미구현",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null,
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Leader",
     "research": "docs/research/NEXT_50_QUEUE.md: 부분 열람·정의 비교, oracle 미실행"
   },
   {
     "number": 112,
     "name": "Canopy",
     "family": "I 순차·이중군집·특수 데이터 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "Canopy"
   },
   {
     "number": 113,
     "name": "Spectral Co-Clustering",
     "family": "I 순차·이중군집·특수 데이터 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "matrix",
+    "engine": "Spectral Co-Clustering"
   },
   {
     "number": 114,
     "name": "Spectral Biclustering",
     "family": "I 순차·이중군집·특수 데이터 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "matrix",
+    "engine": "Spectral Biclustering"
   },
   {
     "number": 115,
@@ -1113,10 +1113,10 @@
     "number": 116,
     "name": "Plaid Model",
     "family": "I 순차·이중군집·특수 데이터 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "matrix",
+    "engine": "Plaid Model"
   },
   {
     "number": 117,
@@ -1133,10 +1133,10 @@
     "number": 118,
     "name": "StreamKM++",
     "family": "I 순차·이중군집·특수 데이터 기반",
-    "status": "미조사",
-    "classification": "분류 검토 필요",
-    "input": "입력 계약 조사 필요",
-    "engine": null
+    "status": "제한 범위 구현 · 독립 수치 검산",
+    "classification": "알고리즘",
+    "input": "points2d",
+    "engine": "StreamKM++"
   },
   {
     "number": 119,
