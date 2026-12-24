@@ -47,9 +47,21 @@ export default function Catalog({
   );
   const set = (key: string, value: string, replace = false) =>
     onFilter({ ...filters, [key]: value }, replace);
+  const needle = normalizeSearch(filters.q ?? "");
+  // Names closest to the query come first; the rest keep the catalog order.
+  const distance = (a: (typeof entries)[number]) => {
+    const names = [a.name, a.koreanName].map(normalizeSearch);
+    return names.includes(needle)
+      ? 0
+      : names.some((name) => name.startsWith(needle))
+        ? 1
+        : names.some((name) => name.includes(needle))
+          ? 2
+          : 3;
+  };
   const visible = entries.filter(
     (a) =>
-      normalizeSearch(a.search).includes(normalizeSearch(filters.q ?? "")) &&
+      normalizeSearch(a.search).includes(needle) &&
       (!filters.category || categoryOf(a.name) === filters.category) &&
       (!filters.family || a.family === filters.family) &&
       (!filters.input || a.input === filters.input) &&
@@ -64,6 +76,7 @@ export default function Catalog({
         (key) => !filters[key] || a.capabilities[key as "autoK"] === true,
       ),
   );
+  if (needle) visible.sort((a, b) => distance(a) - distance(b));
   const capabilities = [
     ["autoK", "군집 수 자동 결정"],
     ["noiseLabels", "노이즈 지원"],

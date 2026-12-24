@@ -37,7 +37,16 @@ test("catalog lists every engine and filters without overflow", async ({
     registry["Bisecting K-Means"].koreanName,
   );
   await page.getByLabel("알고리즘 검색", { exact: true }).fill("Fuzzy C-Means");
-  await expect(page.locator(".catalog-grid article")).toHaveCount(1);
+  // Its variants are found too, after the exact name.
+  await expect(page.locator(".catalog-grid .card-name").first()).toHaveText(
+    registry["Fuzzy C-Means"].koreanName,
+  );
+  expect(await page.locator(".catalog-grid article").count()).toBeLessThan(6);
+  await page.getByLabel("알고리즘 검색", { exact: true }).fill("SCAN");
+  await expect(page.locator(".catalog-grid .card-name").first()).toHaveText(
+    registry["SCAN (Structural Clustering)"].koreanName,
+  );
+  await page.getByLabel("알고리즘 검색", { exact: true }).fill("Fuzzy C-Means");
   for (const width of [1920, 1440, 1024, 800, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(
@@ -50,7 +59,7 @@ test("catalog lists every engine and filters without overflow", async ({
     path: `test-results/catalog-${info.project.name}.png`,
     fullPage: true,
   });
-  await page.locator(".catalog-grid article").getByRole("link").click();
+  await page.locator(".catalog-grid article").first().getByRole("link").click();
   await expect(page.getByLabel("알고리즘 선택", { exact: true })).toHaveText(
     "Fuzzy C-Means",
   );
