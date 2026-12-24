@@ -1,3 +1,4 @@
+import { waveLanes } from "../animation/waveLanes";
 import { matrixOrder } from "../animation/matrixOrder";
 import { displayPoints, type Dataset } from "../engine/dataset";
 import { palette, field } from "../animation/renderer";
@@ -70,23 +71,32 @@ export function DatasetPreview({
       </g>
     ));
   } else if (data.kind === "timeseries") {
-    const series = data.series.slice(0, 16),
+    const series = data.series.slice(0, 36),
       max = Math.max(1, ...series.flatMap((s) => s.values.map(Math.abs)));
-    view = series.map((s, i) => (
-      <polyline
-        key={s.id}
-        fill="none"
-        stroke={color(i)}
-        opacity=".65"
-        strokeWidth="1.6"
-        points={s.values
-          .map(
-            (v, j) =>
-              `${10 + (280 * j) / Math.max(1, s.values.length - 1)},${75 - (v / max) * 60}`,
-          )
-          .join(" ")}
-      />
-    ));
+    const lane = waveLanes(labels?.slice(0, series.length));
+    view = series.map((s, i) => {
+      const { middle, height } = lane(labels?.[i]);
+      return (
+        <polyline
+          key={s.id}
+          className="record"
+          fill="none"
+          stroke={color(i)}
+          opacity=".65"
+          strokeWidth="1.4"
+          vectorEffect="non-scaling-stroke"
+          style={{
+            transform: `translateY(${10 + 130 * middle}px) scaleY(${height})`,
+          }}
+          points={s.values
+            .map(
+              (v, j) =>
+                `${10 + (280 * j) / Math.max(1, s.values.length - 1)},${(-v / max) * 60}`,
+            )
+            .join(" ")}
+        />
+      );
+    });
   } else if (data.kind === "categorical") {
     // One line per record; its place follows its cluster, its shades are the values.
     const rows = data.values.slice(0, 180),
@@ -234,7 +244,7 @@ export function DatasetPreview({
         {data.kind === "matrix"
           ? ` · 표시 ${Math.min(24, data.values.length)}행×${Math.min(32, data.values[0].length)}열`
           : data.kind === "timeseries"
-            ? ` · 표시 ${Math.min(16, data.series.length)}개 파형`
+            ? ` · 표시 ${Math.min(36, data.series.length)}개 파형`
             : data.kind === "categorical"
               ? ` · ${Math.min(180, data.values.length)}행`
               : ""}

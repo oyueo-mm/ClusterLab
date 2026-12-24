@@ -1259,6 +1259,42 @@
     "category": "fuzzy",
     "validation": "independent-numpy"
   },
+  "HMM Clustering": {
+    "summary": "움직이는 방식이 같은 시계열끼리 묶습니다. 시계열은 보이지 않는 상태를 오가며 값을 내놓는다고 보고, 상태의 높이와 옮겨 가는 확률이 비슷한 것을 한 군집으로 봅니다.",
+    "related": ["K-Shape", "GMM"],
+    "category": "mixture",
+    "validation": "independent-reference-fixture"
+  },
+  "Mixture of Regressions": {
+    "summary": "x와 y의 관계가 같은 점끼리 묶습니다. 군집마다 직선을 하나씩 두고, 가까이 모인 점이 아니라 같은 직선을 따르는 점을 찾습니다.",
+    "related": ["LMCLUS", "GMM", "K-Means"],
+    "category": "mixture",
+    "validation": "independent-numpy"
+  },
+  "HDDC": {
+    "summary": "군집마다 필요한 축만 남겨 고차원 자료를 나눕니다. 군집마다 넓게 퍼진 축 몇 개는 그대로 두고, 나머지 방향은 모두 같은 크기의 잡음으로 묶습니다.",
+    "related": ["GMM", "Mixture of Factor Analyzers"],
+    "category": "mixture",
+    "validation": "independent-sklearn"
+  },
+  "GTM": {
+    "summary": "휘는 격자를 자료에 맞추고 이어진 마디로 묶습니다. 격자의 마디마다 작은 정규분포를 놓아, 자기조직화지도와 닮은 그림을 확률 모형으로 만듭니다.",
+    "related": ["SOM", "GMM", "K-Means"],
+    "category": "mixture",
+    "validation": "independent-reference-fixture"
+  },
+  "NMF Clustering": {
+    "summary": "표를 몇 가지 부분의 합으로 풀어 행을 묶습니다. 부분도 섞는 양도 0 이상이라 빼는 일이 없고, 행마다 가장 많이 든 부분이 군집이 됩니다.",
+    "related": ["K-Means", "Spherical K-Means", "Spectral Co-Clustering"],
+    "category": "special",
+    "validation": "independent-sklearn"
+  },
+  "Archetypal Analysis": {
+    "summary": "자료를 몇 개의 극단을 섞은 것으로 나타냅니다. 원형은 평균이 아니라 구름의 바깥 끝으로 나가고, 점마다 어느 원형을 얼마나 섞었는지 구합니다.",
+    "related": ["K-Means", "Fuzzy C-Means", "NMF Clustering"],
+    "category": "centroid",
+    "validation": "independent-reference-fixture"
+  },
   "Border-Peeling": {
     "summary": "가장자리의 점을 한 껍질씩 벗겨 군집의 중심부를 드러냅니다. 벗긴 점은 가까운 안쪽 점에 이어 두었다가 중심부의 군집을 따르게 합니다.",
     "related": ["DBSCAN", "K-Means", "RNN-DBSCAN"],

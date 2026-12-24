@@ -33,8 +33,8 @@ test("home offers one finder and nine families, and catalog filters are shareabl
     algorithms.length,
   );
 });
-// One algorithm out of six in each part, so parallel runs share the long list.
-const parts = 6;
+// One algorithm out of eight in each part, so parallel runs share the long list.
+const parts = 8;
 for (let part = 0; part < parts; part++)
   test(`each engine opens by ID and runs its actual recommended original data (${part + 1}/${parts})`, async ({
     page,

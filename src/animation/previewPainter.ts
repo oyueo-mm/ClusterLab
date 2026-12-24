@@ -1,3 +1,4 @@
+import { waveLanes, type Lane } from "./waveLanes";
 import { matrixOrder } from "./matrixOrder";
 import { displayPoints, type Dataset } from "../engine/dataset";
 import type { PreviewFrame } from "../engine/preview";
@@ -179,22 +180,36 @@ export function previewPainter(
         ...rows.flat().map(Math.abs),
         ...(frame.centroids ?? []).flat().map(Math.abs),
       );
-      const wave = (row: number[], stroke: string, width: number) => {
+      const before = waveLanes(from.labels),
+        after = waveLanes(frame.labels);
+      const wave = (
+        row: number[],
+        stroke: string,
+        width: number,
+        a: Lane,
+        b: Lane,
+      ) => {
+        const middle = a.middle + (b.middle - a.middle) * t,
+          height = a.height + (b.height - a.height) * t;
         ctx.beginPath();
         ctx.strokeStyle = stroke;
         ctx.lineWidth = width;
         row.forEach((v, j) => {
           const x = 12 + (276 * j) / Math.max(1, row.length - 1),
-            y = 75 - (v / max) * 60;
+            y = 10 + 130 * middle - (v / max) * 60 * height;
           if (j) ctx.lineTo(x, y);
           else ctx.moveTo(x, y);
         });
         ctx.stroke();
       };
       ctx.globalAlpha = 0.35;
-      rows.forEach((row, i) => wave(row, fill(i), 1));
+      rows.forEach((row, i) =>
+        wave(row, fill(i), 1, before(from.labels[i]), after(frame.labels[i])),
+      );
       ctx.globalAlpha = 1;
-      frame.centroids?.forEach((row, i) => wave(row, color(i), 2.5));
+      frame.centroids?.forEach((row, i) =>
+        wave(row, color(i), 2.5, before(i), after(i)),
+      );
     } else {
       let positions = points;
       if (frame.embedding)

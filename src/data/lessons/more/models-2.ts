@@ -136,7 +136,7 @@ export const modelsMapLessons = {
       {
         other: "GMM",
         difference:
-          "GMM의 중심은 서로 상관없이 움직이지만 GTM의 중심은 하나의 매끄러운 면에 묶여 있습니다.",
+          "GMM의 중심은 서로 상관없이 움직이지만 GTM의 중심은 하나의 매끄러운 면에 묶여 있습니다. 두 초승달은 GMM으로도 나뉠 때가 있습니다.",
       },
       {
         other: "K-Means",
@@ -424,7 +424,7 @@ export const modelsMapLessons = {
       {
         other: "K-Means",
         difference:
-          "K-평균의 중심은 군집의 한가운데에, 원형은 구름의 끝에 놓입니다. 또렷이 떨어진 집단을 나누는 일이라면 K-평균이 더 낫습니다.",
+          "K-평균의 중심은 군집의 한가운데에, 원형은 구름의 끝에 놓입니다. 또렷이 떨어진 집단을 나누는 일이라면 K-평균이 더 낫습니다. 세모꼴 추천 데이터에서는 두 방법의 나누기가 거의 같고, 대표가 놓이는 자리만 다릅니다.",
       },
       {
         other: "Fuzzy C-Means",

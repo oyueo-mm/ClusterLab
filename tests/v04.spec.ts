@@ -50,7 +50,7 @@ test("compact task pages retain controls and consistently show Korean preset nam
     fullPage: true,
   });
 });
-const parts = 4;
+const parts = 6;
 for (let part = 0; part < parts; part++)
   test(`executable textbooks render math and real events and switch levels (${part + 1}/${parts})`, async ({
     page,
