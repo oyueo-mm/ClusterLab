@@ -17,6 +17,10 @@ import { subspaceDetails } from "./subspace/details";
 import { recordsDetails } from "./records/details";
 import { consensusDetails } from "./consensus/details";
 import { latentDetails } from "./latent/details";
+import { prototypesDetails } from "./prototypes/details";
+import { modelsDetails } from "./models/details";
+import { cutsDetails } from "./cuts/details";
+import { sequencesDetails } from "./sequences/details";
 import type { AlgorithmDetail } from "../algorithmDetails";
 import type { MoreId } from "./ids";
 export const moreDetails: Record<MoreId, AlgorithmDetail> = {
@@ -39,4 +43,8 @@ export const moreDetails: Record<MoreId, AlgorithmDetail> = {
   ...recordsDetails,
   ...consensusDetails,
   ...latentDetails,
+  ...prototypesDetails,
+  ...modelsDetails,
+  ...cutsDetails,
+  ...sequencesDetails,
 };

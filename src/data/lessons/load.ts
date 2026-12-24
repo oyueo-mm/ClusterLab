@@ -25,6 +25,11 @@ const families: Record<MoreGroup, () => Promise<Record<string, Lesson>>> = {
   records: () => import("./more/records").then((m) => m.recordsLessons),
   consensus: () => import("./more/consensus").then((m) => m.consensusLessons),
   latent: () => import("./more/latent").then((m) => m.latentLessons),
+  prototypes: () =>
+    import("./more/prototypes").then((m) => m.prototypesLessons),
+  models: () => import("./more/models").then((m) => m.modelsLessons),
+  cuts: () => import("./more/cuts").then((m) => m.cutsLessons),
+  sequences: () => import("./more/sequences").then((m) => m.sequencesLessons),
 };
 const familyOf = (algorithm: string) =>
   (Object.keys(moreIds) as MoreGroup[]).find((group) =>

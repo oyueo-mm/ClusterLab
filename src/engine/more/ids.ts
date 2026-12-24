@@ -8,6 +8,10 @@ import { subspaceIds } from "./subspace/ids";
 import { recordsIds } from "./records/ids";
 import { consensusIds } from "./consensus/ids";
 import { latentIds } from "./latent/ids";
+import { prototypesIds } from "./prototypes/ids";
+import { modelsIds } from "./models/ids";
+import { cutsIds } from "./cuts/ids";
+import { sequencesIds } from "./sequences/ids";
 /** The second volume of the encyclopedia, grouped by the module that implements it. */
 export const moreIds = {
   centroid: [
@@ -98,6 +102,10 @@ export const moreIds = {
   records: recordsIds,
   consensus: consensusIds,
   latent: latentIds,
+  prototypes: prototypesIds,
+  models: modelsIds,
+  cuts: cutsIds,
+  sequences: sequencesIds,
 } as const;
 export type MoreGroup = keyof typeof moreIds;
 export type MoreId<G extends MoreGroup = MoreGroup> =

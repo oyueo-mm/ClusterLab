@@ -17,6 +17,10 @@ import { subspaceLessons } from "./subspace";
 import { recordsLessons } from "./records";
 import { consensusLessons } from "./consensus";
 import { latentLessons } from "./latent";
+import { prototypesLessons } from "./prototypes";
+import { modelsLessons } from "./models";
+import { cutsLessons } from "./cuts";
+import { sequencesLessons } from "./sequences";
 export const moreLessons = {
   ...centroidLessons,
   ...densityLessons,
@@ -37,4 +41,8 @@ export const moreLessons = {
   ...recordsLessons,
   ...consensusLessons,
   ...latentLessons,
+  ...prototypesLessons,
+  ...modelsLessons,
+  ...cutsLessons,
+  ...sequencesLessons,
 };

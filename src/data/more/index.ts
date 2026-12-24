@@ -17,6 +17,10 @@ import { subspaceDatasets } from "./subspace";
 import { recordsDatasets } from "./records";
 import { consensusDatasets } from "./consensus";
 import { latentDatasets } from "./latent";
+import { prototypesDatasets } from "./prototypes";
+import { modelsDatasets } from "./models";
+import { cutsDatasets } from "./cuts";
+import { sequencesDatasets } from "./sequences";
 export const moreDatasets = [
   ...centroidDatasets,
   ...densityDatasets,
@@ -37,4 +41,8 @@ export const moreDatasets = [
   ...recordsDatasets,
   ...consensusDatasets,
   ...latentDatasets,
+  ...prototypesDatasets,
+  ...modelsDatasets,
+  ...cutsDatasets,
+  ...sequencesDatasets,
 ];

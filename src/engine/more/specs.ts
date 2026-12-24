@@ -17,6 +17,10 @@ import { subspaceSpecs } from "./subspace/specs";
 import { recordsSpecs } from "./records/specs";
 import { consensusSpecs } from "./consensus/specs";
 import { latentSpecs } from "./latent/specs";
+import { prototypesSpecs } from "./prototypes/specs";
+import { modelsSpecs } from "./models/specs";
+import { cutsSpecs } from "./cuts/specs";
+import { sequencesSpecs } from "./sequences/specs";
 import type { MoreId } from "./ids";
 import type { MoreSpec } from "./spec";
 export const moreSpecs: Record<MoreId, MoreSpec> = {
@@ -39,4 +43,8 @@ export const moreSpecs: Record<MoreId, MoreSpec> = {
   ...recordsSpecs,
   ...consensusSpecs,
   ...latentSpecs,
+  ...prototypesSpecs,
+  ...modelsSpecs,
+  ...cutsSpecs,
+  ...sequencesSpecs,
 };

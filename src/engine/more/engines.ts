@@ -17,6 +17,10 @@ import { subspaceEngines } from "./subspace";
 import { recordsEngines } from "./records";
 import { consensusEngines } from "./consensus";
 import { latentEngines } from "./latent";
+import { prototypesEngines } from "./prototypes";
+import { modelsEngines } from "./models";
+import { cutsEngines } from "./cuts";
+import { sequencesEngines } from "./sequences";
 export const moreEngines = {
   ...centroidEngines,
   ...densityEngines,
@@ -37,4 +41,8 @@ export const moreEngines = {
   ...recordsEngines,
   ...consensusEngines,
   ...latentEngines,
+  ...prototypesEngines,
+  ...modelsEngines,
+  ...cutsEngines,
+  ...sequencesEngines,
 };

@@ -41,6 +41,13 @@ const single: Record<string, CategoryId> = {
   ClusTree: "density",
   STREAM: "density",
   DBSTREAM: "density",
+  "Fuzzy C-Shells": "fuzzy",
+  "NMF Clustering": "special",
+  "Archetypal Analysis": "centroid",
+  "Border-Peeling": "density",
+  "Blurring Mean Shift": "density",
+  "Robust Continuous Clustering": "density",
+  ClusterONE: "graph",
 };
 const groups: Partial<Record<MoreGroup, CategoryId>> = {
   partition: "centroid",
@@ -53,6 +60,10 @@ const groups: Partial<Record<MoreGroup, CategoryId>> = {
   records: "special",
   consensus: "hierarchy",
   latent: "neural",
+  prototypes: "centroid",
+  models: "mixture",
+  cuts: "graph",
+  sequences: "special",
 };
 const byEngine = new Map(candidates.map((c) => [c.engine as string, c.family]));
 function categoryFor(id: Algorithm): CategoryId {
