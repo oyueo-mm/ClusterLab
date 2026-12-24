@@ -1,6 +1,6 @@
 import type { Algorithm } from "../engine/types";
 import type { CategoryId } from "../navigation/categories";
-import json from "./catalogMetadata.json";
+import json from "./catalogMetadata.json" with { type: "json" };
 /** Extracted from lessons and research records by scripts/catalog-metadata.ts. */
 export interface CatalogEntry {
   summary: string;

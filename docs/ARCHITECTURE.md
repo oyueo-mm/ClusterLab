@@ -1,3 +1,7 @@
+## 4차 확장 — 202개
+
+묶음마다 `details.ts`가 생겼다. 화면에 쓰지 않는 연구 기록이며 `scripts/catalogEntry.ts`와 테스트만 읽는다. 새 묶음의 분류도 `scripts/catalogEntry.ts`에서 정한다. 표 데이터는 `src/animation/matrixOrder.ts`로 같은 블록의 행과 열을 모아 그린다.
+
 ## 3차 확장 — 132개
 
 75개를 추가해 미구현이 없다. 구조, 확인한 범위, 줄여서 구현한 부분은 [3차 확장](ALGORITHM_EXPANSION_3.md)에 있다. 아래는 과거 기록이다.

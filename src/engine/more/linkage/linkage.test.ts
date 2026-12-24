@@ -62,7 +62,6 @@ const euclid = (a: number[], b: number[]) =>
 
 describe("every engine of the group", () => {
   for (const id of ids) {
-    const spec = linkageSpecs[id];
     it(`${id}: two rows, duplicates and more clusters than rows`, () => {
       for (const points of [
         line([0, 1]),

@@ -82,7 +82,7 @@ try {
     await page
       .getByRole("button", { name: "알고리즘 둘러보기", exact: true })
       .click();
-    await expect(page.locator(".catalog-grid article")).toHaveCount(132);
+    await expect(page.locator(".catalog-grid article")).toHaveCount(202);
     await page.getByLabel("알고리즘 검색", { exact: true }).fill("DBSCAN");
     await page
       .locator(".catalog-grid article")
