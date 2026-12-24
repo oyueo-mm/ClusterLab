@@ -50,10 +50,57 @@ test("compact task pages retain controls and consistently show Korean preset nam
     fullPage: true,
   });
 });
-test("all executable textbooks render math and real events, switch levels, navigate sections and open lab/comparison", async ({
+const parts = 4;
+for (let part = 0; part < parts; part++)
+  test(`executable textbooks render math and real events and switch levels (${part + 1}/${parts})`, async ({
+    page,
+  }) => {
+    test.setTimeout(120000);
+    await page.goto("#guide");
+    for (const algorithm of algorithms.filter((_, i) => i % parts === part)) {
+      await page
+        .locator(".guide-nav")
+        .getByRole("button", { name: algorithm, exact: true })
+        .click();
+      await expect(page.locator(".lesson-header h1")).toHaveText(algorithm);
+      await expect(page.locator(".guide-article section[id]")).toHaveCount(10);
+      await expect(page.locator(".katex-mathml math").first()).toBeAttached();
+      await expect(page.locator(".katex-error")).toHaveCount(0);
+      await expect(page.locator(".equation-card details")).toHaveCount(0);
+      await page.getByRole("button", { name: "심화", exact: true }).click();
+      await page
+        .locator(".equation-card details")
+        .first()
+        .locator("summary")
+        .click();
+      await expect(
+        page.locator(".equation-card details").first(),
+      ).toHaveAttribute("open", "");
+      expect(
+        await page.locator("#lesson-references a").count(),
+      ).toBeGreaterThanOrEqual(2);
+      const demo = page.locator(".trace-lesson");
+      await expect(demo.getByLabel("재생", { exact: true })).toBeEnabled();
+      const event = demo
+        .locator(".event-links button")
+        .filter({ hasText: / 보기$/ })
+        .first();
+      await event.click();
+      expect(
+        Number(await demo.getByLabel("타임라인", { exact: true }).inputValue()),
+      ).toBeGreaterThan(0);
+      await page.getByRole("button", { name: "기초", exact: true }).click();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+      ).toBe(true);
+    }
+  });
+test("the guide lists every textbook, navigates sections and opens lab/comparison", async ({
   page,
 }, info) => {
-  test.setTimeout(180000);
+  test.setTimeout(60000);
   await page.goto("#guide");
   await expect(
     page.getByRole("heading", { name: "알고리즘 가이드", exact: true }),
@@ -61,45 +108,6 @@ test("all executable textbooks render math and real events, switch levels, navig
   await expect(page.locator(".guide-nav button")).toHaveCount(
     algorithms.length,
   );
-  for (const algorithm of algorithms) {
-    await page
-      .locator(".guide-nav")
-      .getByRole("button", { name: algorithm, exact: true })
-      .click();
-    await expect(page.locator(".lesson-header h1")).toHaveText(algorithm);
-    await expect(page.locator(".guide-article section[id]")).toHaveCount(10);
-    await expect(page.locator(".katex-mathml math").first()).toBeAttached();
-    await expect(page.locator(".katex-error")).toHaveCount(0);
-    await expect(page.locator(".equation-card details")).toHaveCount(0);
-    await page.getByRole("button", { name: "심화", exact: true }).click();
-    await page
-      .locator(".equation-card details")
-      .first()
-      .locator("summary")
-      .click();
-    await expect(
-      page.locator(".equation-card details").first(),
-    ).toHaveAttribute("open", "");
-    expect(
-      await page.locator("#lesson-references a").count(),
-    ).toBeGreaterThanOrEqual(2);
-    const demo = page.locator(".trace-lesson");
-    await expect(demo.getByLabel("재생", { exact: true })).toBeEnabled();
-    const event = demo
-      .locator(".event-links button")
-      .filter({ hasText: / 보기$/ })
-      .first();
-    await event.click();
-    expect(
-      Number(await demo.getByLabel("타임라인", { exact: true }).inputValue()),
-    ).toBeGreaterThan(0);
-    await page.getByRole("button", { name: "기초", exact: true }).click();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth + 1,
-      ),
-    ).toBe(true);
-  }
   await page
     .locator(".guide-nav")
     .getByRole("button", { name: "GMM", exact: true })

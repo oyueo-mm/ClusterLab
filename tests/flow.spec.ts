@@ -116,3 +116,24 @@ test("the home demos switch to the data shape a visitor picks", async ({
     /ready|complete/,
   );
 });
+
+test("a deep method plays in its learned space and can show the given columns", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("#/lab/DEC");
+  await expect(lab(page).getByLabel("재생", { exact: true })).toBeEnabled();
+  await lab(page).getByLabel("마지막으로", { exact: true }).click();
+  const canvas = lab(page).locator("canvas").first();
+  const picture = () =>
+    canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+  await expect(
+    lab(page).getByRole("button", { name: "잠재 공간" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(800);
+  const learned = await picture();
+  await lab(page).getByRole("button", { name: "원본", exact: true }).click();
+  await expect.poll(picture).not.toBe(learned);
+  expect(errors).toEqual([]);
+});

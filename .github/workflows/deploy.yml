@@ -47,11 +47,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "1", args: "--grep-invert @cycle --shard=1/5" }
-          - { name: "2", args: "--grep-invert @cycle --shard=2/5" }
-          - { name: "3", args: "--grep-invert @cycle --shard=3/5" }
-          - { name: "4", args: "--grep-invert @cycle --shard=4/5" }
-          - { name: "5", args: "--grep-invert @cycle --shard=5/5" }
+          - { name: "1", args: "--grep-invert @cycle --shard=1/8" }
+          - { name: "2", args: "--grep-invert @cycle --shard=2/8" }
+          - { name: "3", args: "--grep-invert @cycle --shard=3/8" }
+          - { name: "4", args: "--grep-invert @cycle --shard=4/8" }
+          - { name: "5", args: "--grep-invert @cycle --shard=5/8" }
+          - { name: "6", args: "--grep-invert @cycle --shard=6/8" }
+          - { name: "7", args: "--grep-invert @cycle --shard=7/8" }
+          - { name: "8", args: "--grep-invert @cycle --shard=8/8" }
           # Watch the home demos in real time; mostly waiting, so they share a machine.
           - { name: "cycle", args: "--grep @cycle --workers=3" }
     name: e2e (${{ matrix.name }})

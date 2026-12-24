@@ -22,7 +22,10 @@ test("catalog lists every engine and filters without overflow", async ({
   );
   await page.getByLabel("도감 검증 상태").selectOption("independent-sklearn");
   await page.getByLabel("도감 입력 유형").selectOption("");
-  await expect(page.locator(".catalog-grid article")).toHaveCount(2);
+  await expect(page.locator(".catalog-grid article")).toHaveCount(
+    algorithms.filter((a) => registry[a].validation === "independent-sklearn")
+      .length,
+  );
   await page.getByLabel("도감 검증 상태").selectOption("");
   await page.getByLabel("계층 구조", { exact: true }).check();
   await expect(page.locator(".catalog-grid .card-name")).toContainText([
