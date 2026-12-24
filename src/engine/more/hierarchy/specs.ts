@@ -396,6 +396,7 @@ export const hierarchySpecs: MoreSpecs<"hierarchy"> = {
     },
     workingBytes: (n) => 8 * n * n,
     recommend: {
+      previewCount: 120,
       primary: "moons",
       extra: "blobs",
       limit: "bridge",

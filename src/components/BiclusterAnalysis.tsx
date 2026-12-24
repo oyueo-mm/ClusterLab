@@ -43,6 +43,7 @@ export default function BiclusterAnalysis({
   };
   const statsSource =
     a.scoreSource === "working" ? "마스킹 작업 행렬" : "변경하지 않은 원본";
+  const scored = a.biclusters.some((b) => b.residue !== undefined);
   const pages = Math.max(1, Math.ceil(a.biclusters.length / 10)),
     bp = Math.min(bicPage, pages - 1);
   return (
@@ -54,7 +55,9 @@ export default function BiclusterAnalysis({
       <h3>
         {a.method === "Bimax"
           ? "Bimax 실제 행·열 최대 1-부분행렬"
-          : "Cheng–Church 실제 평균 제곱 잔차"}
+          : a.residue !== undefined || a.workingValues
+            ? "Cheng–Church 실제 평균 제곱 잔차"
+            : `${a.method} · 함께 묶인 행과 열`}
       </h3>
       <p className="small">
         실제 단계 {a.phase} · 원본 {n}행 × {m}열 · 현재 선택{" "}
@@ -237,7 +240,7 @@ export default function BiclusterAnalysis({
                 <th>ID</th>
                 <th>실제 원본 행</th>
                 <th>실제 원본 열</th>
-                <th>MSR</th>
+                {scored && <th>MSR</th>}
               </tr>
             </thead>
             <tbody>
@@ -253,15 +256,17 @@ export default function BiclusterAnalysis({
                       .join(", ")}
                   </td>
                   <td>{b.columns.map((j) => `C${j + 1}`).join(", ")}</td>
-                  <td>
-                    {b.residue?.toPrecision(6)}
-                    {b.originalResidue !== b.residue && (
-                      <span className="small">
-                        {" "}
-                        (부호 미적용 {b.originalResidue?.toPrecision(6)})
-                      </span>
-                    )}
-                  </td>
+                  {scored && (
+                    <td>
+                      {b.residue?.toPrecision(6)}
+                      {b.originalResidue !== b.residue && (
+                        <span className="small">
+                          {" "}
+                          (부호 미적용 {b.originalResidue?.toPrecision(6)})
+                        </span>
+                      )}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

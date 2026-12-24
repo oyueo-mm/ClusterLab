@@ -91,6 +91,7 @@ export const mixtureSpecs: MoreSpecs<"mixture"> = {
     },
     workingBytes: posteriors((o) => o.maxClusters),
     recommend: {
+      previewCount: 120,
       primary: "five",
       extra: "blobs",
       limit: "moons",

@@ -340,6 +340,7 @@ export const correlationSpecs = {
       references: ["https://doi.org/10.1016/j.patcog.2007.01.020"],
     },
     recommend: {
+      previewCount: 150,
       primary: "correlation-segments",
       extra: "diagonal",
       limit: "correlation-crossing",

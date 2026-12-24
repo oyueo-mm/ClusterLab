@@ -21,6 +21,9 @@ export function StepsAnalysisView({
 }) {
   const finite = a.bars?.values.filter(Number.isFinite) ?? [];
   const top = Math.max(1e-12, a.bars?.threshold ?? 0, ...finite);
+  const low = Math.min(0, a.bars?.threshold ?? 0, ...finite);
+  const height = (v: number) => (v / (top - low)) * 105;
+  const floor = 120 + height(low);
   const width = 580 / Math.max(1, a.bars?.values.length ?? 1);
   return (
     <div className="algorithm-analysis">
@@ -50,13 +53,13 @@ export function StepsAnalysisView({
           <svg viewBox="0 0 600 130" role="img" aria-label={a.bars.title}>
             {a.bars.values.map((v, i) => {
               const h = Number.isFinite(v)
-                ? Math.max(1, (Math.max(0, v) / top) * 100)
+                ? Math.max(1, Math.abs(height(v)))
                 : 105;
               return (
                 <rect
                   key={i}
                   x={10 + i * width}
-                  y={118 - h}
+                  y={v < 0 ? floor : floor - h}
                   width={Math.max(0.5, width - (width > 4 ? 1 : 0))}
                   height={h}
                   fill={colour(a.bars!.labels?.[i])}
@@ -67,7 +70,7 @@ export function StepsAnalysisView({
             })}
             {a.bars.threshold !== undefined && (
               <path
-                d={`M10 ${118 - (a.bars.threshold / top) * 100} H590`}
+                d={`M10 ${floor - height(a.bars.threshold)} H590`}
                 stroke={field.alert}
                 strokeDasharray="5 4"
               />

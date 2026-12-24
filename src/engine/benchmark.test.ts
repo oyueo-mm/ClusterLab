@@ -1,12 +1,13 @@
-import { it, expect } from "vitest";
+import { afterAll, describe, it, expect } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { run } from "./run";
 import { algorithms, algorithmDefaults } from "./types";
 import { dataset, dataDefaults } from "../data/presets";
 import { lessons } from "../data/lessons";
 import { displayPoints } from "./dataset";
-it("records reproducible computation / trace sizes at 120 points without timing assertions", () => {
-  const results = algorithms.map((algorithm) => {
+describe("records reproducible computation / trace sizes without timing assertions", () => {
+  const results: object[] = [];
+  it.each(algorithms)("%s", { timeout: 60000 }, (algorithm) => {
     const input = lessons[algorithm].experimentDataset;
     const points = input
         ? displayPoints(input)
@@ -25,7 +26,7 @@ it("records reproducible computation / trace sizes at 120 points without timing 
       trace = run(algorithm, points, params, input);
     expect(trace.steps.length).toBeGreaterThan(1);
     const serialized = JSON.stringify(trace);
-    return {
+    results.push({
       algorithm,
       points: points.length,
       events: trace.steps.length,
@@ -33,9 +34,10 @@ it("records reproducible computation / trace sizes at 120 points without timing 
       traceBytes: serialized.length,
       traceMeasure: "JSON string code units (legacy field), not retained heap",
       traceUtf8Bytes: Buffer.byteLength(serialized, "utf8"),
-    };
+    });
   });
-  mkdirSync(".local", { recursive: true });
-  writeFileSync(".local/benchmark.json", JSON.stringify(results, null, 2));
-  console.info(JSON.stringify(results));
-}, 30000);
+  afterAll(() => {
+    mkdirSync(".local", { recursive: true });
+    writeFileSync(".local/benchmark.json", JSON.stringify(results, null, 2));
+  });
+});

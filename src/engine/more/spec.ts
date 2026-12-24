@@ -61,6 +61,9 @@ export interface MoreSpec {
     /** Rows in the lab; 120 for points and 48 for graphs are good starting sizes. */
     count: number;
     limitCount?: number;
+    /** Cards use 48 rows; some methods need more, or a wider reach, to show their point. */
+    previewCount?: number;
+    previewParams?: Partial<Params>;
   };
   load: () => Promise<MoreEngine>;
 }

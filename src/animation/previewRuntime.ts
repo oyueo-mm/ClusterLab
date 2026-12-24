@@ -1,6 +1,8 @@
 import type { Algorithm } from "../engine/types";
 import type { PreviewClip } from "../engine/preview";
 import { PREVIEW_COUNT } from "../engine/preview";
+import { isMore } from "../engine/more/ids";
+import { moreSpecs } from "../engine/more/specs";
 import { supportsDataset } from "../engine/registry";
 import { displayPoints } from "../engine/dataset";
 import {
@@ -11,8 +13,11 @@ import {
 
 export function previewInput(algorithm: Algorithm) {
   const entry = recommendations[algorithm][0];
+  const count = isMore(algorithm)
+    ? moreSpecs[algorithm].recommend.previewCount
+    : undefined;
   return generateRecommended(entry.datasetId, {
-    count: entry.datasetId === "ordered" ? 12 : PREVIEW_COUNT,
+    count: entry.datasetId === "ordered" ? 12 : (count ?? PREVIEW_COUNT),
   });
 }
 export const previewCache = new Map<Algorithm, PreviewClip>();
@@ -60,7 +65,10 @@ function pump() {
       id: 1,
       purpose: "thumbnail",
       algorithm,
-      params: recommendationParams(algorithm, recommendations[algorithm][0]),
+      params: {
+        ...recommendationParams(algorithm, recommendations[algorithm][0]),
+        ...(isMore(algorithm) && moreSpecs[algorithm].recommend.previewParams),
+      },
       points: displayPoints(data),
       ...(supportsDataset(algorithm, data.kind) ? { dataset: data } : {}),
     });

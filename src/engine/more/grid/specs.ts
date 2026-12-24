@@ -53,6 +53,7 @@ export const gridSpecs = {
     },
     workingBytes: (n, o) => 4 ** Math.min(7, o.level) * 700 + n * 200,
     recommend: {
+      previewCount: 200,
       primary: "moons",
       extra: "outliers",
       limit: "density",
@@ -116,6 +117,7 @@ export const gridSpecs = {
     },
     workingBytes: (n, o) => o.gridBins ** 2 * 160 + n * 64,
     recommend: {
+      previewCount: 200,
       primary: "moons",
       extra: "blobs",
       limit: "five",
@@ -181,6 +183,7 @@ export const gridSpecs = {
     },
     workingBytes: (n, o) => 2 ** Math.min(15, o.level + 1) * 16 + n * 400,
     recommend: {
+      previewCount: 160,
       primary: "blobs",
       extra: "density",
       limit: "moons",
@@ -371,6 +374,7 @@ export const gridSpecs = {
     },
     workingBytes: (n) => n * n * 8,
     recommend: {
+      previewParams: { epsilon: 0.35, minPts: 6 },
       primary: "grid-rods-noisy",
       extra: "grid-subspace",
       limit: "grid-oriented",
