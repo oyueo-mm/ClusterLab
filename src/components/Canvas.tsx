@@ -8,6 +8,7 @@ import {
   between,
   latentFrame,
   latentPlace,
+  learnedSpaceName,
   learnsSpace,
 } from "../animation/latent";
 import { LabelFlow } from "../animation/labelFlow";
@@ -333,7 +334,7 @@ export function Canvas(props: Props) {
             aria-pressed={space === "latent"}
             onClick={() => setSpace("latent")}
           >
-            잠재 공간
+            {learnedSpaceName(props.algorithm)}
           </button>
           <button
             aria-pressed={space === "given"}

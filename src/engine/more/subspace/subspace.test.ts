@@ -1,3 +1,5 @@
+import { subspaceDetails } from "./details";
+import type { AlgorithmDetail } from "../../algorithmDetails";
 import { describe, expect, it } from "vitest";
 import { run } from "../../run";
 import { Recorder, stateAt } from "../../trace";
@@ -722,7 +724,8 @@ describe("subspace group", () => {
       }
   });
   it.each(subspaceIds)("%s replays its recommendations and its card", (id) => {
-    const { recommend: r, detail }: MoreSpec = subspaceSpecs[id];
+    const { recommend: r }: MoreSpec = subspaceSpecs[id],
+      detail: AlgorithmDetail = subspaceDetails[id];
     const go = (dataset: string, count: number, params?: Partial<Params>) =>
       finish(
         id,

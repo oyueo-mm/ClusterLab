@@ -39,7 +39,6 @@ const runs: Field = {
   max: 50,
   hint: "시작점을 바꿔 풀고 가장 좋은 풀이를 씁니다.",
 };
-const traceKinds = ["initialize", "assign", "maximization", "finish"] as const;
 
 export const fuzzySpecs = {
   "Gustafson–Kessel": {
@@ -56,16 +55,6 @@ export const fuzzySpecs = {
     ],
     defaults: { k: 3, fuzziness: 2, warmIterations: 10, iterations: 100 },
     seeded: true,
-    detail: {
-      timeComplexity: "O(TK(nd²+d³))",
-      spaceComplexity: "O(nK+Kd²)",
-      traceKinds: [...traceKinds],
-      visualizations: ["군집별 타원", "소속도 색", "목적함수"],
-      validation: "independent-numpy",
-      limitations:
-        "모든 군집의 부피를 같다고 봅니다. 크기가 크게 다르면 큰 군집의 가장자리를 작은 군집이 가져갑니다.",
-      references: ["https://doi.org/10.1109/CDC.1978.268028"],
-    },
     workingBytes: (n, o) => n * o.k * o.iterations * 24,
     recommend: {
       primary: "fuzzy-directions",
@@ -93,16 +82,6 @@ export const fuzzySpecs = {
     defaults: { k: 3, fuzziness: 2, warmIterations: 10, iterations: 100 },
     seeded: true,
     silhouette: false,
-    detail: {
-      timeComplexity: "O(TK(nd²+d³))",
-      spaceComplexity: "O(nK+Kd²)",
-      traceKinds: [...traceKinds],
-      visualizations: ["군집별 타원", "몫과 넓이", "소속도 최대 변화"],
-      validation: "independent-numpy",
-      limitations:
-        "거리가 지수로 커져 시작 자리에 민감합니다. 잡음도 한 군집이 떠안습니다. K를 고르는 절차는 넣지 않았습니다.",
-      references: ["https://doi.org/10.1109/34.192473"],
-    },
     workingBytes: (n, o) => n * o.k * o.iterations * 24,
     recommend: {
       primary: "fuzzy-sizes",
@@ -142,16 +121,6 @@ export const fuzzySpecs = {
       iterations: 100,
     },
     seeded: true,
-    detail: {
-      timeComplexity: "O(n²d+RTKn²)",
-      spaceComplexity: "O(n²)",
-      traceKinds: [...traceKinds],
-      visualizations: ["실제 대표점", "군집별 비용"],
-      validation: "analytical-tests",
-      limitations:
-        "거리표를 모두 담으므로 큰 데이터에는 무겁습니다. 둥글지 않은 군집은 가르지 못합니다.",
-      references: ["https://doi.org/10.1109/91.940971"],
-    },
     workingBytes: (n) => n * n * 8,
     recommend: {
       primary: "fuzzy-tails",
@@ -188,16 +157,6 @@ export const fuzzySpecs = {
     defaults: { k: 2, gamma: 20, fuzziness: 1.5, runs: 10, iterations: 100 },
     seeded: true,
     silhouette: false,
-    detail: {
-      timeComplexity: "O(n²d+RTKn²)",
-      spaceComplexity: "O(n²)",
-      traceKinds: [...traceKinds],
-      visualizations: ["휘어진 경계", "소속도 색", "시도별 목적함수"],
-      validation: "analytical-tests",
-      limitations:
-        "가우시안 커널만 씁니다. 평균이 특징 공간에 있어 중심을 그릴 수 없습니다. 동심원에서는 목적함수가 작은 답이 두 원을 반으로 자릅니다.",
-      references: ["https://doi.org/10.1016/j.fss.2009.10.021"],
-    },
     workingBytes: (n) => n * n * 8 + n * 1296 * 8,
     recommend: {
       primary: "moons",
@@ -249,16 +208,6 @@ export const fuzzySpecs = {
     noiseLabels: true,
     unassignedLabel: "잡음",
     seeded: true,
-    detail: {
-      timeComplexity: "O(RTnKd)",
-      spaceComplexity: "O(nK)",
-      traceKinds: [...traceKinds],
-      visualizations: ["잡음 거리 원", "소속도 색", "목적함수"],
-      validation: "independent-numpy",
-      limitations:
-        "잡음 거리가 하나뿐이라, 넓게 퍼진 군집은 가장자리가 잡음으로 떨어지고 촘촘한 군집은 먼 점까지 받아들입니다.",
-      references: ["https://doi.org/10.1016/0167-8655(91)90002-4"],
-    },
     workingBytes: (n, o) => n * (o.k + 1) * o.iterations * o.runs * 16,
     recommend: {
       primary: "fuzzy-outliers",

@@ -1,3 +1,4 @@
+import { linkageDetails } from "./details";
 import { describe, expect, it } from "vitest";
 import { run } from "../../run";
 import { stateAt } from "../../trace";
@@ -79,7 +80,7 @@ describe("every engine of the group", () => {
     it(`${id}: only emits the events it declares`, () => {
       const { trace } = finish(id, preset("blobs", 48), { k: 3 });
       expect([...new Set(trace.steps.map((s) => s.kind))].sort()).toEqual(
-        spec.detail.traceKinds
+        linkageDetails[id].traceKinds
           .filter((k) => trace.steps.some((s) => s.kind === k))
           .sort(),
       );

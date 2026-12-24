@@ -44,7 +44,6 @@ export interface MoreSpec {
   classification?:
     "algorithm" | "variant" | "model-family" | "related-learning";
   unassignedLabel?: string;
-  detail: AlgorithmDetail;
   /** Extra working memory in bytes, on top of 192 bytes a row. */
   workingBytes?: (n: number, params: Params) => number;
   recommend: {
@@ -70,4 +69,8 @@ export interface MoreSpec {
   load: () => Promise<MoreEngine>;
 }
 export type MoreSpecs<G extends MoreGroup> = Record<MoreId<G>, MoreSpec>;
+export type MoreDetails<G extends MoreGroup> = Record<
+  MoreId<G>,
+  AlgorithmDetail
+>;
 export type MoreEngines<G extends MoreGroup> = Record<MoreId<G>, MoreEngine>;

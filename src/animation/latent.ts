@@ -2,12 +2,14 @@ import type { Point, State } from "../engine/types";
 import { isMore, moreIds } from "../engine/more/ids";
 import type { Algorithm } from "../engine/types";
 
+const networks: readonly string[] = [...moreIds.deep, ...moreIds.latent];
+const projections: readonly string[] = ["SubKmeans", "LDA-K-Means"];
 /** Methods whose clusters live in a space they learn, not in the given columns. */
 export const learnsSpace = (algorithm: Algorithm) =>
   isMore(algorithm) &&
-  ([...moreIds.deep, ...moreIds.latent] as readonly string[]).includes(
-    algorithm,
-  );
+  (networks.includes(algorithm) || projections.includes(algorithm));
+export const learnedSpaceName = (algorithm: Algorithm) =>
+  projections.includes(algorithm) ? "찾은 축" : "잠재 공간";
 
 export interface LatentFrame {
   points: Point[];

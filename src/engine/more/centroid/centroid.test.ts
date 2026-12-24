@@ -662,6 +662,19 @@ describe("Constrained Spectral Clustering", () => {
         [0, 0, 2],
       ]).values,
     ).toEqual([1, 2, 2]);
+    // Hundreds of eigenvalues at zero beside three large ones.
+    const rows = Array.from({ length: 300 }, (_, i) => [
+        Math.sin(i),
+        Math.cos(3 * i),
+        Math.sin(5 * i + 1),
+      ]),
+      low = eigenSymmetric(
+        rows.map((a) =>
+          rows.map((b) => a.reduce((s, v, j) => s + v * b[j], 0)),
+        ),
+      ).values;
+    expect(low.filter((v) => v > 1)).toHaveLength(3);
+    expect(Math.max(...low.slice(0, 297).map(Math.abs))).toBeLessThan(1e-9);
   });
   it("turns the cut the way the links point", () => {
     for (const [id, seed] of [

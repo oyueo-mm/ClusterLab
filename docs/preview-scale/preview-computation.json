@@ -2,7 +2,7 @@
   {
     "algorithm": "K-Means",
     "count": 48,
-    "computationMs": 3.3243839999999807,
+    "computationMs": 3.837374000000011,
     "events": 296,
     "frames": 36,
     "clipRetainedEstimate": 113626,
@@ -18,7 +18,7 @@
   {
     "algorithm": "DBSCAN",
     "count": 48,
-    "computationMs": 2.592659999999995,
+    "computationMs": 4.734583000000043,
     "events": 141,
     "frames": 34,
     "clipRetainedEstimate": 93088,
@@ -34,7 +34,7 @@
   {
     "algorithm": "HDBSCAN",
     "count": 48,
-    "computationMs": 4.237855000000025,
+    "computationMs": 5.456405000000018,
     "events": 102,
     "frames": 18,
     "clipRetainedEstimate": 80668,
@@ -51,7 +51,7 @@
   {
     "algorithm": "AGNES",
     "count": 48,
-    "computationMs": 25.16220800000002,
+    "computationMs": 21.288959999999975,
     "events": 96,
     "frames": 34,
     "clipRetainedEstimate": 426754,
@@ -66,7 +66,7 @@
   {
     "algorithm": "DIANA",
     "count": 48,
-    "computationMs": 6.668598999999972,
+    "computationMs": 7.173960999999963,
     "events": 14,
     "frames": 14,
     "clipRetainedEstimate": 45940,
@@ -80,7 +80,7 @@
   {
     "algorithm": "SOM",
     "count": 48,
-    "computationMs": 13.67140599999999,
+    "computationMs": 20.753274999999974,
     "events": 778,
     "frames": 17,
     "clipRetainedEstimate": 121884,
@@ -95,7 +95,7 @@
   {
     "algorithm": "LVQ",
     "count": 48,
-    "computationMs": 5.822456000000045,
+    "computationMs": 5.538828999999964,
     "events": 778,
     "frames": 17,
     "clipRetainedEstimate": 62644,
@@ -110,7 +110,7 @@
   {
     "algorithm": "OPTICS",
     "count": 48,
-    "computationMs": 2.3539129999999773,
+    "computationMs": 2.1996279999999615,
     "events": 179,
     "frames": 23,
     "clipRetainedEstimate": 68408,
@@ -126,7 +126,7 @@
   {
     "algorithm": "PAM",
     "count": 48,
-    "computationMs": 7.3638180000000375,
+    "computationMs": 7.518124999999998,
     "events": 276,
     "frames": 18,
     "clipRetainedEstimate": 58158,
@@ -142,7 +142,7 @@
   {
     "algorithm": "ROCK",
     "count": 48,
-    "computationMs": 11.096210999999983,
+    "computationMs": 10.682925000000012,
     "events": 93,
     "frames": 34,
     "clipRetainedEstimate": 659582,
@@ -157,7 +157,7 @@
   {
     "algorithm": "GMM",
     "count": 48,
-    "computationMs": 3.502974999999992,
+    "computationMs": 3.7024679999999535,
     "events": 42,
     "frames": 22,
     "clipRetainedEstimate": 129212,
@@ -172,7 +172,7 @@
   {
     "algorithm": "BIRCH",
     "count": 48,
-    "computationMs": 3.6386909999999943,
+    "computationMs": 7.414201999999989,
     "events": 184,
     "frames": 28,
     "clipRetainedEstimate": 138452,
@@ -188,7 +188,7 @@
   {
     "algorithm": "Mean Shift",
     "count": 48,
-    "computationMs": 10.120394000000033,
+    "computationMs": 13.509759000000031,
     "events": 591,
     "frames": 35,
     "clipRetainedEstimate": 192886,
@@ -208,7 +208,7 @@
   {
     "algorithm": "Fuzzy C-Means",
     "count": 48,
-    "computationMs": 3.0393680000000245,
+    "computationMs": 4.942323000000101,
     "events": 42,
     "frames": 17,
     "clipRetainedEstimate": 96630,
@@ -223,7 +223,7 @@
   {
     "algorithm": "Possibilistic C-Means",
     "count": 48,
-    "computationMs": 11.926129000000003,
+    "computationMs": 19.06189399999994,
     "events": 66,
     "frames": 19,
     "clipRetainedEstimate": 64756,
@@ -241,7 +241,7 @@
   {
     "algorithm": "Fuzzy Possibilistic C-Means",
     "count": 48,
-    "computationMs": 5.091834000000006,
+    "computationMs": 6.620548999999983,
     "events": 26,
     "frames": 17,
     "clipRetainedEstimate": 87350,
@@ -259,7 +259,7 @@
   {
     "algorithm": "Bisecting K-Means",
     "count": 48,
-    "computationMs": 0.7504139999999779,
+    "computationMs": 1.0268240000000333,
     "events": 20,
     "frames": 18,
     "clipRetainedEstimate": 64926,
@@ -275,7 +275,7 @@
   {
     "algorithm": "Spectral Clustering",
     "count": 48,
-    "computationMs": 31.045260999999982,
+    "computationMs": 54.92729299999996,
     "events": 21,
     "frames": 16,
     "clipRetainedEstimate": 285050,
@@ -294,7 +294,7 @@
   {
     "algorithm": "Affinity Propagation",
     "count": 48,
-    "computationMs": 17.843642000000045,
+    "computationMs": 27.848707999999988,
     "events": 43,
     "frames": 17,
     "clipRetainedEstimate": 68694,
@@ -309,7 +309,7 @@
   {
     "algorithm": "Density Peaks / CFSFDP",
     "count": 48,
-    "computationMs": 3.192474999999945,
+    "computationMs": 4.506874000000039,
     "events": 99,
     "frames": 34,
     "clipRetainedEstimate": 210926,
@@ -326,7 +326,7 @@
   {
     "algorithm": "CURE",
     "count": 48,
-    "computationMs": 16.76923600000009,
+    "computationMs": 26.482574999999997,
     "events": 137,
     "frames": 34,
     "clipRetainedEstimate": 492094,
@@ -342,7 +342,7 @@
   {
     "algorithm": "Neural Gas",
     "count": 48,
-    "computationMs": 13.286929999999984,
+    "computationMs": 10.420496000000071,
     "events": 778,
     "frames": 17,
     "clipRetainedEstimate": 54542,
@@ -357,7 +357,7 @@
   {
     "algorithm": "Growing Neural Gas",
     "count": 48,
-    "computationMs": 55.94106399999998,
+    "computationMs": 70.78172699999993,
     "events": 1558,
     "frames": 19,
     "clipRetainedEstimate": 74414,
@@ -374,7 +374,7 @@
   {
     "algorithm": "K-Medians",
     "count": 48,
-    "computationMs": 0.7641539999999623,
+    "computationMs": 0.7654830000000175,
     "events": 9,
     "frames": 10,
     "clipRetainedEstimate": 31808,
@@ -389,7 +389,7 @@
   {
     "algorithm": "Mini-Batch K-Means",
     "count": 48,
-    "computationMs": 1.4658289999999852,
+    "computationMs": 1.426025999999979,
     "events": 42,
     "frames": 18,
     "clipRetainedEstimate": 60066,
@@ -404,7 +404,7 @@
   {
     "algorithm": "CLARA",
     "count": 48,
-    "computationMs": 7.3518739999999525,
+    "computationMs": 14.063212000000021,
     "events": 25,
     "frames": 17,
     "clipRetainedEstimate": 55856,
@@ -420,7 +420,7 @@
   {
     "algorithm": "CLARANS",
     "count": 48,
-    "computationMs": 3.8406100000000833,
+    "computationMs": 6.047151999999983,
     "events": 243,
     "frames": 22,
     "clipRetainedEstimate": 71000,
@@ -437,7 +437,7 @@
   {
     "algorithm": "X-Means",
     "count": 48,
-    "computationMs": 2.4640600000000177,
+    "computationMs": 3.975891000000047,
     "events": 37,
     "frames": 19,
     "clipRetainedEstimate": 58798,
@@ -455,7 +455,7 @@
   {
     "algorithm": "G-Means",
     "count": 48,
-    "computationMs": 6.863171999999963,
+    "computationMs": 8.74060099999997,
     "events": 27,
     "frames": 16,
     "clipRetainedEstimate": 49708,
@@ -473,7 +473,7 @@
   {
     "algorithm": "Dip-Means",
     "count": 48,
-    "computationMs": 12.694299999999998,
+    "computationMs": 15.205766999999923,
     "events": 17,
     "frames": 15,
     "clipRetainedEstimate": 46466,
@@ -491,7 +491,7 @@
   {
     "algorithm": "DP-Means",
     "count": 48,
-    "computationMs": 7.5992330000000265,
+    "computationMs": 5.540496000000076,
     "events": 982,
     "frames": 24,
     "clipRetainedEstimate": 70852,
@@ -507,7 +507,7 @@
   {
     "algorithm": "Louvain",
     "count": 48,
-    "computationMs": 5.928070000000048,
+    "computationMs": 5.810337000000004,
     "events": 59,
     "frames": 35,
     "clipRetainedEstimate": 706804,
@@ -523,7 +523,7 @@
   {
     "algorithm": "Leiden",
     "count": 48,
-    "computationMs": 5.598312999999962,
+    "computationMs": 8.99079400000005,
     "events": 108,
     "frames": 34,
     "clipRetainedEstimate": 689942,
@@ -540,7 +540,7 @@
   {
     "algorithm": "Label Propagation",
     "count": 48,
-    "computationMs": 3.4764169999999694,
+    "computationMs": 4.562930000000051,
     "events": 141,
     "frames": 23,
     "clipRetainedEstimate": 256014,
@@ -556,7 +556,7 @@
   {
     "algorithm": "Girvan–Newman",
     "count": 48,
-    "computationMs": 14.364712000000054,
+    "computationMs": 21.134000000000015,
     "events": 16,
     "frames": 15,
     "clipRetainedEstimate": 160294,
@@ -572,7 +572,7 @@
   {
     "algorithm": "Markov Clustering (MCL)",
     "count": 48,
-    "computationMs": 28.477759000000106,
+    "computationMs": 42.234871999999996,
     "events": 39,
     "frames": 17,
     "clipRetainedEstimate": 196364,
@@ -588,7 +588,7 @@
   {
     "algorithm": "K-Modes",
     "count": 48,
-    "computationMs": 1.2432459999999992,
+    "computationMs": 2.529954000000089,
     "events": 6,
     "frames": 7,
     "clipRetainedEstimate": 22126,
@@ -603,7 +603,7 @@
   {
     "algorithm": "K-Prototypes",
     "count": 48,
-    "computationMs": 2.0398629999999685,
+    "computationMs": 3.372033999999985,
     "events": 14,
     "frames": 15,
     "clipRetainedEstimate": 48500,
@@ -618,7 +618,7 @@
   {
     "algorithm": "CLIQUE",
     "count": 48,
-    "computationMs": 3.399150000000077,
+    "computationMs": 4.484722000000147,
     "events": 6,
     "frames": 7,
     "clipRetainedEstimate": 23210,
@@ -633,7 +633,7 @@
   {
     "algorithm": "PROCLUS",
     "count": 48,
-    "computationMs": 5.527104999999892,
+    "computationMs": 12.364487999999938,
     "events": 51,
     "frames": 31,
     "clipRetainedEstimate": 115570,
@@ -649,7 +649,7 @@
   {
     "algorithm": "DenStream",
     "count": 48,
-    "computationMs": 5.225967999999966,
+    "computationMs": 9.882759999999962,
     "events": 76,
     "frames": 30,
     "clipRetainedEstimate": 116156,
@@ -665,7 +665,7 @@
   {
     "algorithm": "Bimax",
     "count": 48,
-    "computationMs": 1.1499969999999848,
+    "computationMs": 1.3690609999998742,
     "events": 8,
     "frames": 9,
     "clipRetainedEstimate": 34894,
@@ -681,7 +681,7 @@
   {
     "algorithm": "Cheng–Church Biclustering",
     "count": 48,
-    "computationMs": 11.61947500000008,
+    "computationMs": 15.494290000000092,
     "events": 61,
     "frames": 21,
     "clipRetainedEstimate": 82294,
@@ -699,7 +699,7 @@
   {
     "algorithm": "K-Shape",
     "count": 48,
-    "computationMs": 108.69909499999994,
+    "computationMs": 154.53482800000006,
     "events": 304,
     "frames": 19,
     "clipRetainedEstimate": 135404,
@@ -716,7 +716,7 @@
   {
     "algorithm": "Greedy Modularity (CNM)",
     "count": 48,
-    "computationMs": 19.95205799999985,
+    "computationMs": 26.6096050000001,
     "events": 91,
     "frames": 24,
     "clipRetainedEstimate": 267966,
@@ -732,7 +732,7 @@
   {
     "algorithm": "Fluid Communities",
     "count": 48,
-    "computationMs": 4.428225999999995,
+    "computationMs": 9.188652000000047,
     "events": 213,
     "frames": 27,
     "clipRetainedEstimate": 302680,
@@ -748,7 +748,7 @@
   {
     "algorithm": "COP-KMeans",
     "count": 48,
-    "computationMs": 6.583887000000004,
+    "computationMs": 6.826822999999877,
     "events": 199,
     "frames": 30,
     "clipRetainedEstimate": 88960,
@@ -764,7 +764,7 @@
   {
     "algorithm": "PCKMeans",
     "count": 48,
-    "computationMs": 7.328807000000097,
+    "computationMs": 13.945013999999901,
     "events": 199,
     "frames": 19,
     "clipRetainedEstimate": 65266,
@@ -780,7 +780,7 @@
   {
     "algorithm": "MPCKMeans",
     "count": 48,
-    "computationMs": 10.404896000000008,
+    "computationMs": 21.44609300000002,
     "events": 207,
     "frames": 21,
     "clipRetainedEstimate": 71994,
@@ -798,7 +798,7 @@
   {
     "algorithm": "Bernoulli Mixture",
     "count": 48,
-    "computationMs": 5.166214999999966,
+    "computationMs": 10.422426000000087,
     "events": 24,
     "frames": 16,
     "clipRetainedEstimate": 83690,
@@ -813,7 +813,7 @@
   {
     "algorithm": "Poisson Mixture",
     "count": 48,
-    "computationMs": 2.718103999999812,
+    "computationMs": 13.178195999999843,
     "events": 10,
     "frames": 11,
     "clipRetainedEstimate": 56690,
@@ -828,7 +828,7 @@
   {
     "algorithm": "Multinomial Mixture",
     "count": 48,
-    "computationMs": 2.3575459999999566,
+    "computationMs": 7.185949000000164,
     "events": 8,
     "frames": 9,
     "clipRetainedEstimate": 45952,
@@ -843,7 +843,7 @@
   {
     "algorithm": "Walktrap",
     "count": 48,
-    "computationMs": 14.21914199999992,
+    "computationMs": 35.030930000000126,
     "events": 101,
     "frames": 35,
     "clipRetainedEstimate": 396322,
@@ -860,7 +860,7 @@
   {
     "algorithm": "Clique Percolation",
     "count": 48,
-    "computationMs": 3.9487790000000587,
+    "computationMs": 7.405117999999902,
     "events": 99,
     "frames": 18,
     "clipRetainedEstimate": 199708,
@@ -876,7 +876,7 @@
   {
     "algorithm": "BSAS",
     "count": 12,
-    "computationMs": 1.312400000000025,
+    "computationMs": 1.8579560000000583,
     "events": 26,
     "frames": 20,
     "clipRetainedEstimate": 29210,
@@ -893,7 +893,7 @@
   {
     "algorithm": "MBSAS",
     "count": 12,
-    "computationMs": 1.0820319999997992,
+    "computationMs": 1.328017999999929,
     "events": 43,
     "frames": 25,
     "clipRetainedEstimate": 38370,
@@ -911,7 +911,7 @@
   {
     "algorithm": "TTSAS",
     "count": 12,
-    "computationMs": 1.1965640000000803,
+    "computationMs": 1.795263999999861,
     "events": 52,
     "frames": 25,
     "clipRetainedEstimate": 38926,
@@ -929,7 +929,7 @@
   {
     "algorithm": "Spherical K-Means",
     "count": 48,
-    "computationMs": 2.223400999999967,
+    "computationMs": 2.565108999999893,
     "events": 54,
     "frames": 35,
     "clipRetainedEstimate": 142522,
@@ -944,7 +944,7 @@
   {
     "algorithm": "Kernel K-Means",
     "count": 48,
-    "computationMs": 18.017384999999877,
+    "computationMs": 34.071531999999934,
     "events": 53,
     "frames": 35,
     "clipRetainedEstimate": 114676,
@@ -960,7 +960,7 @@
   {
     "algorithm": "Balanced K-Means",
     "count": 48,
-    "computationMs": 4.638373000000001,
+    "computationMs": 4.966347000000042,
     "events": 55,
     "frames": 34,
     "clipRetainedEstimate": 110240,
@@ -975,7 +975,7 @@
   {
     "algorithm": "K-Means--",
     "count": 48,
-    "computationMs": 1.9208619999999428,
+    "computationMs": 2.0697680000000673,
     "events": 57,
     "frames": 28,
     "clipRetainedEstimate": 90766,
@@ -991,7 +991,7 @@
   {
     "algorithm": "K-Center",
     "count": 48,
-    "computationMs": 0.4453399999999874,
+    "computationMs": 0.45822900000007394,
     "events": 10,
     "frames": 11,
     "clipRetainedEstimate": 35528,
@@ -1006,7 +1006,7 @@
   {
     "algorithm": "Hartigan–Wong K-Means",
     "count": 48,
-    "computationMs": 1.4285510000001977,
+    "computationMs": 1.5469130000001314,
     "events": 64,
     "frames": 29,
     "clipRetainedEstimate": 93534,
@@ -1023,7 +1023,7 @@
   {
     "algorithm": "PAMSIL",
     "count": 48,
-    "computationMs": 6.567058999999972,
+    "computationMs": 8.705138999999917,
     "events": 62,
     "frames": 31,
     "clipRetainedEstimate": 97038,
@@ -1040,7 +1040,7 @@
   {
     "algorithm": "PAMMEDSIL",
     "count": 48,
-    "computationMs": 5.654119000000037,
+    "computationMs": 4.759618000000046,
     "events": 68,
     "frames": 31,
     "clipRetainedEstimate": 97274,
@@ -1057,7 +1057,7 @@
   {
     "algorithm": "Constrained Spectral Clustering",
     "count": 48,
-    "computationMs": 21.095328999999992,
+    "computationMs": 35.236582,
     "events": 57,
     "frames": 35,
     "clipRetainedEstimate": 248554,
@@ -1076,7 +1076,7 @@
   {
     "algorithm": "SNN Clustering",
     "count": 48,
-    "computationMs": 3.3450910000001386,
+    "computationMs": 5.762235000000146,
     "events": 72,
     "frames": 21,
     "clipRetainedEstimate": 310146,
@@ -1094,7 +1094,7 @@
   {
     "algorithm": "DENCLUE",
     "count": 48,
-    "computationMs": 25.87403500000005,
+    "computationMs": 53.85070700000006,
     "events": 54,
     "frames": 34,
     "clipRetainedEstimate": 1167660,
@@ -1110,7 +1110,7 @@
   {
     "algorithm": "LSDBC",
     "count": 48,
-    "computationMs": 2.2045399999999518,
+    "computationMs": 4.785337999999911,
     "events": 73,
     "frames": 26,
     "clipRetainedEstimate": 73268,
@@ -1127,7 +1127,7 @@
   {
     "algorithm": "DeLiClu",
     "count": 120,
-    "computationMs": 22.769972999999936,
+    "computationMs": 38.212005999999974,
     "events": 133,
     "frames": 36,
     "clipRetainedEstimate": 532296,
@@ -1145,7 +1145,7 @@
   {
     "algorithm": "Generalized DBSCAN",
     "count": 48,
-    "computationMs": 5.92532899999992,
+    "computationMs": 16.535380999999916,
     "events": 81,
     "frames": 31,
     "clipRetainedEstimate": 244600,
@@ -1161,7 +1161,7 @@
   {
     "algorithm": "GriDBSCAN",
     "count": 120,
-    "computationMs": 4.539354999999887,
+    "computationMs": 15.307234999999764,
     "events": 64,
     "frames": 29,
     "clipRetainedEstimate": 238930,
@@ -1179,7 +1179,7 @@
   {
     "algorithm": "ST-DBSCAN",
     "count": 120,
-    "computationMs": 4.4444180000000415,
+    "computationMs": 8.2017850000002,
     "events": 98,
     "frames": 33,
     "clipRetainedEstimate": 198840,
@@ -1196,7 +1196,7 @@
   {
     "algorithm": "D-Stream",
     "count": 48,
-    "computationMs": 5.7972950000000765,
+    "computationMs": 15.800109000000248,
     "events": 65,
     "frames": 32,
     "clipRetainedEstimate": 141442,
@@ -1212,7 +1212,7 @@
   {
     "algorithm": "CluStream",
     "count": 48,
-    "computationMs": 10.532987999999932,
+    "computationMs": 13.065817000000152,
     "events": 39,
     "frames": 21,
     "clipRetainedEstimate": 358442,
@@ -1231,7 +1231,7 @@
   {
     "algorithm": "StreamKM++",
     "count": 48,
-    "computationMs": 4.187879000000066,
+    "computationMs": 9.722677999999632,
     "events": 32,
     "frames": 17,
     "clipRetainedEstimate": 123384,
@@ -1250,7 +1250,7 @@
   {
     "algorithm": "Support Vector Clustering",
     "count": 48,
-    "computationMs": 57.97951699999999,
+    "computationMs": 118.36021900000014,
     "events": 70,
     "frames": 19,
     "clipRetainedEstimate": 204748,
@@ -1266,7 +1266,7 @@
   {
     "algorithm": "CHAMELEON",
     "count": 48,
-    "computationMs": 18.84105599999998,
+    "computationMs": 38.319560999999794,
     "events": 22,
     "frames": 19,
     "clipRetainedEstimate": 240658,
@@ -1283,7 +1283,7 @@
   {
     "algorithm": "FINCH",
     "count": 48,
-    "computationMs": 3.635978000000023,
+    "computationMs": 5.448591000000306,
     "events": 56,
     "frames": 30,
     "clipRetainedEstimate": 373798,
@@ -1298,7 +1298,7 @@
   {
     "algorithm": "HACAM",
     "count": 48,
-    "computationMs": 6.615545000000111,
+    "computationMs": 9.827612999999928,
     "events": 96,
     "frames": 30,
     "clipRetainedEstimate": 388566,
@@ -1313,7 +1313,7 @@
   {
     "algorithm": "COBWEB",
     "count": 48,
-    "computationMs": 8.036086999999952,
+    "computationMs": 17.51461399999971,
     "events": 95,
     "frames": 35,
     "clipRetainedEstimate": 183302,
@@ -1329,7 +1329,7 @@
   {
     "algorithm": "SLINK",
     "count": 48,
-    "computationMs": 4.320725999999922,
+    "computationMs": 8.060418000000027,
     "events": 120,
     "frames": 33,
     "clipRetainedEstimate": 203746,
@@ -1345,7 +1345,7 @@
   {
     "algorithm": "CLINK",
     "count": 48,
-    "computationMs": 3.7893890000000283,
+    "computationMs": 6.56504300000006,
     "events": 120,
     "frames": 35,
     "clipRetainedEstimate": 216576,
@@ -1361,7 +1361,7 @@
   {
     "algorithm": "NN-Chain HAC",
     "count": 48,
-    "computationMs": 4.537334000000101,
+    "computationMs": 6.239893999999822,
     "events": 143,
     "frames": 31,
     "clipRetainedEstimate": 403690,
@@ -1376,7 +1376,7 @@
   {
     "algorithm": "Evidence Accumulation Clustering",
     "count": 120,
-    "computationMs": 70.07382800000005,
+    "computationMs": 92.77901599999996,
     "events": 93,
     "frames": 34,
     "clipRetainedEstimate": 745752,
@@ -1392,7 +1392,7 @@
   {
     "algorithm": "Leader",
     "count": 48,
-    "computationMs": 1.0541140000000269,
+    "computationMs": 1.5365309999997407,
     "events": 49,
     "frames": 36,
     "clipRetainedEstimate": 118962,
@@ -1406,7 +1406,7 @@
   {
     "algorithm": "Canopy",
     "count": 48,
-    "computationMs": 2.246848,
+    "computationMs": 2.5377260000000206,
     "events": 23,
     "frames": 22,
     "clipRetainedEstimate": 247762,
@@ -1422,7 +1422,7 @@
   {
     "algorithm": "Chinese Whispers",
     "count": 48,
-    "computationMs": 1.565650000000005,
+    "computationMs": 1.8200749999996333,
     "events": 60,
     "frames": 24,
     "clipRetainedEstimate": 439562,
@@ -1438,7 +1438,7 @@
   {
     "algorithm": "Infomap",
     "count": 48,
-    "computationMs": 16.38754199999994,
+    "computationMs": 22.500495999999657,
     "events": 62,
     "frames": 34,
     "clipRetainedEstimate": 629174,
@@ -1456,7 +1456,7 @@
   {
     "algorithm": "BigCLAM",
     "count": 48,
-    "computationMs": 17.023971999999958,
+    "computationMs": 23.689667999999983,
     "events": 43,
     "frames": 24,
     "clipRetainedEstimate": 512466,
@@ -1473,7 +1473,7 @@
   {
     "algorithm": "Stochastic Block Model",
     "count": 48,
-    "computationMs": 11.613542000000052,
+    "computationMs": 13.898526000000402,
     "events": 57,
     "frames": 27,
     "clipRetainedEstimate": 400592,
@@ -1490,7 +1490,7 @@
   {
     "algorithm": "OSLOM",
     "count": 48,
-    "computationMs": 45.805980999999974,
+    "computationMs": 68.13616700000011,
     "events": 18,
     "frames": 19,
     "clipRetainedEstimate": 347826,
@@ -1507,7 +1507,7 @@
   {
     "algorithm": "Spectral Co-Clustering",
     "count": 48,
-    "computationMs": 6.298495999999886,
+    "computationMs": 9.422601000000213,
     "events": 10,
     "frames": 11,
     "clipRetainedEstimate": 39690,
@@ -1525,7 +1525,7 @@
   {
     "algorithm": "Spectral Biclustering",
     "count": 48,
-    "computationMs": 8.090539999999919,
+    "computationMs": 13.745793000000049,
     "events": 15,
     "frames": 16,
     "clipRetainedEstimate": 58784,
@@ -1542,7 +1542,7 @@
   {
     "algorithm": "Plaid Model",
     "count": 48,
-    "computationMs": 98.43716799999993,
+    "computationMs": 113.59560999999985,
     "events": 28,
     "frames": 17,
     "clipRetainedEstimate": 59494,
@@ -1561,7 +1561,7 @@
   {
     "algorithm": "STING",
     "count": 200,
-    "computationMs": 12.789786999999933,
+    "computationMs": 16.816429999999855,
     "events": 45,
     "frames": 34,
     "clipRetainedEstimate": 735398,
@@ -1578,7 +1578,7 @@
   {
     "algorithm": "WaveCluster",
     "count": 200,
-    "computationMs": 4.474762999999712,
+    "computationMs": 6.408988000000136,
     "events": 33,
     "frames": 27,
     "clipRetainedEstimate": 375216,
@@ -1596,7 +1596,7 @@
   {
     "algorithm": "BANG",
     "count": 160,
-    "computationMs": 6.127545999999711,
+    "computationMs": 9.994920000000093,
     "events": 67,
     "frames": 29,
     "clipRetainedEstimate": 469894,
@@ -1614,7 +1614,7 @@
   {
     "algorithm": "ORCLUS",
     "count": 48,
-    "computationMs": 10.864958000000115,
+    "computationMs": 16.231075999999575,
     "events": 23,
     "frames": 21,
     "clipRetainedEstimate": 121066,
@@ -1630,7 +1630,7 @@
   {
     "algorithm": "SUBCLU",
     "count": 150,
-    "computationMs": 18.44847299999992,
+    "computationMs": 24.75180999999975,
     "events": 29,
     "frames": 21,
     "clipRetainedEstimate": 292206,
@@ -1645,7 +1645,7 @@
   {
     "algorithm": "PreDeCon",
     "count": 200,
-    "computationMs": 6.260035999999673,
+    "computationMs": 8.992889999999989,
     "events": 57,
     "frames": 28,
     "clipRetainedEstimate": 263786,
@@ -1662,7 +1662,7 @@
   {
     "algorithm": "DOC",
     "count": 48,
-    "computationMs": 451.46471199999996,
+    "computationMs": 569.775603,
     "events": 23,
     "frames": 17,
     "clipRetainedEstimate": 55516,
@@ -1678,7 +1678,7 @@
   {
     "algorithm": "P3C",
     "count": 200,
-    "computationMs": 11.653835999999956,
+    "computationMs": 13.539970000000267,
     "events": 19,
     "frames": 15,
     "clipRetainedEstimate": 165530,
@@ -1697,7 +1697,7 @@
   {
     "algorithm": "DiSH",
     "count": 48,
-    "computationMs": 10.033449999999903,
+    "computationMs": 12.15177900000026,
     "events": 70,
     "frames": 27,
     "clipRetainedEstimate": 219520,
@@ -1716,7 +1716,7 @@
   {
     "algorithm": "HiSC",
     "count": 48,
-    "computationMs": 8.418844000000263,
+    "computationMs": 11.015653999999813,
     "events": 70,
     "frames": 26,
     "clipRetainedEstimate": 178408,
@@ -1733,7 +1733,7 @@
   {
     "algorithm": "4C",
     "count": 48,
-    "computationMs": 3.3610889999999927,
+    "computationMs": 5.102336999999807,
     "events": 37,
     "frames": 27,
     "clipRetainedEstimate": 159934,
@@ -1751,7 +1751,7 @@
   {
     "algorithm": "CASH",
     "count": 48,
-    "computationMs": 17.70031999999992,
+    "computationMs": 19.473183999999947,
     "events": 24,
     "frames": 17,
     "clipRetainedEstimate": 67498,
@@ -1768,7 +1768,7 @@
   {
     "algorithm": "LMCLUS",
     "count": 300,
-    "computationMs": 19.04937400000017,
+    "computationMs": 15.689756999999645,
     "events": 23,
     "frames": 17,
     "clipRetainedEstimate": 276906,
@@ -1784,7 +1784,7 @@
   {
     "algorithm": "COPAC",
     "count": 48,
-    "computationMs": 4.0492739999999685,
+    "computationMs": 6.420215999999982,
     "events": 30,
     "frames": 19,
     "clipRetainedEstimate": 112966,
@@ -1803,7 +1803,7 @@
   {
     "algorithm": "ERiC",
     "count": 48,
-    "computationMs": 6.906513999999788,
+    "computationMs": 14.392972999999984,
     "events": 36,
     "frames": 22,
     "clipRetainedEstimate": 147218,
@@ -1824,7 +1824,7 @@
   {
     "algorithm": "Bayesian GMM / DP-GMM",
     "count": 120,
-    "computationMs": 91.76466300000038,
+    "computationMs": 108.96360200000026,
     "events": 31,
     "frames": 20,
     "clipRetainedEstimate": 365768,
@@ -1840,7 +1840,7 @@
   {
     "algorithm": "Student-t Mixture",
     "count": 48,
-    "computationMs": 63.13090000000011,
+    "computationMs": 81.98207300000013,
     "events": 59,
     "frames": 18,
     "clipRetainedEstimate": 98876,
@@ -1856,7 +1856,7 @@
   {
     "algorithm": "Mixture of Factor Analyzers",
     "count": 48,
-    "computationMs": 78.23161699999991,
+    "computationMs": 109.80829400000039,
     "events": 63,
     "frames": 21,
     "clipRetainedEstimate": 133610,
@@ -1872,7 +1872,7 @@
   {
     "algorithm": "von Mises–Fisher Mixture",
     "count": 48,
-    "computationMs": 29.02089399999977,
+    "computationMs": 31.727967000000717,
     "events": 27,
     "frames": 17,
     "clipRetainedEstimate": 143816,
@@ -1888,7 +1888,7 @@
   {
     "algorithm": "Latent Class Analysis",
     "count": 48,
-    "computationMs": 19.75803700000006,
+    "computationMs": 20.9263490000003,
     "events": 40,
     "frames": 19,
     "clipRetainedEstimate": 159794,
@@ -1903,7 +1903,7 @@
   {
     "algorithm": "Gaussian–Uniform Mixture",
     "count": 48,
-    "computationMs": 11.58085600000004,
+    "computationMs": 13.894929000000047,
     "events": 39,
     "frames": 19,
     "clipRetainedEstimate": 103670,
@@ -1919,7 +1919,7 @@
   {
     "algorithm": "Beta Mixture",
     "count": 48,
-    "computationMs": 52.21093299999984,
+    "computationMs": 81.41506200000003,
     "events": 35,
     "frames": 17,
     "clipRetainedEstimate": 380744,
@@ -1935,7 +1935,7 @@
   {
     "algorithm": "Mixture of Probabilistic PCA",
     "count": 48,
-    "computationMs": 16.88850599999978,
+    "computationMs": 29.8742229999998,
     "events": 11,
     "frames": 12,
     "clipRetainedEstimate": 70204,
@@ -1951,7 +1951,7 @@
   {
     "algorithm": "ART1",
     "count": 48,
-    "computationMs": 17.552392999999938,
+    "computationMs": 19.758128000000397,
     "events": 84,
     "frames": 34,
     "clipRetainedEstimate": 458104,
@@ -1970,7 +1970,7 @@
   {
     "algorithm": "Fuzzy ART",
     "count": 48,
-    "computationMs": 2.1142989999998463,
+    "computationMs": 2.967435999999907,
     "events": 79,
     "frames": 35,
     "clipRetainedEstimate": 117720,
@@ -1988,7 +1988,7 @@
   {
     "algorithm": "SOM-SC",
     "count": 48,
-    "computationMs": 4.7585800000001655,
+    "computationMs": 6.4203919999999925,
     "events": 86,
     "frames": 33,
     "clipRetainedEstimate": 121262,
@@ -2004,7 +2004,7 @@
   {
     "algorithm": "SyncNet",
     "count": 48,
-    "computationMs": 21.01642099999981,
+    "computationMs": 21.28460499999983,
     "events": 36,
     "frames": 26,
     "clipRetainedEstimate": 390476,
@@ -2021,7 +2021,7 @@
   {
     "algorithm": "HSyncNet",
     "count": 48,
-    "computationMs": 35.77196999999978,
+    "computationMs": 47.54566200000045,
     "events": 78,
     "frames": 33,
     "clipRetainedEstimate": 663086,
@@ -2037,7 +2037,7 @@
   {
     "algorithm": "Sync-SOM",
     "count": 48,
-    "computationMs": 5.921697999999651,
+    "computationMs": 9.094286000000466,
     "events": 89,
     "frames": 28,
     "clipRetainedEstimate": 269386,
@@ -2055,7 +2055,7 @@
   {
     "algorithm": "DEC",
     "count": 48,
-    "computationMs": 66.66298599999982,
+    "computationMs": 72.69480999999996,
     "events": 60,
     "frames": 17,
     "clipRetainedEstimate": 103354,
@@ -2071,7 +2071,7 @@
   {
     "algorithm": "IDEC",
     "count": 48,
-    "computationMs": 60.71755200000007,
+    "computationMs": 78.34170799999993,
     "events": 60,
     "frames": 18,
     "clipRetainedEstimate": 109600,
@@ -2087,7 +2087,7 @@
   {
     "algorithm": "VaDE",
     "count": 48,
-    "computationMs": 100.54977999999983,
+    "computationMs": 113.81964700000026,
     "events": 69,
     "frames": 18,
     "clipRetainedEstimate": 109632,
@@ -2104,7 +2104,7 @@
   {
     "algorithm": "DeepCluster",
     "count": 120,
-    "computationMs": 52.00741100000005,
+    "computationMs": 75.88739299999997,
     "events": 41,
     "frames": 24,
     "clipRetainedEstimate": 346116,
@@ -2119,7 +2119,7 @@
   {
     "algorithm": "Deep K-Means (DKM)",
     "count": 48,
-    "computationMs": 183.7664279999999,
+    "computationMs": 281.69920600000023,
     "events": 47,
     "frames": 25,
     "clipRetainedEstimate": 153648,
@@ -2134,7 +2134,7 @@
   {
     "algorithm": "N2D",
     "count": 120,
-    "computationMs": 246.67304299999978,
+    "computationMs": 358.28056899999956,
     "events": 46,
     "frames": 18,
     "clipRetainedEstimate": 257602,
@@ -2152,7 +2152,7 @@
   {
     "algorithm": "DipDECK",
     "count": 48,
-    "computationMs": 76.7076549999997,
+    "computationMs": 105.69802200000049,
     "events": 48,
     "frames": 22,
     "clipRetainedEstimate": 134668,
@@ -2171,7 +2171,7 @@
   {
     "algorithm": "DeepECT",
     "count": 48,
-    "computationMs": 60.155406999999286,
+    "computationMs": 104.84786499999973,
     "events": 70,
     "frames": 25,
     "clipRetainedEstimate": 186102,
@@ -2182,6 +2182,804 @@
       "split",
       "assign",
       "extract",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Gustafson–Kessel",
+    "count": 48,
+    "computationMs": 8.203905999999733,
+    "events": 27,
+    "frames": 16,
+    "clipRetainedEstimate": 91096,
+    "traceRetainedEstimate": 74494,
+    "operations": [
+      "initialize",
+      "assign",
+      "maximization",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Gath–Geva",
+    "count": 48,
+    "computationMs": 6.275622000000112,
+    "events": 31,
+    "frames": 17,
+    "clipRetainedEstimate": 98006,
+    "traceRetainedEstimate": 88144,
+    "operations": [
+      "initialize",
+      "assign",
+      "maximization",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Fuzzy C-Medoids",
+    "count": 48,
+    "computationMs": 9.499133000000256,
+    "events": 11,
+    "frames": 12,
+    "clipRetainedEstimate": 65432,
+    "traceRetainedEstimate": 22718,
+    "operations": [
+      "initialize",
+      "assign",
+      "maximization",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Kernel Fuzzy C-Means",
+    "count": 48,
+    "computationMs": 33.5284500000007,
+    "events": 25,
+    "frames": 17,
+    "clipRetainedEstimate": 130992,
+    "traceRetainedEstimate": 150000,
+    "operations": [
+      "initialize",
+      "assign",
+      "maximization",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Noise Clustering",
+    "count": 48,
+    "computationMs": 16.228752999999415,
+    "events": 27,
+    "frames": 18,
+    "clipRetainedEstimate": 253804,
+    "traceRetainedEstimate": 324588,
+    "operations": [
+      "initialize",
+      "assign",
+      "maximization",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "xMOTIFs",
+    "count": 24,
+    "computationMs": 14.297947000000022,
+    "events": 81,
+    "frames": 21,
+    "clipRetainedEstimate": 49498,
+    "traceRetainedEstimate": 271160,
+    "operations": [
+      "initialize",
+      "dimension",
+      "test",
+      "expand",
+      "visit",
+      "extract",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "ISA",
+    "count": 24,
+    "computationMs": 16.33198799999991,
+    "events": 39,
+    "frames": 19,
+    "clipRetainedEstimate": 48040,
+    "traceRetainedEstimate": 145124,
+    "operations": [
+      "initialize",
+      "laplacian",
+      "representatives",
+      "refine",
+      "extract",
+      "merge",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "FLOC",
+    "count": 24,
+    "computationMs": 25.575141000000258,
+    "events": 45,
+    "frames": 20,
+    "clipRetainedEstimate": 75946,
+    "traceRetainedEstimate": 254440,
+    "operations": [
+      "initialize",
+      "representatives",
+      "refine",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Information-Theoretic Co-Clustering",
+    "count": 24,
+    "computationMs": 21.200270000000273,
+    "events": 12,
+    "frames": 13,
+    "clipRetainedEstimate": 62650,
+    "traceRetainedEstimate": 91610,
+    "operations": [
+      "initialize",
+      "assign",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "DBSCAN++",
+    "count": 160,
+    "computationMs": 6.399948999999651,
+    "events": 165,
+    "frames": 35,
+    "clipRetainedEstimate": 350028,
+    "traceRetainedEstimate": 777086,
+    "operations": [
+      "initialize",
+      "representatives",
+      "density",
+      "expand",
+      "assign",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "RNN-DBSCAN",
+    "count": 96,
+    "computationMs": 6.146603000000141,
+    "events": 97,
+    "frames": 31,
+    "clipRetainedEstimate": 235418,
+    "traceRetainedEstimate": 501220,
+    "operations": [
+      "initialize",
+      "neighbors",
+      "core",
+      "expand",
+      "assign",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Multi Density DBSCAN",
+    "count": 96,
+    "computationMs": 4.394486000000143,
+    "events": 124,
+    "frames": 35,
+    "clipRetainedEstimate": 187528,
+    "traceRetainedEstimate": 289268,
+    "operations": [
+      "initialize",
+      "neighbors",
+      "rank",
+      "core",
+      "expand",
+      "visit",
+      "prune",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "FDBSCAN",
+    "count": 72,
+    "computationMs": 30.782071000000542,
+    "events": 138,
+    "frames": 28,
+    "clipRetainedEstimate": 310314,
+    "traceRetainedEstimate": 877158,
+    "operations": [
+      "initialize",
+      "distance",
+      "core",
+      "expand",
+      "assign",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "DBCLASD",
+    "count": 240,
+    "computationMs": 40.055835000000116,
+    "events": 117,
+    "frames": 30,
+    "clipRetainedEstimate": 431772,
+    "traceRetainedEstimate": 403932,
+    "operations": [
+      "initialize",
+      "test",
+      "expand",
+      "defer",
+      "stability",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Quick Shift",
+    "count": 60,
+    "computationMs": 3.3071359999994456,
+    "events": 67,
+    "frames": 26,
+    "clipRetainedEstimate": 150952,
+    "traceRetainedEstimate": 202026,
+    "operations": [
+      "initialize",
+      "density",
+      "connect",
+      "rank",
+      "split",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "ToMATo",
+    "count": 100,
+    "computationMs": 7.936601000000337,
+    "events": 105,
+    "frames": 27,
+    "clipRetainedEstimate": 236668,
+    "traceRetainedEstimate": 495530,
+    "operations": [
+      "initialize",
+      "density",
+      "graph",
+      "stability",
+      "core",
+      "expand",
+      "merge",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "SkinnyDip",
+    "count": 240,
+    "computationMs": 81.42993899999965,
+    "events": 34,
+    "frames": 21,
+    "clipRetainedEstimate": 276600,
+    "traceRetainedEstimate": 103910,
+    "operations": [
+      "initialize",
+      "dimension",
+      "test",
+      "extract",
+      "split",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Genie",
+    "count": 48,
+    "computationMs": 7.190384999999878,
+    "events": 55,
+    "frames": 31,
+    "clipRetainedEstimate": 418816,
+    "traceRetainedEstimate": 560592,
+    "operations": [
+      "initialize",
+      "mst",
+      "merge",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "Zahn MST Clustering",
+    "count": 48,
+    "computationMs": 2.7921000000005733,
+    "events": 60,
+    "frames": 18,
+    "clipRetainedEstimate": 113112,
+    "traceRetainedEstimate": 84602,
+    "operations": [
+      "initialize",
+      "mst",
+      "connect",
+      "test",
+      "split",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "Minimax Linkage",
+    "count": 48,
+    "computationMs": 23.93395000000055,
+    "events": 49,
+    "frames": 28,
+    "clipRetainedEstimate": 940418,
+    "traceRetainedEstimate": 1659188,
+    "operations": [
+      "initialize",
+      "merge",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "Bayesian Hierarchical Clustering",
+    "count": 48,
+    "computationMs": 19.005251999999928,
+    "events": 49,
+    "frames": 30,
+    "clipRetainedEstimate": 377486,
+    "traceRetainedEstimate": 444358,
+    "operations": [
+      "initialize",
+      "merge",
+      "test",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "Convex Clustering",
+    "count": 48,
+    "computationMs": 71.59182300000066,
+    "events": 35,
+    "frames": 26,
+    "clipRetainedEstimate": 800642,
+    "traceRetainedEstimate": 958098,
+    "operations": [
+      "initialize",
+      "move",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "Power Iteration Clustering",
+    "count": 48,
+    "computationMs": 12.84245699999974,
+    "events": 52,
+    "frames": 19,
+    "clipRetainedEstimate": 69130,
+    "traceRetainedEstimate": 163386,
+    "operations": [
+      "graph",
+      "initialize",
+      "eigen",
+      "assign"
+    ]
+  },
+  {
+    "algorithm": "Self-Tuning Spectral Clustering",
+    "count": 48,
+    "computationMs": 34.44033800000034,
+    "events": 20,
+    "frames": 18,
+    "clipRetainedEstimate": 78588,
+    "traceRetainedEstimate": 38094,
+    "operations": [
+      "initialize",
+      "neighbors",
+      "graph",
+      "eigen",
+      "refine",
+      "test",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "SpecialK",
+    "count": 160,
+    "computationMs": 108.87718700000005,
+    "events": 15,
+    "frames": 15,
+    "clipRetainedEstimate": 284600,
+    "traceRetainedEstimate": 491776,
+    "operations": [
+      "initialize",
+      "graph",
+      "embedding",
+      "assign",
+      "test",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "SCAN (Structural Clustering)",
+    "count": 48,
+    "computationMs": 2.1356660000001284,
+    "events": 19,
+    "frames": 19,
+    "clipRetainedEstimate": 364316,
+    "traceRetainedEstimate": 110092,
+    "operations": [
+      "graph",
+      "distance",
+      "core",
+      "expand",
+      "visit",
+      "test",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "SLPA",
+    "count": 48,
+    "computationMs": 15.961929999999484,
+    "events": 56,
+    "frames": 24,
+    "clipRetainedEstimate": 467608,
+    "traceRetainedEstimate": 138406,
+    "operations": [
+      "graph",
+      "initialize",
+      "messages",
+      "visit",
+      "prune",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "DEMON",
+    "count": 48,
+    "computationMs": 9.176150000000234,
+    "events": 58,
+    "frames": 21,
+    "clipRetainedEstimate": 404904,
+    "traceRetainedEstimate": 105786,
+    "operations": [
+      "graph",
+      "neighbors",
+      "merge",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Spinglass",
+    "count": 48,
+    "computationMs": 41.03273300000001,
+    "events": 20,
+    "frames": 18,
+    "clipRetainedEstimate": 325606,
+    "traceRetainedEstimate": 47732,
+    "operations": [
+      "graph",
+      "initialize",
+      "distance",
+      "move",
+      "refine",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Leading Eigenvector",
+    "count": 48,
+    "computationMs": 30.239004000000023,
+    "events": 14,
+    "frames": 14,
+    "clipRetainedEstimate": 251936,
+    "traceRetainedEstimate": 39458,
+    "operations": [
+      "graph",
+      "initialize",
+      "eigen",
+      "split",
+      "refine",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Paris",
+    "count": 48,
+    "computationMs": 8.950337000000218,
+    "events": 146,
+    "frames": 30,
+    "clipRetainedEstimate": 873872,
+    "traceRetainedEstimate": 667572,
+    "operations": [
+      "graph",
+      "initialize",
+      "visit",
+      "merge",
+      "extract"
+    ]
+  },
+  {
+    "algorithm": "COPRA",
+    "count": 48,
+    "computationMs": 9.631274000000303,
+    "events": 68,
+    "frames": 28,
+    "clipRetainedEstimate": 547882,
+    "traceRetainedEstimate": 176676,
+    "operations": [
+      "graph",
+      "initialize",
+      "assign",
+      "visit",
+      "prune",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "LFM",
+    "count": 48,
+    "computationMs": 5.754221000000143,
+    "events": 62,
+    "frames": 35,
+    "clipRetainedEstimate": 683630,
+    "traceRetainedEstimate": 112162,
+    "operations": [
+      "graph",
+      "initialize",
+      "expand",
+      "extract",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "MCODE",
+    "count": 48,
+    "computationMs": 6.740424999999959,
+    "events": 59,
+    "frames": 29,
+    "clipRetainedEstimate": 372382,
+    "traceRetainedEstimate": 110290,
+    "operations": [
+      "graph",
+      "density",
+      "core",
+      "extract",
+      "expand",
+      "prune",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Link Communities",
+    "count": 48,
+    "computationMs": 20.58660400000008,
+    "events": 14,
+    "frames": 15,
+    "clipRetainedEstimate": 824136,
+    "traceRetainedEstimate": 577936,
+    "operations": [
+      "graph",
+      "initialize",
+      "merge",
+      "extract",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Squeezer",
+    "count": 48,
+    "computationMs": 2.335773999999219,
+    "events": 57,
+    "frames": 34,
+    "clipRetainedEstimate": 101152,
+    "traceRetainedEstimate": 70574,
+    "operations": [
+      "initialize",
+      "expand",
+      "distance",
+      "assign",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "CLOPE",
+    "count": 48,
+    "computationMs": 4.603030000000217,
+    "events": 53,
+    "frames": 35,
+    "clipRetainedEstimate": 103282,
+    "traceRetainedEstimate": 80812,
+    "operations": [
+      "initialize",
+      "expand",
+      "assign",
+      "move",
+      "test",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "CACTUS",
+    "count": 180,
+    "computationMs": 4.0000920000002225,
+    "events": 19,
+    "frames": 17,
+    "clipRetainedEstimate": 163796,
+    "traceRetainedEstimate": 46700,
+    "operations": [
+      "initialize",
+      "graph",
+      "neighbors",
+      "expand",
+      "test",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "LIMBO",
+    "count": 48,
+    "computationMs": 5.86825300000055,
+    "events": 68,
+    "frames": 28,
+    "clipRetainedEstimate": 107134,
+    "traceRetainedEstimate": 88608,
+    "operations": [
+      "initialize",
+      "insert",
+      "tree-split",
+      "merge",
+      "aggregate",
+      "assign",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "STREAM",
+    "count": 120,
+    "computationMs": 23.453126999999768,
+    "events": 29,
+    "frames": 22,
+    "clipRetainedEstimate": 392694,
+    "traceRetainedEstimate": 426948,
+    "operations": [
+      "initialize",
+      "insert",
+      "representatives",
+      "swap",
+      "aggregate",
+      "assign",
+      "extract",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "ClusTree",
+    "count": 90,
+    "computationMs": 62.36222599999928,
+    "events": 100,
+    "frames": 29,
+    "clipRetainedEstimate": 1018856,
+    "traceRetainedEstimate": 3671596,
+    "operations": [
+      "initialize",
+      "insert",
+      "tree-split",
+      "maximization",
+      "merge",
+      "defer",
+      "extract",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "DBSTREAM",
+    "count": 300,
+    "computationMs": 132.76727800000026,
+    "events": 124,
+    "frames": 29,
+    "clipRetainedEstimate": 1193548,
+    "traceRetainedEstimate": 3691966,
+    "operations": [
+      "initialize",
+      "expand",
+      "insert",
+      "connect",
+      "prune",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Soft-DTW K-Means",
+    "count": 24,
+    "computationMs": 169.47433499999988,
+    "events": 40,
+    "frames": 29,
+    "clipRetainedEstimate": 52088,
+    "traceRetainedEstimate": 299480,
+    "operations": [
+      "initialize",
+      "prototype",
+      "assign",
+      "maximization",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "CSPA",
+    "count": 48,
+    "computationMs": 39.735704000000624,
+    "events": 40,
+    "frames": 27,
+    "clipRetainedEstimate": 129012,
+    "traceRetainedEstimate": 609480,
+    "operations": [
+      "assign",
+      "connect",
+      "aggregate",
+      "expand",
+      "refine",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "HGPA",
+    "count": 48,
+    "computationMs": 52.50375900000017,
+    "events": 46,
+    "frames": 25,
+    "clipRetainedEstimate": 74308,
+    "traceRetainedEstimate": 45260,
+    "operations": [
+      "assign",
+      "connect",
+      "aggregate",
+      "expand",
+      "refine",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "MCLA",
+    "count": 120,
+    "computationMs": 29.83665799999926,
+    "events": 60,
+    "frames": 26,
+    "clipRetainedEstimate": 504016,
+    "traceRetainedEstimate": 765694,
+    "operations": [
+      "assign",
+      "prototype",
+      "connect",
+      "aggregate",
+      "expand",
+      "refine",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "NR-Kmeans",
+    "count": 48,
+    "computationMs": 40.64774600000055,
+    "events": 18,
+    "frames": 18,
+    "clipRetainedEstimate": 103318,
+    "traceRetainedEstimate": 70858,
+    "operations": [
+      "initialize",
+      "rank",
+      "assign",
+      "eigen",
+      "extract",
+      "finish"
+    ]
+  },
+  {
+    "algorithm": "Co-Regularized Spectral Clustering",
+    "count": 48,
+    "computationMs": 111.4160039999997,
+    "events": 38,
+    "frames": 21,
+    "clipRetainedEstimate": 79014,
+    "traceRetainedEstimate": 127592,
+    "operations": [
+      "initialize",
+      "graph",
+      "eigen",
+      "embedding",
+      "refine",
+      "test",
       "finish"
     ]
   }

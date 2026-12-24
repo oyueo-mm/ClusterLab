@@ -1,7 +1,7 @@
 import type { Algorithm } from "../src/engine/types";
 import { algorithmDetails } from "../src/engine/algorithmDetails";
 import { isMore, moreIds, type MoreGroup } from "../src/engine/more/ids";
-import { moreSpecs } from "../src/engine/more/specs";
+import { moreDetails } from "../src/engine/more/details";
 import candidates from "../src/data/candidates.json";
 import { lessons } from "../src/data/lessons";
 import type { CatalogEntry } from "../src/data/metadata";
@@ -69,7 +69,7 @@ function categoryFor(id: Algorithm): CategoryId {
 }
 const validationOf = (id: Algorithm) =>
   isMore(id)
-    ? moreSpecs[id].detail.validation
+    ? moreDetails[id].validation
     : (algorithmDetails[id]?.validation ??
       (id === "Fuzzy C-Means" || id === "Bisecting K-Means"
         ? "analytical-tests"

@@ -180,13 +180,22 @@ export function eigenSymmetric(matrix: number[][]) {
     diagonal[i] = a[i][i];
     off[i] = i + 1 < n ? a[i + 1][i] : 0;
   }
+  // Neighbouring eigenvalues near zero give no scale of their own, so use the matrix'.
+  const size = Math.max(
+    0,
+    ...diagonal.map((v, i) => Math.abs(v) + Math.abs(off[i])),
+  );
   for (let l = 0; l < n; l++)
     for (let turn = 0; ; turn++) {
       let m = l;
       while (
         m + 1 < n &&
         Math.abs(off[m]) >
-          Number.EPSILON * (Math.abs(diagonal[m]) + Math.abs(diagonal[m + 1]))
+          Number.EPSILON *
+            Math.max(
+              Math.abs(diagonal[m]) + Math.abs(diagonal[m + 1]),
+              size / 16,
+            )
       )
         m++;
       if (m === l) break;

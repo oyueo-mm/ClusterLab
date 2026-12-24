@@ -7,7 +7,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 44.339227000000164,
+    "computationMs": 38.80881400000021,
     "events": 1448,
     "traceRetainedEstimate": 1085520
   },
@@ -19,7 +19,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 53.223207999999886,
+    "computationMs": 23.250133000000005,
     "events": 3372,
     "traceRetainedEstimate": 2484432
   },
@@ -31,7 +31,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 53.23776500000008,
+    "computationMs": 25.92584499999998,
     "events": 1929,
     "traceRetainedEstimate": 1438314
   },
@@ -43,7 +43,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 33.008272000000034,
+    "computationMs": 49.543316000000004,
     "events": 4815,
     "traceRetainedEstimate": 3535296
   },
@@ -55,7 +55,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 38.28761099999997,
+    "computationMs": 16.222549000000072,
     "events": 599,
     "traceRetainedEstimate": 3348332
   },
@@ -67,7 +67,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 19.693316000000095,
+    "computationMs": 11.894309999999905,
     "events": 598,
     "traceRetainedEstimate": 3342496
   },
@@ -79,7 +79,7 @@
     "after": 200,
     "actual": 200,
     "seed": 137,
-    "computationMs": 17.038542000000007,
+    "computationMs": 9.248783999999887,
     "events": 599,
     "traceRetainedEstimate": 3349120
   },
@@ -91,7 +91,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 28.037463000000116,
+    "computationMs": 30.486431999999922,
     "events": 598,
     "traceRetainedEstimate": 3357030
   },
@@ -103,7 +103,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 60.54908899999987,
+    "computationMs": 49.56566100000009,
     "events": 332,
     "traceRetainedEstimate": 1612146
   },
@@ -115,7 +115,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 95.14236699999992,
+    "computationMs": 22.408455000000004,
     "events": 330,
     "traceRetainedEstimate": 1610148
   },
@@ -127,7 +127,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 37.79014699999993,
+    "computationMs": 24.791575000000194,
     "events": 328,
     "traceRetainedEstimate": 1590022
   },
@@ -139,7 +139,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 34.684983999999986,
+    "computationMs": 15.47149000000013,
     "events": 334,
     "traceRetainedEstimate": 1633914
   },
@@ -151,7 +151,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 33.75967999999989,
+    "computationMs": 25.845813000000135,
     "events": 120,
     "traceRetainedEstimate": 1055420
   },
@@ -163,7 +163,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 40.68242199999986,
+    "computationMs": 33.09012899999993,
     "events": 120,
     "traceRetainedEstimate": 1057496
   },
@@ -175,7 +175,7 @@
     "after": 60,
     "actual": 60,
     "seed": 137,
-    "computationMs": 49.50980000000004,
+    "computationMs": 23.157901999999922,
     "events": 120,
     "traceRetainedEstimate": 1059880
   },
@@ -187,7 +187,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 32.68443900000011,
+    "computationMs": 23.59064699999999,
     "events": 120,
     "traceRetainedEstimate": 1056628
   },
@@ -199,7 +199,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 16.93887900000027,
+    "computationMs": 14.189775999999938,
     "events": 23,
     "traceRetainedEstimate": 22564
   },
@@ -211,7 +211,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 17.296074999999746,
+    "computationMs": 18.698605999999927,
     "events": 58,
     "traceRetainedEstimate": 48538
   },
@@ -223,7 +223,7 @@
     "after": 80,
     "actual": 80,
     "seed": 137,
-    "computationMs": 15.711945999999898,
+    "computationMs": 14.123723000000155,
     "events": 39,
     "traceRetainedEstimate": 31168
   },
@@ -235,7 +235,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 17.52676500000007,
+    "computationMs": 10.484498999999914,
     "events": 40,
     "traceRetainedEstimate": 32656
   },
@@ -247,7 +247,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 98.9657360000001,
+    "computationMs": 53.274181,
     "events": 3850,
     "traceRetainedEstimate": 6522354
   },
@@ -259,7 +259,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 55.196580999999696,
+    "computationMs": 48.99776500000007,
     "events": 3850,
     "traceRetainedEstimate": 6522314
   },
@@ -271,7 +271,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 63.34185200000002,
+    "computationMs": 66.13800199999991,
     "events": 3850,
     "traceRetainedEstimate": 6522310
   },
@@ -283,7 +283,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 57.74416199999996,
+    "computationMs": 44.42683299999999,
     "events": 3850,
     "traceRetainedEstimate": 6522246
   },
@@ -295,7 +295,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 31.729080000000067,
+    "computationMs": 29.25281300000006,
     "events": 3850,
     "traceRetainedEstimate": 4280812
   },
@@ -307,7 +307,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 34.95297100000016,
+    "computationMs": 22.131043999999974,
     "events": 3850,
     "traceRetainedEstimate": 4280796
   },
@@ -319,7 +319,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 22.193836999999803,
+    "computationMs": 19.457572000000027,
     "events": 3850,
     "traceRetainedEstimate": 4280812
   },
@@ -331,7 +331,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 30.059661999999662,
+    "computationMs": 31.902884000000086,
     "events": 3850,
     "traceRetainedEstimate": 4280796
   },
@@ -343,7 +343,7 @@
     "after": 180,
     "actual": 180,
     "seed": 42,
-    "computationMs": 76.00847399999975,
+    "computationMs": 29.509709000000157,
     "events": 1182,
     "traceRetainedEstimate": 2405444
   },
@@ -355,7 +355,7 @@
     "after": 180,
     "actual": 180,
     "seed": 42,
-    "computationMs": 90.32726200000025,
+    "computationMs": 34.51200400000016,
     "events": 1486,
     "traceRetainedEstimate": 3053210
   },
@@ -367,7 +367,7 @@
     "after": 180,
     "actual": 180,
     "seed": 137,
-    "computationMs": 46.711865000000216,
+    "computationMs": 31.48118300000033,
     "events": 1293,
     "traceRetainedEstimate": 2634092
   },
@@ -379,7 +379,7 @@
     "after": 180,
     "actual": 180,
     "seed": 42,
-    "computationMs": 27.355185000000347,
+    "computationMs": 21.71912599999996,
     "events": 892,
     "traceRetainedEstimate": 1789770
   },
@@ -391,7 +391,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 26.626998000000185,
+    "computationMs": 18.028858000000128,
     "events": 468,
     "traceRetainedEstimate": 295210
   },
@@ -403,7 +403,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 26.011965000000146,
+    "computationMs": 16.11237899999969,
     "events": 468,
     "traceRetainedEstimate": 295092
   },
@@ -415,7 +415,7 @@
     "after": 80,
     "actual": 80,
     "seed": 137,
-    "computationMs": 15.61962399999993,
+    "computationMs": 11.848799000000326,
     "events": 468,
     "traceRetainedEstimate": 295088
   },
@@ -427,7 +427,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 24.836389999999938,
+    "computationMs": 18.43968599999971,
     "events": 932,
     "traceRetainedEstimate": 589200
   },
@@ -439,7 +439,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 45.66646700000001,
+    "computationMs": 33.94439700000021,
     "events": 157,
     "traceRetainedEstimate": 528212
   },
@@ -451,7 +451,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 28.333412999999837,
+    "computationMs": 19.639905,
     "events": 157,
     "traceRetainedEstimate": 528212
   },
@@ -463,7 +463,7 @@
     "after": 80,
     "actual": 80,
     "seed": 137,
-    "computationMs": 18.14796800000022,
+    "computationMs": 31.65737100000024,
     "events": 157,
     "traceRetainedEstimate": 528212
   },
@@ -475,7 +475,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 30.787807000000157,
+    "computationMs": 18.19350600000007,
     "events": 157,
     "traceRetainedEstimate": 528212
   },
@@ -487,7 +487,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 12.420790999999554,
+    "computationMs": 13.007368000000042,
     "events": 22,
     "traceRetainedEstimate": 182974
   },
@@ -499,7 +499,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 14.700933999999961,
+    "computationMs": 22.978571999999986,
     "events": 42,
     "traceRetainedEstimate": 338474
   },
@@ -511,7 +511,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 16.39380200000005,
+    "computationMs": 12.87529399999994,
     "events": 28,
     "traceRetainedEstimate": 229060
   },
@@ -523,7 +523,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 28.97263699999985,
+    "computationMs": 15.52316299999984,
     "events": 42,
     "traceRetainedEstimate": 338092
   },
@@ -535,7 +535,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 52.16116599999987,
+    "computationMs": 41.04712500000005,
     "events": 1126,
     "traceRetainedEstimate": 3681646
   },
@@ -547,7 +547,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 60.544614000000365,
+    "computationMs": 39.71886499999982,
     "events": 1098,
     "traceRetainedEstimate": 3390542
   },
@@ -559,7 +559,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 72.03409999999985,
+    "computationMs": 28.682894000000033,
     "events": 1170,
     "traceRetainedEstimate": 4127962
   },
@@ -571,7 +571,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 42.69790899999998,
+    "computationMs": 28.122666999999637,
     "events": 1138,
     "traceRetainedEstimate": 3769486
   },
@@ -583,7 +583,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 90.91410300000007,
+    "computationMs": 82.70875000000024,
     "events": 2351,
     "traceRetainedEstimate": 7112380
   },
@@ -595,7 +595,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 126.08257299999968,
+    "computationMs": 63.45774100000017,
     "events": 2816,
     "traceRetainedEstimate": 9574276
   },
@@ -607,7 +607,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 105.79148299999997,
+    "computationMs": 44.909063999999944,
     "events": 2163,
     "traceRetainedEstimate": 6230448
   },
@@ -619,7 +619,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 78.75387,
+    "computationMs": 55.70403199999964,
     "events": 2623,
     "traceRetainedEstimate": 8508100
   },
@@ -631,7 +631,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 15.035323000000517,
+    "computationMs": 17.579318000000058,
     "events": 42,
     "traceRetainedEstimate": 340056
   },
@@ -643,7 +643,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 8.253044000000045,
+    "computationMs": 5.4425750000000335,
     "events": 28,
     "traceRetainedEstimate": 223366
   },
@@ -655,7 +655,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 11.369243000000097,
+    "computationMs": 9.437562999999955,
     "events": 42,
     "traceRetainedEstimate": 329864
   },
@@ -667,7 +667,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 7.987485000000561,
+    "computationMs": 7.355915999999979,
     "events": 30,
     "traceRetainedEstimate": 236920
   },
@@ -679,7 +679,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 34.47975300000053,
+    "computationMs": 29.043956999999864,
     "events": 54,
     "traceRetainedEstimate": 580610
   },
@@ -691,7 +691,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 50.00759299999936,
+    "computationMs": 19.014040999999906,
     "events": 50,
     "traceRetainedEstimate": 532070
   },
@@ -703,7 +703,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 56.551549000000705,
+    "computationMs": 45.75768799999969,
     "events": 64,
     "traceRetainedEstimate": 680582
   },
@@ -715,7 +715,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 13.3315649999995,
+    "computationMs": 1.0535760000002483,
     "events": 13,
     "traceRetainedEstimate": 31734
   },
@@ -727,7 +727,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 34.1090920000006,
+    "computationMs": 11.839062000000013,
     "events": 22,
     "traceRetainedEstimate": 294136
   },
@@ -739,7 +739,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 31.965610999999626,
+    "computationMs": 18.96356799999967,
     "events": 48,
     "traceRetainedEstimate": 704460
   },
@@ -751,7 +751,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 19.228112000000692,
+    "computationMs": 11.470032000000174,
     "events": 30,
     "traceRetainedEstimate": 406986
   },
@@ -763,7 +763,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 8.673163999999815,
+    "computationMs": 2.2567979999998897,
     "events": 36,
     "traceRetainedEstimate": 147520
   },
@@ -775,7 +775,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 5.56640200000038,
+    "computationMs": 4.277575999999954,
     "events": 24,
     "traceRetainedEstimate": 48288
   },
@@ -787,7 +787,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 5.981971999999587,
+    "computationMs": 3.8262829999998758,
     "events": 20,
     "traceRetainedEstimate": 47084
   },
@@ -799,7 +799,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 5.379933000000165,
+    "computationMs": 1.032651999999871,
     "events": 16,
     "traceRetainedEstimate": 37308
   },
@@ -811,7 +811,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 0.9721330000002126,
+    "computationMs": 1.5331500000002052,
     "events": 30,
     "traceRetainedEstimate": 59868
   },
@@ -823,7 +823,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 67.02133400000002,
+    "computationMs": 55.69519700000001,
     "events": 25,
     "traceRetainedEstimate": 275328
   },
@@ -835,7 +835,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 68.79412200000024,
+    "computationMs": 90.10035100000005,
     "events": 20,
     "traceRetainedEstimate": 271750
   },
@@ -847,7 +847,7 @@
     "after": 64,
     "actual": 64,
     "seed": 137,
-    "computationMs": 11.316380999999637,
+    "computationMs": 8.13928900000019,
     "events": 19,
     "traceRetainedEstimate": 271248
   },
@@ -859,7 +859,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 12.519806999999673,
+    "computationMs": 12.433410999999978,
     "events": 19,
     "traceRetainedEstimate": 271250
   },
@@ -871,7 +871,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 67.68638100000044,
+    "computationMs": 45.89346399999977,
     "events": 53,
     "traceRetainedEstimate": 2013976
   },
@@ -883,7 +883,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 40.88605600000028,
+    "computationMs": 29.7886739999999,
     "events": 45,
     "traceRetainedEstimate": 1617990
   },
@@ -895,7 +895,7 @@
     "after": 64,
     "actual": 64,
     "seed": 137,
-    "computationMs": 46.89605299999948,
+    "computationMs": 30.836639000000105,
     "events": 43,
     "traceRetainedEstimate": 1545174
   },
@@ -907,7 +907,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 51.97359799999958,
+    "computationMs": 41.954877000000124,
     "events": 49,
     "traceRetainedEstimate": 1878474
   },
@@ -919,7 +919,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 52.150439999999435,
+    "computationMs": 27.051604000000225,
     "events": 323,
     "traceRetainedEstimate": 2119096
   },
@@ -931,7 +931,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 34.44161500000064,
+    "computationMs": 31.545424999999796,
     "events": 323,
     "traceRetainedEstimate": 2119168
   },
@@ -943,7 +943,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 33.590423999999985,
+    "computationMs": 22.984167999999954,
     "events": 323,
     "traceRetainedEstimate": 2119440
   },
@@ -955,7 +955,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 47.7756930000005,
+    "computationMs": 30.939538999999968,
     "events": 323,
     "traceRetainedEstimate": 2118032
   },
@@ -967,7 +967,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 42.49555800000053,
+    "computationMs": 67.03322799999978,
     "events": 173,
     "traceRetainedEstimate": 1522850
   },
@@ -979,7 +979,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 33.28330099999948,
+    "computationMs": 41.4783809999999,
     "events": 173,
     "traceRetainedEstimate": 1460604
   },
@@ -991,7 +991,7 @@
     "after": 60,
     "actual": 60,
     "seed": 137,
-    "computationMs": 34.95379799999955,
+    "computationMs": 68.43869600000016,
     "events": 173,
     "traceRetainedEstimate": 1527900
   },
@@ -1003,7 +1003,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 31.385928999999123,
+    "computationMs": 41.70585400000027,
     "events": 173,
     "traceRetainedEstimate": 1500978
   },
@@ -1015,7 +1015,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 42.7108419999995,
+    "computationMs": 47.78485300000011,
     "events": 3210,
     "traceRetainedEstimate": 3614552
   },
@@ -1027,7 +1027,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 47.17564399999992,
+    "computationMs": 32.046738000000005,
     "events": 3210,
     "traceRetainedEstimate": 3614552
   },
@@ -1039,7 +1039,7 @@
     "after": 200,
     "actual": 200,
     "seed": 137,
-    "computationMs": 52.772367000000486,
+    "computationMs": 33.18004500000052,
     "events": 3210,
     "traceRetainedEstimate": 3614552
   },
@@ -1051,7 +1051,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 39.83071099999961,
+    "computationMs": 30.338423000000148,
     "events": 3210,
     "traceRetainedEstimate": 3614552
   },
@@ -1063,7 +1063,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 468.28059100000064,
+    "computationMs": 439.8519670000005,
     "events": 6428,
     "traceRetainedEstimate": 34773506
   },
@@ -1075,7 +1075,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 617.3993099999998,
+    "computationMs": 457.19922099999985,
     "events": 6428,
     "traceRetainedEstimate": 47385056
   },
@@ -1087,7 +1087,7 @@
     "after": 200,
     "actual": 200,
     "seed": 137,
-    "computationMs": 395.25164099999984,
+    "computationMs": 388.61430500000006,
     "events": 6429,
     "traceRetainedEstimate": 35411370
   },
@@ -1099,7 +1099,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 644.1558919999998,
+    "computationMs": 377.67799600000035,
     "events": 6428,
     "traceRetainedEstimate": 44109806
   },
@@ -1111,7 +1111,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 6.836892000000262,
+    "computationMs": 2.817044000000351,
     "events": 11,
     "traceRetainedEstimate": 25696
   },
@@ -1123,7 +1123,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 1.2174469999999928,
+    "computationMs": 1.5581959999999526,
     "events": 17,
     "traceRetainedEstimate": 31350
   },
@@ -1135,7 +1135,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 3.9410980000002382,
+    "computationMs": 2.355091000000357,
     "events": 11,
     "traceRetainedEstimate": 26180
   },
@@ -1147,7 +1147,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 0.7686829999993279,
+    "computationMs": 0.9706779999996797,
     "events": 15,
     "traceRetainedEstimate": 31848
   },
@@ -1159,7 +1159,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 5.985732000000098,
+    "computationMs": 5.497008999999707,
     "events": 138,
     "traceRetainedEstimate": 264054
   },
@@ -1171,7 +1171,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 6.4833669999998165,
+    "computationMs": 6.34500399999979,
     "events": 138,
     "traceRetainedEstimate": 261662
   },
@@ -1183,7 +1183,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 3.9172689999995782,
+    "computationMs": 3.350413000000117,
     "events": 138,
     "traceRetainedEstimate": 262702
   },
@@ -1195,7 +1195,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 12.031205999999656,
+    "computationMs": 5.67015900000024,
     "events": 138,
     "traceRetainedEstimate": 265198
   },
@@ -1207,7 +1207,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 9.223909999999705,
+    "computationMs": 12.032580000000053,
     "events": 29,
     "traceRetainedEstimate": 59022
   },
@@ -1219,7 +1219,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 7.3845289999999295,
+    "computationMs": 7.1568999999999505,
     "events": 29,
     "traceRetainedEstimate": 59240
   },
@@ -1231,7 +1231,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 9.792771000000357,
+    "computationMs": 5.8889680000002045,
     "events": 25,
     "traceRetainedEstimate": 50180
   },
@@ -1243,7 +1243,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 8.44155099999989,
+    "computationMs": 8.262688999999227,
     "events": 31,
     "traceRetainedEstimate": 63440
   },
@@ -1255,7 +1255,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 15.350562999999966,
+    "computationMs": 14.911650000000009,
     "events": 401,
     "traceRetainedEstimate": 529526
   },
@@ -1267,7 +1267,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 16.48704799999996,
+    "computationMs": 12.561471999999412,
     "events": 365,
     "traceRetainedEstimate": 504266
   },
@@ -1279,7 +1279,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 23.401280000000042,
+    "computationMs": 12.423224999999547,
     "events": 385,
     "traceRetainedEstimate": 520042
   },
@@ -1291,7 +1291,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 17.102270000000317,
+    "computationMs": 11.84587400000055,
     "events": 345,
     "traceRetainedEstimate": 480192
   },
@@ -1303,7 +1303,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 7.67554199999995,
+    "computationMs": 4.884678999999778,
     "events": 39,
     "traceRetainedEstimate": 98192
   },
@@ -1315,7 +1315,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 5.770931000000019,
+    "computationMs": 3.6734550000001036,
     "events": 67,
     "traceRetainedEstimate": 173992
   },
@@ -1327,7 +1327,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 9.843219999999747,
+    "computationMs": 5.640032000000247,
     "events": 37,
     "traceRetainedEstimate": 93832
   },
@@ -1339,7 +1339,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 6.052286999999524,
+    "computationMs": 0.5195379999995566,
     "events": 15,
     "traceRetainedEstimate": 19722
   },
@@ -1351,7 +1351,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 20.18616699999984,
+    "computationMs": 15.61504100000002,
     "events": 35,
     "traceRetainedEstimate": 93488
   },
@@ -1363,7 +1363,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 13.716982000000826,
+    "computationMs": 6.114856000000145,
     "events": 56,
     "traceRetainedEstimate": 151268
   },
@@ -1375,7 +1375,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 3.9376570000003994,
+    "computationMs": 4.740867000000435,
     "events": 37,
     "traceRetainedEstimate": 96948
   },
@@ -1387,7 +1387,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 0.49252100000012433,
+    "computationMs": 0.5132459999995262,
     "events": 15,
     "traceRetainedEstimate": 19880
   },
@@ -1399,7 +1399,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 30.934951999999612,
+    "computationMs": 17.309736000000157,
     "events": 17,
     "traceRetainedEstimate": 36316
   },
@@ -1411,7 +1411,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 35.16493199999968,
+    "computationMs": 8.397887000000082,
     "events": 17,
     "traceRetainedEstimate": 36316
   },
@@ -1423,7 +1423,7 @@
     "after": 60,
     "actual": 60,
     "seed": 137,
-    "computationMs": 18.174638000000414,
+    "computationMs": 9.898043999999572,
     "events": 17,
     "traceRetainedEstimate": 36316
   },
@@ -1435,7 +1435,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 2.398660999999265,
+    "computationMs": 3.4795530000001236,
     "events": 15,
     "traceRetainedEstimate": 28514
   },
@@ -1447,7 +1447,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 43.47187699999995,
+    "computationMs": 26.121429000000717,
     "events": 4822,
     "traceRetainedEstimate": 3547300
   },
@@ -1459,7 +1459,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 41.42524699999922,
+    "computationMs": 32.76518899999974,
     "events": 4822,
     "traceRetainedEstimate": 3572186
   },
@@ -1471,7 +1471,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 37.84937100000025,
+    "computationMs": 32.71012299999984,
     "events": 4822,
     "traceRetainedEstimate": 3537034
   },
@@ -1483,7 +1483,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 3.222051000000647,
+    "computationMs": 0.5399360000001252,
     "events": 52,
     "traceRetainedEstimate": 33346
   },
@@ -1495,7 +1495,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 9.174391999998988,
+    "computationMs": 6.3267070000001695,
     "events": 59,
     "traceRetainedEstimate": 227906
   },
@@ -1507,7 +1507,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 3.9630940000006376,
+    "computationMs": 4.207475000000159,
     "events": 59,
     "traceRetainedEstimate": 247838
   },
@@ -1519,7 +1519,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 2.4921419999991485,
+    "computationMs": 3.553606999999829,
     "events": 59,
     "traceRetainedEstimate": 227906
   },
@@ -1531,7 +1531,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 3.5716039999988425,
+    "computationMs": 3.641418000000158,
     "events": 53,
     "traceRetainedEstimate": 234286
   },
@@ -1543,7 +1543,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 7.752060000000711,
+    "computationMs": 7.583593999999721,
     "events": 108,
     "traceRetainedEstimate": 390646
   },
@@ -1555,7 +1555,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 9.168911999999182,
+    "computationMs": 4.5702259999998205,
     "events": 112,
     "traceRetainedEstimate": 430736
   },
@@ -1567,7 +1567,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 4.336255000000165,
+    "computationMs": 5.3361549999999625,
     "events": 108,
     "traceRetainedEstimate": 390646
   },
@@ -1579,7 +1579,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 3.784247999999934,
+    "computationMs": 5.272929000000659,
     "events": 99,
     "traceRetainedEstimate": 396218
   },
@@ -1591,7 +1591,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 7.263974999999846,
+    "computationMs": 3.5244889999994484,
     "events": 141,
     "traceRetainedEstimate": 229788
   },
@@ -1603,7 +1603,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 8.131258999999773,
+    "computationMs": 2.59154800000033,
     "events": 148,
     "traceRetainedEstimate": 286642
   },
@@ -1615,7 +1615,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 5.855257999999594,
+    "computationMs": 2.5924400000003516,
     "events": 141,
     "traceRetainedEstimate": 229788
   },
@@ -1627,7 +1627,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 2.140070999999807,
+    "computationMs": 1.925760000000082,
     "events": 75,
     "traceRetainedEstimate": 150646
   },
@@ -1639,7 +1639,7 @@
     "after": 32,
     "actual": 32,
     "seed": 42,
-    "computationMs": 22.485037000000375,
+    "computationMs": 8.084899999999834,
     "events": 16,
     "traceRetainedEstimate": 128436
   },
@@ -1651,7 +1651,7 @@
     "after": 32,
     "actual": 32,
     "seed": 42,
-    "computationMs": 24.099652999999307,
+    "computationMs": 16.98408500000005,
     "events": 38,
     "traceRetainedEstimate": 340172
   },
@@ -1663,7 +1663,7 @@
     "after": 32,
     "actual": 32,
     "seed": 137,
-    "computationMs": 5.939986999999746,
+    "computationMs": 4.134066999999959,
     "events": 16,
     "traceRetainedEstimate": 128436
   },
@@ -1675,7 +1675,7 @@
     "after": 32,
     "actual": 32,
     "seed": 42,
-    "computationMs": 21.29426500000045,
+    "computationMs": 17.576508000000103,
     "events": 38,
     "traceRetainedEstimate": 340184
   },
@@ -1687,7 +1687,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 15.971576000001733,
+    "computationMs": 36.522759999999835,
     "events": 35,
     "traceRetainedEstimate": 519532
   },
@@ -1699,7 +1699,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 23.502651000000697,
+    "computationMs": 22.826049999999668,
     "events": 43,
     "traceRetainedEstimate": 643898
   },
@@ -1711,7 +1711,7 @@
     "after": 40,
     "actual": 40,
     "seed": 137,
-    "computationMs": 13.239137000000483,
+    "computationMs": 12.169402999999875,
     "events": 35,
     "traceRetainedEstimate": 519532
   },
@@ -1723,7 +1723,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 5.737591999999495,
+    "computationMs": 6.696683000000121,
     "events": 17,
     "traceRetainedEstimate": 252694
   },
@@ -1735,7 +1735,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 2.1775140000008832,
+    "computationMs": 3.073192000000745,
     "events": 8,
     "traceRetainedEstimate": 38484
   },
@@ -1747,7 +1747,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 2.4520569999986037,
+    "computationMs": 1.2637150000000474,
     "events": 8,
     "traceRetainedEstimate": 35936
   },
@@ -1759,7 +1759,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 0.913010000000213,
+    "computationMs": 0.738615999999638,
     "events": 8,
     "traceRetainedEstimate": 37392
   },
@@ -1771,7 +1771,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 1.068677999999636,
+    "computationMs": 0.6360169999998107,
     "events": 8,
     "traceRetainedEstimate": 36612
   },
@@ -1783,7 +1783,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 4.217483000000357,
+    "computationMs": 3.349019999999655,
     "events": 6,
     "traceRetainedEstimate": 23224
   },
@@ -1795,7 +1795,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 5.515417000000525,
+    "computationMs": 1.707683999999972,
     "events": 8,
     "traceRetainedEstimate": 29482
   },
@@ -1807,7 +1807,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 3.728248999999778,
+    "computationMs": 5.8543110000000524,
     "events": 28,
     "traceRetainedEstimate": 82798
   },
@@ -1819,7 +1819,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 0.6907510000000912,
+    "computationMs": 0.6937760000000708,
     "events": 6,
     "traceRetainedEstimate": 24442
   },
@@ -1831,7 +1831,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 9.536368999999468,
+    "computationMs": 5.925230000000738,
     "events": 6,
     "traceRetainedEstimate": 239126
   },
@@ -1843,7 +1843,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 4.536029000000781,
+    "computationMs": 2.875904000000446,
     "events": 6,
     "traceRetainedEstimate": 264448
   },
@@ -1855,7 +1855,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 10.82104199999958,
+    "computationMs": 6.744846999999936,
     "events": 6,
     "traceRetainedEstimate": 238282
   },
@@ -1867,7 +1867,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 3.987478999999439,
+    "computationMs": 2.225868000000446,
     "events": 6,
     "traceRetainedEstimate": 148080
   },
@@ -1879,7 +1879,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 15.528252000000066,
+    "computationMs": 22.688704000000143,
     "events": 87,
     "traceRetainedEstimate": 513652
   },
@@ -1891,7 +1891,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 11.974301000000196,
+    "computationMs": 14.13582199999928,
     "events": 101,
     "traceRetainedEstimate": 669166
   },
@@ -1903,7 +1903,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 5.410933000001023,
+    "computationMs": 10.40455699999984,
     "events": 59,
     "traceRetainedEstimate": 392752
   },
@@ -1915,7 +1915,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 3.651564000001599,
+    "computationMs": 5.097530000000006,
     "events": 49,
     "traceRetainedEstimate": 323550
   },
@@ -1927,7 +1927,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 4.752657999999428,
+    "computationMs": 5.080337999999756,
     "events": 11,
     "traceRetainedEstimate": 71598
   },
@@ -1939,7 +1939,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 11.401459000000614,
+    "computationMs": 3.6400880000001052,
     "events": 11,
     "traceRetainedEstimate": 98826
   },
@@ -1951,7 +1951,7 @@
     "after": 300,
     "actual": 300,
     "seed": 137,
-    "computationMs": 1.9290529999998398,
+    "computationMs": 2.007405999999719,
     "events": 11,
     "traceRetainedEstimate": 65578
   },
@@ -1963,7 +1963,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 2.2419339999996737,
+    "computationMs": 1.4551059999994322,
     "events": 11,
     "traceRetainedEstimate": 62406
   },
@@ -1975,7 +1975,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 1.3776420000012877,
+    "computationMs": 1.6844240000000354,
     "events": 8,
     "traceRetainedEstimate": 53048
   },
@@ -1987,7 +1987,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 114.88059700000122,
+    "computationMs": 92.7139959999995,
     "events": 446,
     "traceRetainedEstimate": 11509868
   },
@@ -1999,7 +1999,7 @@
     "after": 64,
     "actual": 64,
     "seed": 137,
-    "computationMs": 0.7600270000002638,
+    "computationMs": 0.5682730000007723,
     "events": 8,
     "traceRetainedEstimate": 53048
   },
@@ -2011,7 +2011,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 0.6631649999999354,
+    "computationMs": 0.45563600000059523,
     "events": 8,
     "traceRetainedEstimate": 53048
   },
@@ -2023,7 +2023,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 16.7330890000012,
+    "computationMs": 17.574479999999312,
     "events": 73,
     "traceRetainedEstimate": 592562
   },
@@ -2035,7 +2035,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 15.867452000000412,
+    "computationMs": 25.069703000000118,
     "events": 148,
     "traceRetainedEstimate": 1070812
   },
@@ -2047,7 +2047,7 @@
     "after": 64,
     "actual": 64,
     "seed": 137,
-    "computationMs": 18.70792800000163,
+    "computationMs": 19.381970999999794,
     "events": 73,
     "traceRetainedEstimate": 592562
   },
@@ -2059,7 +2059,7 @@
     "after": 64,
     "actual": 64,
     "seed": 42,
-    "computationMs": 8.184207000000242,
+    "computationMs": 5.4623099999998885,
     "events": 73,
     "traceRetainedEstimate": 592562
   },
@@ -2071,7 +2071,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 125.9147099999991,
+    "computationMs": 66.31650600000012,
     "events": 256,
     "traceRetainedEstimate": 697364
   },
@@ -2083,7 +2083,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 148.570334,
+    "computationMs": 100.31312100000014,
     "events": 637,
     "traceRetainedEstimate": 1729660
   },
@@ -2095,7 +2095,7 @@
     "after": 40,
     "actual": 40,
     "seed": 137,
-    "computationMs": 35.34401500000058,
+    "computationMs": 37.860861000000114,
     "events": 383,
     "traceRetainedEstimate": 1031570
   },
@@ -2107,7 +2107,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 41.94809600000008,
+    "computationMs": 34.57666100000006,
     "events": 381,
     "traceRetainedEstimate": 1029898
   },
@@ -2119,7 +2119,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 18.984408000000258,
+    "computationMs": 15.237395999999535,
     "events": 91,
     "traceRetainedEstimate": 1197908
   },
@@ -2131,7 +2131,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 21.19883900000059,
+    "computationMs": 24.882630000000063,
     "events": 89,
     "traceRetainedEstimate": 1239620
   },
@@ -2143,7 +2143,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 8.939456000000064,
+    "computationMs": 21.116469999999936,
     "events": 91,
     "traceRetainedEstimate": 1197908
   },
@@ -2155,7 +2155,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 27.20748300000014,
+    "computationMs": 16.502230000000054,
     "events": 87,
     "traceRetainedEstimate": 1162110
   },
@@ -2167,7 +2167,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 5.699953999999707,
+    "computationMs": 12.693043000000216,
     "events": 213,
     "traceRetainedEstimate": 449192
   },
@@ -2179,7 +2179,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 10.783274999999776,
+    "computationMs": 7.655233999999837,
     "events": 230,
     "traceRetainedEstimate": 501754
   },
@@ -2191,7 +2191,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 3.7912820000001375,
+    "computationMs": 10.640876999999819,
     "events": 213,
     "traceRetainedEstimate": 449192
   },
@@ -2203,7 +2203,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 8.008609000000433,
+    "computationMs": 10.441866000000118,
     "events": 230,
     "traceRetainedEstimate": 501754
   },
@@ -2215,7 +2215,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 1.773273999999219,
+    "computationMs": 2.467160999999578,
     "events": 7,
     "traceRetainedEstimate": 25460
   },
@@ -2227,7 +2227,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 0.6395850000008068,
+    "computationMs": 0.9038629999995464,
     "events": 7,
     "traceRetainedEstimate": 20740
   },
@@ -2239,7 +2239,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 0.7175019999995129,
+    "computationMs": 1.4681760000003123,
     "events": 7,
     "traceRetainedEstimate": 25460
   },
@@ -2251,7 +2251,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 1.2850929999985965,
+    "computationMs": 4.990268999999898,
     "events": 105,
     "traceRetainedEstimate": 161736
   },
@@ -2263,7 +2263,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 24.694634999999835,
+    "computationMs": 21.100859000000128,
     "events": 487,
     "traceRetainedEstimate": 1227942
   },
@@ -2275,7 +2275,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 49.55344700000023,
+    "computationMs": 57.57520999999997,
     "events": 969,
     "traceRetainedEstimate": 2439082
   },
@@ -2287,7 +2287,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 32.99520499999926,
+    "computationMs": 25.77915800000028,
     "events": 728,
     "traceRetainedEstimate": 1832808
   },
@@ -2299,7 +2299,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 2.4497339999998076,
+    "computationMs": 6.558344999999463,
     "events": 103,
     "traceRetainedEstimate": 207878
   },
@@ -2311,7 +2311,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 13.27912699999979,
+    "computationMs": 20.639627999999902,
     "events": 21,
     "traceRetainedEstimate": 66694
   },
@@ -2323,7 +2323,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 13.236359000000448,
+    "computationMs": 43.9713069999998,
     "events": 21,
     "traceRetainedEstimate": 68870
   },
@@ -2335,7 +2335,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 16.347798000000694,
+    "computationMs": 6.688221999999769,
     "events": 28,
     "traceRetainedEstimate": 86780
   },
@@ -2347,7 +2347,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 8.599586000000272,
+    "computationMs": 9.089634999999362,
     "events": 108,
     "traceRetainedEstimate": 359170
   },
@@ -2359,7 +2359,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 17.83008300000074,
+    "computationMs": 20.753482999999505,
     "events": 22,
     "traceRetainedEstimate": 391666
   },
@@ -2371,7 +2371,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 7.478686999998899,
+    "computationMs": 19.407484000000295,
     "events": 34,
     "traceRetainedEstimate": 586282
   },
@@ -2383,7 +2383,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 8.145478999998886,
+    "computationMs": 9.588130000000092,
     "events": 20,
     "traceRetainedEstimate": 357086
   },
@@ -2395,7 +2395,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 0.307013999999981,
+    "computationMs": 0.3615190000000439,
     "events": 6,
     "traceRetainedEstimate": 27600
   },
@@ -2407,7 +2407,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 20.694625000000087,
+    "computationMs": 22.200479999999516,
     "events": 10,
     "traceRetainedEstimate": 193818
   },
@@ -2419,7 +2419,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 4.968646999999692,
+    "computationMs": 2.9981950000001234,
     "events": 10,
     "traceRetainedEstimate": 194026
   },
@@ -2431,7 +2431,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 4.010242000000289,
+    "computationMs": 4.540323000000171,
     "events": 8,
     "traceRetainedEstimate": 161378
   },
@@ -2443,7 +2443,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 0.5494570000009844,
+    "computationMs": 0.2950349999991886,
     "events": 6,
     "traceRetainedEstimate": 27604
   },
@@ -2455,7 +2455,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 22.206362999999328,
+    "computationMs": 13.483933999999863,
     "events": 8,
     "traceRetainedEstimate": 159944
   },
@@ -2467,7 +2467,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 10.174118999999337,
+    "computationMs": 5.58505199999945,
     "events": 8,
     "traceRetainedEstimate": 159944
   },
@@ -2479,7 +2479,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 13.179772999999841,
+    "computationMs": 6.378211000000192,
     "events": 8,
     "traceRetainedEstimate": 159944
   },
@@ -2491,7 +2491,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 0.2227870000006078,
+    "computationMs": 0.2198209999996834,
     "events": 4,
     "traceRetainedEstimate": 20418
   },
@@ -2503,7 +2503,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 20.81952799999999,
+    "computationMs": 38.29986800000006,
     "events": 85,
     "traceRetainedEstimate": 853870
   },
@@ -2515,7 +2515,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 7.799874999998792,
+    "computationMs": 31.161753000000317,
     "events": 85,
     "traceRetainedEstimate": 918762
   },
@@ -2527,7 +2527,7 @@
     "after": 40,
     "actual": 40,
     "seed": 137,
-    "computationMs": 11.189797999999428,
+    "computationMs": 9.978486999998495,
     "events": 85,
     "traceRetainedEstimate": 853870
   },
@@ -2539,7 +2539,7 @@
     "after": 40,
     "actual": 40,
     "seed": 42,
-    "computationMs": 17.014633999999205,
+    "computationMs": 31.217937999999776,
     "events": 85,
     "traceRetainedEstimate": 932244
   },
@@ -2551,7 +2551,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 9.030047000000195,
+    "computationMs": 18.080455000001166,
     "events": 99,
     "traceRetainedEstimate": 365854
   },
@@ -2563,7 +2563,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 9.060317000001305,
+    "computationMs": 2.4541880000015226,
     "events": 104,
     "traceRetainedEstimate": 402346
   },
@@ -2575,7 +2575,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 14.105047999999442,
+    "computationMs": 2.523847000000387,
     "events": 99,
     "traceRetainedEstimate": 365854
   },
@@ -2587,7 +2587,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 3.391614000000118,
+    "computationMs": 31.009792000000743,
     "events": 104,
     "traceRetainedEstimate": 402346
   },
@@ -2599,7 +2599,7 @@
     "after": 12,
     "actual": 12,
     "seed": 42,
-    "computationMs": 1.7453830000013113,
+    "computationMs": 1.64081299999998,
     "events": 26,
     "traceRetainedEstimate": 58976
   },
@@ -2611,7 +2611,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 25.804528000000573,
+    "computationMs": 86.17966800000067,
     "events": 482,
     "traceRetainedEstimate": 2340542
   },
@@ -2623,7 +2623,7 @@
     "after": 12,
     "actual": 12,
     "seed": 137,
-    "computationMs": 0.4460959999996703,
+    "computationMs": 0.7578859999994165,
     "events": 26,
     "traceRetainedEstimate": 58976
   },
@@ -2635,7 +2635,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 28.08336699999927,
+    "computationMs": 59.89608500000031,
     "events": 482,
     "traceRetainedEstimate": 2512036
   },
@@ -2647,7 +2647,7 @@
     "after": 12,
     "actual": 12,
     "seed": 42,
-    "computationMs": 0.9174810000004072,
+    "computationMs": 1.36296399999992,
     "events": 43,
     "traceRetainedEstimate": 99754
   },
@@ -2659,7 +2659,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 78.12444500000129,
+    "computationMs": 144.61505699999907,
     "events": 953,
     "traceRetainedEstimate": 6452874
   },
@@ -2671,7 +2671,7 @@
     "after": 12,
     "actual": 12,
     "seed": 137,
-    "computationMs": 1.9997649999986606,
+    "computationMs": 0.8635639999993145,
     "events": 43,
     "traceRetainedEstimate": 99754
   },
@@ -2683,7 +2683,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 66.26584199999888,
+    "computationMs": 124.7792470000004,
     "events": 953,
     "traceRetainedEstimate": 6508414
   },
@@ -2695,7 +2695,7 @@
     "after": 12,
     "actual": 12,
     "seed": 42,
-    "computationMs": 1.802306999999928,
+    "computationMs": 1.9304680000004737,
     "events": 52,
     "traceRetainedEstimate": 122988
   },
@@ -2707,7 +2707,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 12.54726699999992,
+    "computationMs": 5.684766999998828,
     "events": 36,
     "traceRetainedEstimate": 125466
   },
@@ -2719,7 +2719,7 @@
     "after": 12,
     "actual": 12,
     "seed": 137,
-    "computationMs": 2.0239940000010392,
+    "computationMs": 1.4511469999997644,
     "events": 52,
     "traceRetainedEstimate": 122988
   },
@@ -2731,7 +2731,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 96.29260299999987,
+    "computationMs": 93.76773399999911,
     "events": 38,
     "traceRetainedEstimate": 367408
   },
@@ -2743,7 +2743,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 3.173098999999638,
+    "computationMs": 4.1898330000003625,
     "events": 126,
     "traceRetainedEstimate": 217048
   },
@@ -2755,7 +2755,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 7.897194000001036,
+    "computationMs": 5.485152000001108,
     "events": 133,
     "traceRetainedEstimate": 264500
   },
@@ -2767,7 +2767,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 1.6885590000001685,
+    "computationMs": 2.3656449999998586,
     "events": 126,
     "traceRetainedEstimate": 217048
   },
@@ -2779,7 +2779,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 1.783010999999533,
+    "computationMs": 2.9116770000000542,
     "events": 126,
     "traceRetainedEstimate": 217048
   },
@@ -2791,7 +2791,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 85.07456300000013,
+    "computationMs": 99.55888400000003,
     "events": 147,
     "traceRetainedEstimate": 385436
   },
@@ -2803,7 +2803,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 55.53371200000038,
+    "computationMs": 61.34621100000004,
     "events": 135,
     "traceRetainedEstimate": 319902
   },
@@ -2815,7 +2815,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 54.07309600000008,
+    "computationMs": 57.326435000000856,
     "events": 141,
     "traceRetainedEstimate": 347650
   },
@@ -2827,7 +2827,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 43.60294399999839,
+    "computationMs": 111.54646499999944,
     "events": 137,
     "traceRetainedEstimate": 319302
   },
@@ -2839,7 +2839,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 41.56052799999998,
+    "computationMs": 85.11627000000044,
     "events": 131,
     "traceRetainedEstimate": 181726
   },
@@ -2851,7 +2851,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 20.196141000000353,
+    "computationMs": 59.21300100000008,
     "events": 133,
     "traceRetainedEstimate": 197962
   },
@@ -2863,7 +2863,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 13.582793999999922,
+    "computationMs": 25.499143999999433,
     "events": 129,
     "traceRetainedEstimate": 175374
   },
@@ -2875,7 +2875,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 12.934644000000844,
+    "computationMs": 56.201318000001265,
     "events": 135,
     "traceRetainedEstimate": 193366
   },
@@ -2887,7 +2887,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 3.1454180000000633,
+    "computationMs": 7.1072670000012295,
     "events": 127,
     "traceRetainedEstimate": 120068
   },
@@ -2899,7 +2899,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 1.5800379999982397,
+    "computationMs": 5.155221000000893,
     "events": 129,
     "traceRetainedEstimate": 127634
   },
@@ -2911,7 +2911,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 1.3436910000000353,
+    "computationMs": 2.2216779999998835,
     "events": 127,
     "traceRetainedEstimate": 119860
   },
@@ -2923,7 +2923,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 2.2037679999993998,
+    "computationMs": 1.5775080000003072,
     "events": 131,
     "traceRetainedEstimate": 134624
   },
@@ -2935,7 +2935,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 0.6871099999989383,
+    "computationMs": 0.6494430000002467,
     "events": 10,
     "traceRetainedEstimate": 20640
   },
@@ -2947,7 +2947,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 1.0525629999992816,
+    "computationMs": 0.2897419999990234,
     "events": 10,
     "traceRetainedEstimate": 19764
   },
@@ -2959,7 +2959,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 0.44061300000066694,
+    "computationMs": 0.4377779999995255,
     "events": 10,
     "traceRetainedEstimate": 20908
   },
@@ -2971,7 +2971,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 0.2621470000012778,
+    "computationMs": 4.276356999998825,
     "events": 10,
     "traceRetainedEstimate": 20640
   },
@@ -2983,7 +2983,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 5.943853999999192,
+    "computationMs": 8.558619999999792,
     "events": 170,
     "traceRetainedEstimate": 151378
   },
@@ -2995,7 +2995,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 7.3326040000010835,
+    "computationMs": 2.4159569999992527,
     "events": 152,
     "traceRetainedEstimate": 121240
   },
@@ -3007,7 +3007,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 1.249760000000606,
+    "computationMs": 1.9032210000004852,
     "events": 134,
     "traceRetainedEstimate": 92296
   },
@@ -3019,7 +3019,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 5.003465000001597,
+    "computationMs": 1.8192689999996219,
     "events": 153,
     "traceRetainedEstimate": 124834
   },
@@ -3031,7 +3031,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 25.163704000000507,
+    "computationMs": 28.326375000000553,
     "events": 101,
     "traceRetainedEstimate": 101632
   },
@@ -3043,7 +3043,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 35.32255100000111,
+    "computationMs": 24.390301999999792,
     "events": 124,
     "traceRetainedEstimate": 111366
   },
@@ -3055,7 +3055,7 @@
     "after": 80,
     "actual": 80,
     "seed": 137,
-    "computationMs": 10.204811999999947,
+    "computationMs": 10.030347000001711,
     "events": 98,
     "traceRetainedEstimate": 98070
   },
@@ -3067,7 +3067,7 @@
     "after": 80,
     "actual": 80,
     "seed": 42,
-    "computationMs": 22.008984000000055,
+    "computationMs": 37.52040699999998,
     "events": 80,
     "traceRetainedEstimate": 92690
   },
@@ -3079,7 +3079,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 20.493656000000556,
+    "computationMs": 34.928830000000744,
     "events": 96,
     "traceRetainedEstimate": 112586
   },
@@ -3091,7 +3091,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 36.75091699999939,
+    "computationMs": 52.59851200000048,
     "events": 163,
     "traceRetainedEstimate": 177710
   },
@@ -3103,7 +3103,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 29.95057799999995,
+    "computationMs": 50.34708299999875,
     "events": 116,
     "traceRetainedEstimate": 162786
   },
@@ -3115,7 +3115,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 17.048580000000584,
+    "computationMs": 28.953933999999208,
     "events": 83,
     "traceRetainedEstimate": 105050
   },
@@ -3127,7 +3127,7 @@
     "after": 100,
     "actual": 100,
     "seed": 42,
-    "computationMs": 65.68571100000008,
+    "computationMs": 130.9653330000001,
     "events": 109,
     "traceRetainedEstimate": 878364
   },
@@ -3139,7 +3139,7 @@
     "after": 100,
     "actual": 100,
     "seed": 42,
-    "computationMs": 61.375513000000865,
+    "computationMs": 172.70815500000026,
     "events": 109,
     "traceRetainedEstimate": 821596
   },
@@ -3151,7 +3151,7 @@
     "after": 100,
     "actual": 100,
     "seed": 137,
-    "computationMs": 72.15661499999987,
+    "computationMs": 30.626877999999124,
     "events": 117,
     "traceRetainedEstimate": 940496
   },
@@ -3163,7 +3163,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 7.834310000000187,
+    "computationMs": 15.580189000000246,
     "events": 57,
     "traceRetainedEstimate": 166048
   },
@@ -3175,7 +3175,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 15.866734999999608,
+    "computationMs": 23.706238000000667,
     "events": 111,
     "traceRetainedEstimate": 727876
   },
@@ -3187,7 +3187,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 22.399696000000404,
+    "computationMs": 21.920842999999877,
     "events": 102,
     "traceRetainedEstimate": 674084
   },
@@ -3199,7 +3199,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 14.198986000001241,
+    "computationMs": 13.280775000001086,
     "events": 110,
     "traceRetainedEstimate": 725598
   },
@@ -3211,7 +3211,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 7.7679970000008325,
+    "computationMs": 13.075173000001087,
     "events": 108,
     "traceRetainedEstimate": 705368
   },
@@ -3223,7 +3223,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 127.47099900000103,
+    "computationMs": 119.88756999999896,
     "events": 71,
     "traceRetainedEstimate": 3946006
   },
@@ -3235,7 +3235,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 117.6013380000004,
+    "computationMs": 178.07519899999897,
     "events": 70,
     "traceRetainedEstimate": 3402022
   },
@@ -3247,7 +3247,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 107.66637700000138,
+    "computationMs": 137.75812000000042,
     "events": 71,
     "traceRetainedEstimate": 3529436
   },
@@ -3259,7 +3259,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 113.2921150000002,
+    "computationMs": 137.87493900000118,
     "events": 72,
     "traceRetainedEstimate": 3964514
   },
@@ -3271,7 +3271,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 6.788250999999946,
+    "computationMs": 25.10417299999972,
     "events": 104,
     "traceRetainedEstimate": 780790
   },
@@ -3283,7 +3283,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 11.372363000000405,
+    "computationMs": 13.353047000000515,
     "events": 102,
     "traceRetainedEstimate": 775948
   },
@@ -3295,7 +3295,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 14.471261000000595,
+    "computationMs": 11.61254899999949,
     "events": 103,
     "traceRetainedEstimate": 771322
   },
@@ -3307,7 +3307,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 11.987192000000505,
+    "computationMs": 8.131298999998762,
     "events": 100,
     "traceRetainedEstimate": 750104
   },
@@ -3319,7 +3319,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 54.72442199999932,
+    "computationMs": 80.75470800000039,
     "events": 133,
     "traceRetainedEstimate": 1051288
   },
@@ -3331,7 +3331,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 29.830439999999726,
+    "computationMs": 44.270683000000645,
     "events": 130,
     "traceRetainedEstimate": 1037504
   },
@@ -3343,7 +3343,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 12.501867999999376,
+    "computationMs": 24.185859000001074,
     "events": 132,
     "traceRetainedEstimate": 1047582
   },
@@ -3355,7 +3355,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 22.452563999999256,
+    "computationMs": 19.092748999999458,
     "events": 130,
     "traceRetainedEstimate": 1038834
   },
@@ -3367,7 +3367,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 33.65513600000122,
+    "computationMs": 40.35988699999871,
     "events": 178,
     "traceRetainedEstimate": 2757840
   },
@@ -3379,7 +3379,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 49.71734899999865,
+    "computationMs": 41.33423799999946,
     "events": 210,
     "traceRetainedEstimate": 3365312
   },
@@ -3391,7 +3391,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 40.48651599999903,
+    "computationMs": 40.76083699999981,
     "events": 173,
     "traceRetainedEstimate": 2667192
   },
@@ -3403,7 +3403,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 75.8468670000002,
+    "computationMs": 36.91671200000019,
     "events": 187,
     "traceRetainedEstimate": 2934150
   },
@@ -3415,7 +3415,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 10.726153999999951,
+    "computationMs": 24.699938999998267,
     "events": 73,
     "traceRetainedEstimate": 583886
   },
@@ -3427,7 +3427,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 2.257170999999289,
+    "computationMs": 5.516059999999925,
     "events": 22,
     "traceRetainedEstimate": 154294
   },
@@ -3439,7 +3439,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 15.60625699999946,
+    "computationMs": 5.326180000000022,
     "events": 58,
     "traceRetainedEstimate": 467608
   },
@@ -3451,7 +3451,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 7.8021090000002005,
+    "computationMs": 11.81061899999986,
     "events": 71,
     "traceRetainedEstimate": 569122
   },
@@ -3463,7 +3463,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 10.421900999999707,
+    "computationMs": 8.534085999999661,
     "events": 124,
     "traceRetainedEstimate": 716618
   },
@@ -3475,7 +3475,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 11.32731799999965,
+    "computationMs": 13.299676000000545,
     "events": 125,
     "traceRetainedEstimate": 736678
   },
@@ -3487,7 +3487,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 7.038178000000698,
+    "computationMs": 9.22278600000027,
     "events": 124,
     "traceRetainedEstimate": 718630
   },
@@ -3499,7 +3499,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 13.323624000000564,
+    "computationMs": 14.401371000001745,
     "events": 119,
     "traceRetainedEstimate": 696724
   },
@@ -3511,7 +3511,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 55.14254499999879,
+    "computationMs": 61.573483000000124,
     "events": 156,
     "traceRetainedEstimate": 468556
   },
@@ -3523,7 +3523,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 60.13576099999955,
+    "computationMs": 54.52111700000023,
     "events": 181,
     "traceRetainedEstimate": 706852
   },
@@ -3535,7 +3535,7 @@
     "after": 300,
     "actual": 300,
     "seed": 137,
-    "computationMs": 40.375788000001194,
+    "computationMs": 29.561573999999382,
     "events": 158,
     "traceRetainedEstimate": 469252
   },
@@ -3547,7 +3547,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 51.55688800000098,
+    "computationMs": 63.136084000001574,
     "events": 215,
     "traceRetainedEstimate": 1237920
   },
@@ -3559,7 +3559,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 26.365911999999298,
+    "computationMs": 20.192806999999448,
     "events": 89,
     "traceRetainedEstimate": 1497392
   },
@@ -3571,7 +3571,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 21.627231000000393,
+    "computationMs": 18.35578499999974,
     "events": 89,
     "traceRetainedEstimate": 1498416
   },
@@ -3583,7 +3583,7 @@
     "after": 300,
     "actual": 300,
     "seed": 137,
-    "computationMs": 18.536691000001156,
+    "computationMs": 22.573280000000523,
     "events": 89,
     "traceRetainedEstimate": 1498470
   },
@@ -3595,7 +3595,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 32.96381900000051,
+    "computationMs": 24.193688999999722,
     "events": 89,
     "traceRetainedEstimate": 1499430
   },
@@ -3607,7 +3607,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 38.686100999999326,
+    "computationMs": 47.87290100000064,
     "events": 80,
     "traceRetainedEstimate": 624478
   },
@@ -3619,7 +3619,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 13.409034000000247,
+    "computationMs": 20.340236999998524,
     "events": 80,
     "traceRetainedEstimate": 622218
   },
@@ -3631,7 +3631,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 14.062264000000141,
+    "computationMs": 22.493043999998918,
     "events": 80,
     "traceRetainedEstimate": 625312
   },
@@ -3643,7 +3643,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 4.992455999999947,
+    "computationMs": 9.45357199999853,
     "events": 80,
     "traceRetainedEstimate": 622558
   },
@@ -3655,7 +3655,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 180.6269220000013,
+    "computationMs": 190.80807000000095,
     "events": 110,
     "traceRetainedEstimate": 1466142
   },
@@ -3667,7 +3667,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 113.34585200000038,
+    "computationMs": 116.97109199999977,
     "events": 88,
     "traceRetainedEstimate": 1178960
   },
@@ -3679,7 +3679,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 141.83957999999984,
+    "computationMs": 178.99479600000086,
     "events": 102,
     "traceRetainedEstimate": 1375252
   },
@@ -3691,7 +3691,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 153.4276579999987,
+    "computationMs": 234.52552699999978,
     "events": 115,
     "traceRetainedEstimate": 2365360
   },
@@ -3703,7 +3703,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 130.68968999999925,
+    "computationMs": 194.13129800000024,
     "events": 52,
     "traceRetainedEstimate": 994034
   },
@@ -3715,7 +3715,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 120.48006999999961,
+    "computationMs": 170.07380000000012,
     "events": 56,
     "traceRetainedEstimate": 1096274
   },
@@ -3727,7 +3727,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 133.02355700000044,
+    "computationMs": 66.92452199999934,
     "events": 61,
     "traceRetainedEstimate": 1156376
   },
@@ -3739,7 +3739,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 95.47046500000033,
+    "computationMs": 107.76451100000122,
     "events": 56,
     "traceRetainedEstimate": 1087860
   },
@@ -3751,7 +3751,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 7.976704000000609,
+    "computationMs": 9.428795000001628,
     "events": 62,
     "traceRetainedEstimate": 423802
   },
@@ -3763,7 +3763,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 4.834003000001758,
+    "computationMs": 8.457484000000477,
     "events": 69,
     "traceRetainedEstimate": 472448
   },
@@ -3775,7 +3775,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 14.147243999999773,
+    "computationMs": 26.848039000000426,
     "events": 64,
     "traceRetainedEstimate": 438850
   },
@@ -3787,7 +3787,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 11.470432999998593,
+    "computationMs": 19.866797000000588,
     "events": 71,
     "traceRetainedEstimate": 481656
   },
@@ -3799,7 +3799,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 58.3085030000002,
+    "computationMs": 94.6772349999992,
     "events": 240,
     "traceRetainedEstimate": 3347372
   },
@@ -3811,7 +3811,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 71.46666300000106,
+    "computationMs": 102.35919499999909,
     "events": 240,
     "traceRetainedEstimate": 3349192
   },
@@ -3823,7 +3823,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 38.44007299999976,
+    "computationMs": 74.92824100000144,
     "events": 240,
     "traceRetainedEstimate": 3346464
   },
@@ -3835,7 +3835,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 40.65871500000139,
+    "computationMs": 105.38916800000152,
     "events": 240,
     "traceRetainedEstimate": 3346828
   },
@@ -3847,7 +3847,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 25.438868000001094,
+    "computationMs": 22.373227000000043,
     "events": 119,
     "traceRetainedEstimate": 346182
   },
@@ -3859,7 +3859,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 8.449176999998599,
+    "computationMs": 14.08324199999879,
     "events": 117,
     "traceRetainedEstimate": 285698
   },
@@ -3871,7 +3871,7 @@
     "after": 60,
     "actual": 60,
     "seed": 137,
-    "computationMs": 12.149021999999604,
+    "computationMs": 10.039797999999792,
     "events": 119,
     "traceRetainedEstimate": 393020
   },
@@ -3883,7 +3883,7 @@
     "after": 60,
     "actual": 60,
     "seed": 42,
-    "computationMs": 23.760721999999078,
+    "computationMs": 17.92250100000092,
     "events": 118,
     "traceRetainedEstimate": 349406
   },
@@ -3895,7 +3895,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 37.66829199999847,
+    "computationMs": 45.08445000000029,
     "events": 343,
     "traceRetainedEstimate": 2760512
   },
@@ -3907,7 +3907,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 25.43967100000009,
+    "computationMs": 27.186036000000968,
     "events": 343,
     "traceRetainedEstimate": 2744594
   },
@@ -3919,7 +3919,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 24.736931999999797,
+    "computationMs": 28.854056999998647,
     "events": 343,
     "traceRetainedEstimate": 2759052
   },
@@ -3931,7 +3931,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 22.186705000000075,
+    "computationMs": 21.898833000001105,
     "events": 343,
     "traceRetainedEstimate": 2751228
   },
@@ -3943,7 +3943,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 19.817370000000665,
+    "computationMs": 18.3483729999989,
     "events": 264,
     "traceRetainedEstimate": 1770178
   },
@@ -3955,7 +3955,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 24.541431999999986,
+    "computationMs": 14.988035000000309,
     "events": 264,
     "traceRetainedEstimate": 1771312
   },
@@ -3967,7 +3967,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 24.491876000000047,
+    "computationMs": 14.309150000000955,
     "events": 264,
     "traceRetainedEstimate": 1770172
   },
@@ -3979,7 +3979,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 20.262596000000485,
+    "computationMs": 13.949971000000005,
     "events": 264,
     "traceRetainedEstimate": 1776828
   },
@@ -3991,7 +3991,7 @@
     "after": 100,
     "actual": 100,
     "seed": 42,
-    "computationMs": 49.01655000000028,
+    "computationMs": 23.87411599999905,
     "events": 299,
     "traceRetainedEstimate": 2182306
   },
@@ -4003,7 +4003,7 @@
     "after": 100,
     "actual": 100,
     "seed": 42,
-    "computationMs": 54.03937099999894,
+    "computationMs": 31.49388799999906,
     "events": 299,
     "traceRetainedEstimate": 2190808
   },
@@ -4015,7 +4015,7 @@
     "after": 100,
     "actual": 100,
     "seed": 137,
-    "computationMs": 30.832746999998562,
+    "computationMs": 35.35932599999978,
     "events": 299,
     "traceRetainedEstimate": 2204528
   },
@@ -4027,7 +4027,7 @@
     "after": 100,
     "actual": 100,
     "seed": 42,
-    "computationMs": 23.072157000000516,
+    "computationMs": 24.966044999999212,
     "events": 299,
     "traceRetainedEstimate": 2191602
   },
@@ -4039,7 +4039,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 140.4464879999996,
+    "computationMs": 243.8660230000005,
     "events": 86,
     "traceRetainedEstimate": 2302862
   },
@@ -4051,7 +4051,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 85.336319,
+    "computationMs": 124.36699299999964,
     "events": 86,
     "traceRetainedEstimate": 2218036
   },
@@ -4063,7 +4063,7 @@
     "after": 160,
     "actual": 160,
     "seed": 137,
-    "computationMs": 79.41865500000131,
+    "computationMs": 126.36579499999971,
     "events": 86,
     "traceRetainedEstimate": 2299012
   },
@@ -4075,7 +4075,7 @@
     "after": 160,
     "actual": 160,
     "seed": 42,
-    "computationMs": 94.65888999999879,
+    "computationMs": 83.6716350000006,
     "events": 86,
     "traceRetainedEstimate": 2245774
   },
@@ -4087,7 +4087,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 2.7381060000006983,
+    "computationMs": 3.886404999999286,
     "events": 121,
     "traceRetainedEstimate": 160620
   },
@@ -4099,7 +4099,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 2.3524880000004487,
+    "computationMs": 2.0498399999996764,
     "events": 121,
     "traceRetainedEstimate": 171248
   },
@@ -4111,7 +4111,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 2.2884030000004714,
+    "computationMs": 2.0591439999989234,
     "events": 121,
     "traceRetainedEstimate": 160620
   },
@@ -4123,7 +4123,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 2.7706099999995786,
+    "computationMs": 2.5976599999994505,
     "events": 121,
     "traceRetainedEstimate": 207772
   },
@@ -4135,7 +4135,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 4.241894999999204,
+    "computationMs": 7.015129999999772,
     "events": 23,
     "traceRetainedEstimate": 242496
   },
@@ -4147,7 +4147,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 5.891820999999254,
+    "computationMs": 5.688337999999931,
     "events": 37,
     "traceRetainedEstimate": 493328
   },
@@ -4159,7 +4159,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 2.985914999999295,
+    "computationMs": 2.5660250000000815,
     "events": 23,
     "traceRetainedEstimate": 242998
   },
@@ -4171,7 +4171,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 10.072829000000638,
+    "computationMs": 7.316031999998813,
     "events": 30,
     "traceRetainedEstimate": 357426
   },
@@ -4183,7 +4183,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 2.218440999999075,
+    "computationMs": 2.319970000000467,
     "events": 60,
     "traceRetainedEstimate": 81122
   },
@@ -4195,7 +4195,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 1.6660219999994297,
+    "computationMs": 2.6016209999997955,
     "events": 83,
     "traceRetainedEstimate": 92478
   },
@@ -4207,7 +4207,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 6.118873999999778,
+    "computationMs": 5.05054999999993,
     "events": 61,
     "traceRetainedEstimate": 78946
   },
@@ -4219,7 +4219,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 2.456319999999323,
+    "computationMs": 4.059095000000525,
     "events": 141,
     "traceRetainedEstimate": 146654
   },
@@ -4231,7 +4231,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 38.662257999998474,
+    "computationMs": 36.80907000000116,
     "events": 62,
     "traceRetainedEstimate": 253108
   },
@@ -4243,7 +4243,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 12.637105000001611,
+    "computationMs": 29.89081299999998,
     "events": 71,
     "traceRetainedEstimate": 275394
   },
@@ -4255,7 +4255,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 19.78865599999881,
+    "computationMs": 16.703913999999713,
     "events": 71,
     "traceRetainedEstimate": 279106
   },
@@ -4267,7 +4267,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 43.2462859999996,
+    "computationMs": 49.576766000000134,
     "events": 79,
     "traceRetainedEstimate": 301084
   },
@@ -4279,7 +4279,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 24.174596000000747,
+    "computationMs": 51.429817000000185,
     "events": 43,
     "traceRetainedEstimate": 300308
   },
@@ -4291,7 +4291,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 14.763859999999113,
+    "computationMs": 25.223014000001058,
     "events": 27,
     "traceRetainedEstimate": 181400
   },
@@ -4303,7 +4303,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 31.58020200000101,
+    "computationMs": 17.205955999999787,
     "events": 59,
     "traceRetainedEstimate": 437146
   },
@@ -4315,7 +4315,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 16.550732000003336,
+    "computationMs": 10.174113999999463,
     "events": 34,
     "traceRetainedEstimate": 212710
   },
@@ -4327,7 +4327,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 11.673516000002564,
+    "computationMs": 24.79256499999974,
     "events": 57,
     "traceRetainedEstimate": 144682
   },
@@ -4339,7 +4339,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 8.049004000000423,
+    "computationMs": 16.02334299999893,
     "events": 57,
     "traceRetainedEstimate": 143028
   },
@@ -4351,7 +4351,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 10.623946999996406,
+    "computationMs": 15.286847000001217,
     "events": 82,
     "traceRetainedEstimate": 203572
   },
@@ -4363,7 +4363,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 17.71349999999802,
+    "computationMs": 32.259501000000455,
     "events": 132,
     "traceRetainedEstimate": 351614
   },
@@ -4375,7 +4375,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 95.41883099999905,
+    "computationMs": 108.51851800000077,
     "events": 18,
     "traceRetainedEstimate": 48222
   },
@@ -4387,7 +4387,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 103.42074099999809,
+    "computationMs": 144.07978700000058,
     "events": 44,
     "traceRetainedEstimate": 89844
   },
@@ -4399,7 +4399,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 56.598808999999164,
+    "computationMs": 34.0455260000017,
     "events": 18,
     "traceRetainedEstimate": 47348
   },
@@ -4411,7 +4411,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 405.76381799999945,
+    "computationMs": 354.93951300000117,
     "events": 378,
     "traceRetainedEstimate": 628036
   },
@@ -4423,7 +4423,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 8.182797000001301,
+    "computationMs": 9.68924600000173,
     "events": 10,
     "traceRetainedEstimate": 37212
   },
@@ -4435,7 +4435,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 2.2008939999977883,
+    "computationMs": 10.673273999997036,
     "events": 8,
     "traceRetainedEstimate": 27084
   },
@@ -4447,7 +4447,7 @@
     "after": 24,
     "actual": 24,
     "seed": 137,
-    "computationMs": 2.5711999999984982,
+    "computationMs": 2.2659070000008796,
     "events": 10,
     "traceRetainedEstimate": 37212
   },
@@ -4459,7 +4459,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 1.793789999999717,
+    "computationMs": 2.4286470000006375,
     "events": 13,
     "traceRetainedEstimate": 46874
   },
@@ -4471,7 +4471,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 13.334264999997686,
+    "computationMs": 11.840722000000824,
     "events": 15,
     "traceRetainedEstimate": 50414
   },
@@ -4483,7 +4483,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 5.756540999998833,
+    "computationMs": 6.9741180000019085,
     "events": 16,
     "traceRetainedEstimate": 59744
   },
@@ -4495,7 +4495,7 @@
     "after": 24,
     "actual": 24,
     "seed": 137,
-    "computationMs": 2.2248729999992065,
+    "computationMs": 3.0182440000025963,
     "events": 15,
     "traceRetainedEstimate": 50492
   },
@@ -4507,7 +4507,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 9.113508999998885,
+    "computationMs": 15.96557699999903,
     "events": 15,
     "traceRetainedEstimate": 52048
   },
@@ -4519,7 +4519,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 152.18663000000015,
+    "computationMs": 178.3795050000008,
     "events": 39,
     "traceRetainedEstimate": 122952
   },
@@ -4531,7 +4531,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 103.24425400000109,
+    "computationMs": 193.37654699999985,
     "events": 52,
     "traceRetainedEstimate": 189992
   },
@@ -4543,7 +4543,7 @@
     "after": 24,
     "actual": 24,
     "seed": 137,
-    "computationMs": 77.73029300000053,
+    "computationMs": 97.85944500000187,
     "events": 39,
     "traceRetainedEstimate": 122826
   },
@@ -4555,7 +4555,7 @@
     "after": 24,
     "actual": 24,
     "seed": 42,
-    "computationMs": 33.23092700000052,
+    "computationMs": 57.912382999998954,
     "events": 13,
     "traceRetainedEstimate": 38496
   },
@@ -4567,7 +4567,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 28.27704399999857,
+    "computationMs": 28.603463999999803,
     "events": 49,
     "traceRetainedEstimate": 672630
   },
@@ -4579,7 +4579,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 16.546645999998873,
+    "computationMs": 26.752330999999685,
     "events": 61,
     "traceRetainedEstimate": 1131012
   },
@@ -4591,7 +4591,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 18.52058400000169,
+    "computationMs": 27.831577000000834,
     "events": 47,
     "traceRetainedEstimate": 618112
   },
@@ -4603,7 +4603,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 10.31769599999825,
+    "computationMs": 20.935648999999103,
     "events": 47,
     "traceRetainedEstimate": 743796
   },
@@ -4615,7 +4615,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 5.3198539999975765,
+    "computationMs": 11.11949100000129,
     "events": 34,
     "traceRetainedEstimate": 351896
   },
@@ -4627,7 +4627,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 14.454107999998087,
+    "computationMs": 5.087902999999642,
     "events": 42,
     "traceRetainedEstimate": 474998
   },
@@ -4639,7 +4639,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 10.918518000002223,
+    "computationMs": 10.865195000002132,
     "events": 34,
     "traceRetainedEstimate": 349242
   },
@@ -4651,7 +4651,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 16.249517000000196,
+    "computationMs": 9.922899000001053,
     "events": 63,
     "traceRetainedEstimate": 879666
   },
@@ -4663,7 +4663,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 39.53733199999988,
+    "computationMs": 24.966457999998966,
     "events": 98,
     "traceRetainedEstimate": 932032
   },
@@ -4675,7 +4675,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 13.814949000003253,
+    "computationMs": 22.85891199999969,
     "events": 83,
     "traceRetainedEstimate": 692110
   },
@@ -4687,7 +4687,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 15.940536999998585,
+    "computationMs": 21.008184999998775,
     "events": 94,
     "traceRetainedEstimate": 851286
   },
@@ -4699,7 +4699,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 10.981176000001142,
+    "computationMs": 31.795861999999033,
     "events": 98,
     "traceRetainedEstimate": 931518
   },
@@ -4711,7 +4711,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 37.28403400000025,
+    "computationMs": 31.955669999999373,
     "events": 23,
     "traceRetainedEstimate": 119526
   },
@@ -4723,7 +4723,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 20.478736000000936,
+    "computationMs": 32.08861699999761,
     "events": 23,
     "traceRetainedEstimate": 119680
   },
@@ -4735,7 +4735,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 20.422465999999986,
+    "computationMs": 12.801304999997228,
     "events": 23,
     "traceRetainedEstimate": 119690
   },
@@ -4747,7 +4747,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 14.448043000000325,
+    "computationMs": 22.223273000003246,
     "events": 23,
     "traceRetainedEstimate": 119582
   },
@@ -4759,7 +4759,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 17.297645999999077,
+    "computationMs": 40.13500899999781,
     "events": 29,
     "traceRetainedEstimate": 255110
   },
@@ -4771,7 +4771,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 3.269689999997354,
+    "computationMs": 11.826180000000022,
     "events": 11,
     "traceRetainedEstimate": 65540
   },
@@ -4783,7 +4783,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 8.527094000000943,
+    "computationMs": 15.235799999998562,
     "events": 29,
     "traceRetainedEstimate": 261986
   },
@@ -4795,7 +4795,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 6.6016080000008515,
+    "computationMs": 11.41786200000206,
     "events": 29,
     "traceRetainedEstimate": 260292
   },
@@ -4807,7 +4807,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 13.942798000000039,
+    "computationMs": 18.31631500000003,
     "events": 57,
     "traceRetainedEstimate": 165486
   },
@@ -4819,7 +4819,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 6.25696600000083,
+    "computationMs": 9.550216999999975,
     "events": 64,
     "traceRetainedEstimate": 187126
   },
@@ -4831,7 +4831,7 @@
     "after": 200,
     "actual": 200,
     "seed": 137,
-    "computationMs": 2.7591430000029504,
+    "computationMs": 10.029313999999431,
     "events": 55,
     "traceRetainedEstimate": 160902
   },
@@ -4843,7 +4843,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 3.074892999997246,
+    "computationMs": 4.659959000000526,
     "events": 52,
     "traceRetainedEstimate": 150338
   },
@@ -4855,7 +4855,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 1072.1830810000029,
+    "computationMs": 855.6116079999993,
     "events": 23,
     "traceRetainedEstimate": 49882
   },
@@ -4867,7 +4867,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 230.82088099999964,
+    "computationMs": 236.00932999999714,
     "events": 26,
     "traceRetainedEstimate": 52680
   },
@@ -4879,7 +4879,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 794.7375490000013,
+    "computationMs": 714.1526980000017,
     "events": 26,
     "traceRetainedEstimate": 56474
   },
@@ -4891,7 +4891,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 683.8784309999974,
+    "computationMs": 805.5674699999981,
     "events": 25,
     "traceRetainedEstimate": 56266
   },
@@ -4903,7 +4903,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 14.336330000001908,
+    "computationMs": 17.73562099999981,
     "events": 19,
     "traceRetainedEstimate": 58176
   },
@@ -4915,7 +4915,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 11.754539000001387,
+    "computationMs": 9.77974600000016,
     "events": 14,
     "traceRetainedEstimate": 44124
   },
@@ -4927,7 +4927,7 @@
     "after": 200,
     "actual": 200,
     "seed": 137,
-    "computationMs": 4.1457660000014585,
+    "computationMs": 5.923428000001877,
     "events": 17,
     "traceRetainedEstimate": 52564
   },
@@ -4939,7 +4939,7 @@
     "after": 200,
     "actual": 200,
     "seed": 42,
-    "computationMs": 8.15799600000173,
+    "computationMs": 24.749508000000787,
     "events": 24,
     "traceRetainedEstimate": 70568
   },
@@ -4951,7 +4951,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 94.99003399999856,
+    "computationMs": 117.81791800000065,
     "events": 173,
     "traceRetainedEstimate": 3854454
   },
@@ -4963,7 +4963,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 72.83675299999959,
+    "computationMs": 100.24456099999952,
     "events": 173,
     "traceRetainedEstimate": 4003976
   },
@@ -4975,7 +4975,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 55.435049000003346,
+    "computationMs": 98.83958100000018,
     "events": 173,
     "traceRetainedEstimate": 4002398
   },
@@ -4987,7 +4987,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 54.61423900000227,
+    "computationMs": 58.99705600000016,
     "events": 178,
     "traceRetainedEstimate": 2735308
   },
@@ -4999,7 +4999,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 58.46544500000164,
+    "computationMs": 71.84398800000054,
     "events": 172,
     "traceRetainedEstimate": 3534938
   },
@@ -5011,7 +5011,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 24.547740999998496,
+    "computationMs": 22.82700399999885,
     "events": 172,
     "traceRetainedEstimate": 709108
   },
@@ -5023,7 +5023,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 59.00364999999874,
+    "computationMs": 36.70850299999802,
     "events": 172,
     "traceRetainedEstimate": 3680460
   },
@@ -5035,7 +5035,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 54.97723899999983,
+    "computationMs": 34.91744000000108,
     "events": 171,
     "traceRetainedEstimate": 3672172
   },
@@ -5047,7 +5047,7 @@
     "after": 180,
     "actual": 180,
     "seed": 42,
-    "computationMs": 27.949948000001314,
+    "computationMs": 29.851489000000583,
     "events": 44,
     "traceRetainedEstimate": 778138
   },
@@ -5059,7 +5059,7 @@
     "after": 180,
     "actual": 180,
     "seed": 42,
-    "computationMs": 27.209258999999292,
+    "computationMs": 14.518184000000474,
     "events": 79,
     "traceRetainedEstimate": 1438142
   },
@@ -5071,7 +5071,7 @@
     "after": 180,
     "actual": 180,
     "seed": 137,
-    "computationMs": 11.172342999998364,
+    "computationMs": 33.77861100000155,
     "events": 57,
     "traceRetainedEstimate": 868988
   },
@@ -5083,7 +5083,7 @@
     "after": 180,
     "actual": 180,
     "seed": 42,
-    "computationMs": 9.01568000000043,
+    "computationMs": 9.324279999997088,
     "events": 51,
     "traceRetainedEstimate": 682122
   },
@@ -5095,7 +5095,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 65.98718799999915,
+    "computationMs": 61.73435100000279,
     "events": 26,
     "traceRetainedEstimate": 107000
   },
@@ -5107,7 +5107,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 31.50808700000198,
+    "computationMs": 46.858806000000186,
     "events": 26,
     "traceRetainedEstimate": 107396
   },
@@ -5119,7 +5119,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 30.936349999999948,
+    "computationMs": 41.76641700000255,
     "events": 26,
     "traceRetainedEstimate": 107668
   },
@@ -5131,7 +5131,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 53.41313600000285,
+    "computationMs": 58.708018999997876,
     "events": 80,
     "traceRetainedEstimate": 326806
   },
@@ -5143,7 +5143,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 29.33755399999791,
+    "computationMs": 55.307003000001714,
     "events": 23,
     "traceRetainedEstimate": 75316
   },
@@ -5155,7 +5155,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 18.20620599999893,
+    "computationMs": 21.182960000001913,
     "events": 22,
     "traceRetainedEstimate": 68718
   },
@@ -5167,7 +5167,7 @@
     "after": 300,
     "actual": 300,
     "seed": 137,
-    "computationMs": 19.83545099999901,
+    "computationMs": 30.471966999997676,
     "events": 51,
     "traceRetainedEstimate": 156036
   },
@@ -5179,7 +5179,7 @@
     "after": 300,
     "actual": 300,
     "seed": 42,
-    "computationMs": 41.64953400000013,
+    "computationMs": 21.861276999999973,
     "events": 138,
     "traceRetainedEstimate": 424174
   },
@@ -5191,7 +5191,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 48.05112000000008,
+    "computationMs": 23.742307000000437,
     "events": 31,
     "traceRetainedEstimate": 532858
   },
@@ -5203,7 +5203,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 36.33883699999933,
+    "computationMs": 23.973500000000058,
     "events": 40,
     "traceRetainedEstimate": 591724
   },
@@ -5215,7 +5215,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 27.707080000000133,
+    "computationMs": 23.527258999998594,
     "events": 33,
     "traceRetainedEstimate": 560230
   },
@@ -5227,7 +5227,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 31.086966999999277,
+    "computationMs": 23.895618000002287,
     "events": 35,
     "traceRetainedEstimate": 586014
   },
@@ -5239,7 +5239,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 93.13512199999968,
+    "computationMs": 146.99979399999938,
     "events": 35,
     "traceRetainedEstimate": 847478
   },
@@ -5251,7 +5251,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 90.03500499999791,
+    "computationMs": 80.58739300000161,
     "events": 33,
     "traceRetainedEstimate": 716410
   },
@@ -5263,7 +5263,7 @@
     "after": 240,
     "actual": 240,
     "seed": 137,
-    "computationMs": 89.36274400000184,
+    "computationMs": 84.78456200000073,
     "events": 40,
     "traceRetainedEstimate": 955448
   },
@@ -5275,7 +5275,7 @@
     "after": 240,
     "actual": 240,
     "seed": 42,
-    "computationMs": 45.24181200000021,
+    "computationMs": 43.06065600000147,
     "events": 34,
     "traceRetainedEstimate": 357252
   },
@@ -5287,7 +5287,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 196.68226399999912,
+    "computationMs": 178.74265699999887,
     "events": 31,
     "traceRetainedEstimate": 255176
   },
@@ -5299,7 +5299,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 238.15745400000014,
+    "computationMs": 215.40553400000135,
     "events": 45,
     "traceRetainedEstimate": 380554
   },
@@ -5311,7 +5311,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 143.6531819999982,
+    "computationMs": 137.7230849999978,
     "events": 31,
     "traceRetainedEstimate": 253386
   },
@@ -5323,7 +5323,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 190.5999929999998,
+    "computationMs": 179.41597000000183,
     "events": 51,
     "traceRetainedEstimate": 449160
   },
@@ -5335,7 +5335,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 85.25437199999942,
+    "computationMs": 67.55374600000141,
     "events": 33,
     "traceRetainedEstimate": 199332
   },
@@ -5347,7 +5347,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 217.34376200000042,
+    "computationMs": 217.21337899999708,
     "events": 63,
     "traceRetainedEstimate": 415290
   },
@@ -5359,7 +5359,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 164.07974299999842,
+    "computationMs": 233.05822199999966,
     "events": 61,
     "traceRetainedEstimate": 397168
   },
@@ -5371,7 +5371,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 162.37007699999958,
+    "computationMs": 217.8646439999975,
     "events": 63,
     "traceRetainedEstimate": 369230
   },
@@ -5383,7 +5383,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 451.1087910000024,
+    "computationMs": 489.494579000002,
     "events": 63,
     "traceRetainedEstimate": 465468
   },
@@ -5395,7 +5395,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 540.898631,
+    "computationMs": 567.5717809999987,
     "events": 63,
     "traceRetainedEstimate": 461970
   },
@@ -5407,7 +5407,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 493.6108630000017,
+    "computationMs": 464.2696020000003,
     "events": 59,
     "traceRetainedEstimate": 441786
   },
@@ -5419,7 +5419,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 265.3151600000019,
+    "computationMs": 240.86725099999967,
     "events": 45,
     "traceRetainedEstimate": 315674
   },
@@ -5431,7 +5431,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 71.00166399999944,
+    "computationMs": 61.78849600000103,
     "events": 27,
     "traceRetainedEstimate": 220940
   },
@@ -5443,7 +5443,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 24.854471999999078,
+    "computationMs": 37.51032199999827,
     "events": 27,
     "traceRetainedEstimate": 149116
   },
@@ -5455,7 +5455,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 73.90538100000049,
+    "computationMs": 74.80161399999997,
     "events": 43,
     "traceRetainedEstimate": 361896
   },
@@ -5467,7 +5467,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 60.84568600000057,
+    "computationMs": 34.870297999998,
     "events": 35,
     "traceRetainedEstimate": 195870
   },
@@ -5479,7 +5479,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 76.35286399999677,
+    "computationMs": 43.0979219999972,
     "events": 32,
     "traceRetainedEstimate": 323844
   },
@@ -5491,7 +5491,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 24.358938000001217,
+    "computationMs": 13.509135000000242,
     "events": 28,
     "traceRetainedEstimate": 197910
   },
@@ -5503,7 +5503,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 96.56050900000264,
+    "computationMs": 61.563036999999895,
     "events": 42,
     "traceRetainedEstimate": 424754
   },
@@ -5515,7 +5515,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 25.36967100000038,
+    "computationMs": 46.954084000000876,
     "events": 56,
     "traceRetainedEstimate": 313082
   },
@@ -5527,7 +5527,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 27.77361100000053,
+    "computationMs": 12.980179000001954,
     "events": 21,
     "traceRetainedEstimate": 99252
   },
@@ -5539,7 +5539,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 17.036152000000584,
+    "computationMs": 14.37107300000207,
     "events": 31,
     "traceRetainedEstimate": 152768
   },
@@ -5551,7 +5551,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 10.022834999999759,
+    "computationMs": 16.583934999998746,
     "events": 15,
     "traceRetainedEstimate": 69620
   },
@@ -5563,7 +5563,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 66.065462999999,
+    "computationMs": 58.13339899999846,
     "events": 55,
     "traceRetainedEstimate": 257898
   },
@@ -5575,7 +5575,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 115.06723700000293,
+    "computationMs": 101.65882699999929,
     "events": 29,
     "traceRetainedEstimate": 699516
   },
@@ -5587,7 +5587,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 28.89194100000168,
+    "computationMs": 16.739277000000584,
     "events": 9,
     "traceRetainedEstimate": 185298
   },
@@ -5599,7 +5599,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 65.48126099999718,
+    "computationMs": 73.64593700000114,
     "events": 25,
     "traceRetainedEstimate": 596596
   },
@@ -5611,7 +5611,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 71.7601689999974,
+    "computationMs": 66.65598699999828,
     "events": 45,
     "traceRetainedEstimate": 509580
   },
@@ -5623,7 +5623,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 34.70538899999883,
+    "computationMs": 26.64688500000193,
     "events": 17,
     "traceRetainedEstimate": 112390
   },
@@ -5635,7 +5635,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 77.48663700000179,
+    "computationMs": 49.26271699999779,
     "events": 35,
     "traceRetainedEstimate": 242108
   },
@@ -5647,7 +5647,7 @@
     "after": 150,
     "actual": 150,
     "seed": 137,
-    "computationMs": 26.199304000001575,
+    "computationMs": 15.1466270000019,
     "events": 13,
     "traceRetainedEstimate": 83482
   },
@@ -5659,7 +5659,7 @@
     "after": 150,
     "actual": 150,
     "seed": 42,
-    "computationMs": 157.1818830000011,
+    "computationMs": 96.93356399999902,
     "events": 39,
     "traceRetainedEstimate": 270044
   },
@@ -5671,7 +5671,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 22.134454999999434,
+    "computationMs": 27.665264000002935,
     "events": 84,
     "traceRetainedEstimate": 1217728
   },
@@ -5683,7 +5683,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 18.65608699999939,
+    "computationMs": 9.828762000001007,
     "events": 89,
     "traceRetainedEstimate": 1032582
   },
@@ -5695,7 +5695,7 @@
     "after": 48,
     "actual": 48,
     "seed": 137,
-    "computationMs": 23.25960799999666,
+    "computationMs": 26.35974999999962,
     "events": 89,
     "traceRetainedEstimate": 1350190
   },
@@ -5707,7 +5707,7 @@
     "after": 48,
     "actual": 48,
     "seed": 42,
-    "computationMs": 51.722185999999056,
+    "computationMs": 73.80882299999939,
     "events": 128,
     "traceRetainedEstimate": 2933460
   },
@@ -5719,7 +5719,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 15.51873699999851,
+    "computationMs": 8.60731499999747,
     "events": 153,
     "traceRetainedEstimate": 334870
   },
@@ -5731,7 +5731,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 5.629324000001361,
+    "computationMs": 16.053925000000163,
     "events": 164,
     "traceRetainedEstimate": 383904
   },
@@ -5743,7 +5743,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 7.353901999998925,
+    "computationMs": 8.279488999996829,
     "events": 164,
     "traceRetainedEstimate": 377166
   },
@@ -5755,7 +5755,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 4.003490999999485,
+    "computationMs": 19.442244999998366,
     "events": 168,
     "traceRetainedEstimate": 412426
   },
@@ -5767,7 +5767,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 11.424987999998848,
+    "computationMs": 15.952162000001408,
     "events": 158,
     "traceRetainedEstimate": 254038
   },
@@ -5779,7 +5779,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 7.644350999999006,
+    "computationMs": 7.045453000002453,
     "events": 158,
     "traceRetainedEstimate": 306598
   },
@@ -5791,7 +5791,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 3.4870499999997264,
+    "computationMs": 3.336933999999019,
     "events": 158,
     "traceRetainedEstimate": 254722
   },
@@ -5803,7 +5803,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 4.505443999998533,
+    "computationMs": 4.939157000000705,
     "events": 158,
     "traceRetainedEstimate": 231304
   },
@@ -5815,7 +5815,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 62.89774799999941,
+    "computationMs": 66.19359700000132,
     "events": 33,
     "traceRetainedEstimate": 1204310
   },
@@ -5827,7 +5827,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 38.64571100000103,
+    "computationMs": 30.448773000000074,
     "events": 26,
     "traceRetainedEstimate": 980518
   },
@@ -5839,7 +5839,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 56.321671000001515,
+    "computationMs": 55.61499900000126,
     "events": 37,
     "traceRetainedEstimate": 1329254
   },
@@ -5851,7 +5851,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 98.8757059999989,
+    "computationMs": 73.39247700000124,
     "events": 42,
     "traceRetainedEstimate": 1458140
   },
@@ -5863,7 +5863,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 308.081044999999,
+    "computationMs": 306.2358239999994,
     "events": 47,
     "traceRetainedEstimate": 1646422
   },
@@ -5875,7 +5875,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 98.08011999999871,
+    "computationMs": 89.84673499999917,
     "events": 64,
     "traceRetainedEstimate": 2886150
   },
@@ -5887,7 +5887,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 376.56331099999807,
+    "computationMs": 285.7656229999993,
     "events": 90,
     "traceRetainedEstimate": 3293672
   },
@@ -5899,7 +5899,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 391.40086900000097,
+    "computationMs": 323.1079099999988,
     "events": 91,
     "traceRetainedEstimate": 3802634
   },
@@ -5911,7 +5911,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 30.403639000000112,
+    "computationMs": 29.308280000001105,
     "events": 106,
     "traceRetainedEstimate": 509888
   },
@@ -5923,7 +5923,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 16.722003000002587,
+    "computationMs": 22.099905999999464,
     "events": 100,
     "traceRetainedEstimate": 462034
   },
@@ -5935,7 +5935,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 18.482106999999814,
+    "computationMs": 22.04594100000031,
     "events": 107,
     "traceRetainedEstimate": 519106
   },
@@ -5947,7 +5947,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 43.44529400000101,
+    "computationMs": 24.29588899999726,
     "events": 109,
     "traceRetainedEstimate": 556212
   },
@@ -5959,7 +5959,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 332.18685299999925,
+    "computationMs": 214.62304500000027,
     "events": 61,
     "traceRetainedEstimate": 509242
   },
@@ -5971,7 +5971,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 257.0571799999998,
+    "computationMs": 203.5288440000004,
     "events": 62,
     "traceRetainedEstimate": 510908
   },
@@ -5983,7 +5983,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 225.52234599999792,
+    "computationMs": 215.53086299999995,
     "events": 60,
     "traceRetainedEstimate": 508096
   },
@@ -5995,7 +5995,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 197.86813600000096,
+    "computationMs": 175.90152300000045,
     "events": 63,
     "traceRetainedEstimate": 507102
   },
@@ -6007,7 +6007,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 235.3195110000015,
+    "computationMs": 236.15956300000107,
     "events": 61,
     "traceRetainedEstimate": 510212
   },
@@ -6019,7 +6019,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 218.08915999999954,
+    "computationMs": 312.16373999999996,
     "events": 62,
     "traceRetainedEstimate": 514510
   },
@@ -6031,7 +6031,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 210.78131600000052,
+    "computationMs": 196.546914999999,
     "events": 60,
     "traceRetainedEstimate": 508966
   },
@@ -6043,7 +6043,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 177.20736000000034,
+    "computationMs": 207.28446800000165,
     "events": 63,
     "traceRetainedEstimate": 509284
   },
@@ -6055,7 +6055,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 235.3367560000006,
+    "computationMs": 375.74845599999753,
     "events": 68,
     "traceRetainedEstimate": 450524
   },
@@ -6067,7 +6067,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 260.48382800000036,
+    "computationMs": 333.5335100000011,
     "events": 70,
     "traceRetainedEstimate": 454288
   },
@@ -6079,7 +6079,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 265.629277,
+    "computationMs": 241.88565899999958,
     "events": 70,
     "traceRetainedEstimate": 455600
   },
@@ -6091,7 +6091,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 255.4583070000008,
+    "computationMs": 289.0728769999987,
     "events": 70,
     "traceRetainedEstimate": 449830
   },
@@ -6103,7 +6103,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 75.27560899999662,
+    "computationMs": 119.0645259999983,
     "events": 41,
     "traceRetainedEstimate": 217650
   },
@@ -6115,7 +6115,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 88.72564500000226,
+    "computationMs": 137.13619100000142,
     "events": 41,
     "traceRetainedEstimate": 219066
   },
@@ -6127,7 +6127,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 63.541847000000416,
+    "computationMs": 81.08662999999797,
     "events": 41,
     "traceRetainedEstimate": 214474
   },
@@ -6139,7 +6139,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 45.06331499999942,
+    "computationMs": 87.76622299999872,
     "events": 41,
     "traceRetainedEstimate": 211244
   },
@@ -6151,7 +6151,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 587.9188080000022,
+    "computationMs": 773.035783000003,
     "events": 47,
     "traceRetainedEstimate": 454714
   },
@@ -6163,7 +6163,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 646.6211229999972,
+    "computationMs": 911.2874420000007,
     "events": 47,
     "traceRetainedEstimate": 438616
   },
@@ -6175,7 +6175,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 543.6433459999971,
+    "computationMs": 743.318005000001,
     "events": 47,
     "traceRetainedEstimate": 439876
   },
@@ -6187,7 +6187,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 536.8039689999932,
+    "computationMs": 754.0506529999984,
     "events": 47,
     "traceRetainedEstimate": 449058
   },
@@ -6199,7 +6199,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 281.7775030000048,
+    "computationMs": 390.9404409999988,
     "events": 46,
     "traceRetainedEstimate": 302608
   },
@@ -6211,7 +6211,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 309.4172519999993,
+    "computationMs": 429.8229629999987,
     "events": 45,
     "traceRetainedEstimate": 301898
   },
@@ -6223,7 +6223,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 310.84461799999553,
+    "computationMs": 360.5250769999984,
     "events": 45,
     "traceRetainedEstimate": 301706
   },
@@ -6235,7 +6235,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 247.00763200000074,
+    "computationMs": 425.8120990000025,
     "events": 58,
     "traceRetainedEstimate": 331308
   },
@@ -6247,7 +6247,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 188.0489230000021,
+    "computationMs": 267.3168650000007,
     "events": 55,
     "traceRetainedEstimate": 313256
   },
@@ -6259,7 +6259,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 225.4386519999971,
+    "computationMs": 344.1565750000009,
     "events": 60,
     "traceRetainedEstimate": 347858
   },
@@ -6271,7 +6271,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 148.37930400000187,
+    "computationMs": 285.3150870000027,
     "events": 48,
     "traceRetainedEstimate": 281214
   },
@@ -6283,7 +6283,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 194.18922999999631,
+    "computationMs": 289.46108300000196,
     "events": 50,
     "traceRetainedEstimate": 287730
   },
@@ -6295,7 +6295,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 172.08564800000022,
+    "computationMs": 262.1762479999961,
     "events": 70,
     "traceRetainedEstimate": 545666
   },
@@ -6307,7 +6307,7 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 172.40136100000382,
+    "computationMs": 324.27907699999923,
     "events": 70,
     "traceRetainedEstimate": 546370
   },
@@ -6319,7 +6319,7 @@
     "after": 120,
     "actual": 120,
     "seed": 137,
-    "computationMs": 148.87303899999824,
+    "computationMs": 222.43869400000403,
     "events": 70,
     "traceRetainedEstimate": 539834
   },
@@ -6331,8 +6331,2312 @@
     "after": 120,
     "actual": 120,
     "seed": 42,
-    "computationMs": 180.41030600000522,
+    "computationMs": 214.7107260000048,
     "events": 72,
     "traceRetainedEstimate": 551274
+  },
+  {
+    "algorithm": "Gustafson–Kessel",
+    "datasetId": "fuzzy-directions",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 25.690259000002698,
+    "events": 25,
+    "traceRetainedEstimate": 122058
+  },
+  {
+    "algorithm": "Gustafson–Kessel",
+    "datasetId": "anisotropic",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 15.17196800000238,
+    "events": 25,
+    "traceRetainedEstimate": 122896
+  },
+  {
+    "algorithm": "Gustafson–Kessel",
+    "datasetId": "fuzzy-directions-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 13.775295999999798,
+    "events": 29,
+    "traceRetainedEstimate": 143666
+  },
+  {
+    "algorithm": "Gustafson–Kessel",
+    "datasetId": "fuzzy-sizes",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 29.785341000002518,
+    "events": 37,
+    "traceRetainedEstimate": 179504
+  },
+  {
+    "algorithm": "Gath–Geva",
+    "datasetId": "fuzzy-sizes",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 15.60723500000313,
+    "events": 15,
+    "traceRetainedEstimate": 75622
+  },
+  {
+    "algorithm": "Gath–Geva",
+    "datasetId": "density",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 26.750685999999405,
+    "events": 25,
+    "traceRetainedEstimate": 123416
+  },
+  {
+    "algorithm": "Gath–Geva",
+    "datasetId": "fuzzy-sizes-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 10.118650000003981,
+    "events": 19,
+    "traceRetainedEstimate": 94596
+  },
+  {
+    "algorithm": "Gath–Geva",
+    "datasetId": "outliers",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 10.095683999999892,
+    "events": 21,
+    "traceRetainedEstimate": 103952
+  },
+  {
+    "algorithm": "Fuzzy C-Medoids",
+    "datasetId": "fuzzy-tails",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 49.376570000000356,
+    "events": 23,
+    "traceRetainedEstimate": 74552
+  },
+  {
+    "algorithm": "Fuzzy C-Medoids",
+    "datasetId": "blobs",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 34.764796000003116,
+    "events": 11,
+    "traceRetainedEstimate": 38990
+  },
+  {
+    "algorithm": "Fuzzy C-Medoids",
+    "datasetId": "fuzzy-tails-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 25.147593000001507,
+    "events": 11,
+    "traceRetainedEstimate": 38994
+  },
+  {
+    "algorithm": "Fuzzy C-Medoids",
+    "datasetId": "circles",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 32.71446399999695,
+    "events": 15,
+    "traceRetainedEstimate": 53342
+  },
+  {
+    "algorithm": "Kernel Fuzzy C-Means",
+    "datasetId": "moons",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 156.28975899999932,
+    "events": 29,
+    "traceRetainedEstimate": 240950
+  },
+  {
+    "algorithm": "Kernel Fuzzy C-Means",
+    "datasetId": "crescent",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 100.26401299999998,
+    "events": 31,
+    "traceRetainedEstimate": 305798
+  },
+  {
+    "algorithm": "Kernel Fuzzy C-Means",
+    "datasetId": "moons-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 134.38379800000257,
+    "events": 39,
+    "traceRetainedEstimate": 368048
+  },
+  {
+    "algorithm": "Kernel Fuzzy C-Means",
+    "datasetId": "circles",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 187.45533299999806,
+    "events": 47,
+    "traceRetainedEstimate": 403628
+  },
+  {
+    "algorithm": "Noise Clustering",
+    "datasetId": "fuzzy-outliers",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 122.43489299999783,
+    "events": 25,
+    "traceRetainedEstimate": 348388
+  },
+  {
+    "algorithm": "Noise Clustering",
+    "datasetId": "outliers",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 90.94758800000272,
+    "events": 37,
+    "traceRetainedEstimate": 520732
+  },
+  {
+    "algorithm": "Noise Clustering",
+    "datasetId": "fuzzy-outliers-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 68.62723499999993,
+    "events": 27,
+    "traceRetainedEstimate": 378936
+  },
+  {
+    "algorithm": "Noise Clustering",
+    "datasetId": "density",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 103.06876299999567,
+    "events": 47,
+    "traceRetainedEstimate": 669520
+  },
+  {
+    "algorithm": "xMOTIFs",
+    "datasetId": "coclustering-motifs",
+    "role": "default",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 45.938655999998446,
+    "events": 81,
+    "traceRetainedEstimate": 271160
+  },
+  {
+    "algorithm": "xMOTIFs",
+    "datasetId": "graph-blocks",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 16.471083999997063,
+    "events": 55,
+    "traceRetainedEstimate": 174766
+  },
+  {
+    "algorithm": "xMOTIFs",
+    "datasetId": "coclustering-motifs-alternate",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 137,
+    "computationMs": 15.415456999995513,
+    "events": 82,
+    "traceRetainedEstimate": 273918
+  },
+  {
+    "algorithm": "xMOTIFs",
+    "datasetId": "coclustering-noise",
+    "role": "limit",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 4.458178999993834,
+    "events": 19,
+    "traceRetainedEstimate": 51988
+  },
+  {
+    "algorithm": "ISA",
+    "datasetId": "coclustering-modules",
+    "role": "default",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 30.077696000000287,
+    "events": 39,
+    "traceRetainedEstimate": 145124
+  },
+  {
+    "algorithm": "ISA",
+    "datasetId": "graph-blocks",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 17.323453999997582,
+    "events": 39,
+    "traceRetainedEstimate": 139066
+  },
+  {
+    "algorithm": "ISA",
+    "datasetId": "coclustering-modules-alternate",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 137,
+    "computationMs": 15.148308999996516,
+    "events": 38,
+    "traceRetainedEstimate": 141606
+  },
+  {
+    "algorithm": "ISA",
+    "datasetId": "coclustering-noise",
+    "role": "limit",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 37.19688699999824,
+    "events": 50,
+    "traceRetainedEstimate": 416880
+  },
+  {
+    "algorithm": "FLOC",
+    "datasetId": "coclustering-shifted",
+    "role": "default",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 48.02976399999898,
+    "events": 45,
+    "traceRetainedEstimate": 254440
+  },
+  {
+    "algorithm": "FLOC",
+    "datasetId": "graph-layers",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 29.994948999999906,
+    "events": 32,
+    "traceRetainedEstimate": 191598
+  },
+  {
+    "algorithm": "FLOC",
+    "datasetId": "coclustering-shifted-alternate",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 137,
+    "computationMs": 9.77816399999574,
+    "events": 42,
+    "traceRetainedEstimate": 232864
+  },
+  {
+    "algorithm": "FLOC",
+    "datasetId": "coclustering-noise",
+    "role": "limit",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 19.68668400000024,
+    "events": 30,
+    "traceRetainedEstimate": 158568
+  },
+  {
+    "algorithm": "Information-Theoretic Co-Clustering",
+    "datasetId": "coclustering-words",
+    "role": "default",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 50.772194000004674,
+    "events": 12,
+    "traceRetainedEstimate": 91610
+  },
+  {
+    "algorithm": "Information-Theoretic Co-Clustering",
+    "datasetId": "graph-blocks",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 26.159442000003764,
+    "events": 10,
+    "traceRetainedEstimate": 63450
+  },
+  {
+    "algorithm": "Information-Theoretic Co-Clustering",
+    "datasetId": "coclustering-words-alternate",
+    "role": "additional",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 137,
+    "computationMs": 28.821237000003748,
+    "events": 10,
+    "traceRetainedEstimate": 75982
+  },
+  {
+    "algorithm": "Information-Theoretic Co-Clustering",
+    "datasetId": "coclustering-noise",
+    "role": "limit",
+    "before": 24,
+    "after": 24,
+    "actual": 24,
+    "seed": 42,
+    "computationMs": 24.419635999998718,
+    "events": 14,
+    "traceRetainedEstimate": 102926
+  },
+  {
+    "algorithm": "DBSCAN++",
+    "datasetId": "moons",
+    "role": "default",
+    "before": 120,
+    "after": 240,
+    "actual": 240,
+    "seed": 42,
+    "computationMs": 11.24893300000258,
+    "events": 157,
+    "traceRetainedEstimate": 987118
+  },
+  {
+    "algorithm": "DBSCAN++",
+    "datasetId": "blobs",
+    "role": "additional",
+    "before": 120,
+    "after": 240,
+    "actual": 240,
+    "seed": 42,
+    "computationMs": 13.307671000002301,
+    "events": 155,
+    "traceRetainedEstimate": 978664
+  },
+  {
+    "algorithm": "DBSCAN++",
+    "datasetId": "moons-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 240,
+    "actual": 240,
+    "seed": 137,
+    "computationMs": 8.60615400000097,
+    "events": 156,
+    "traceRetainedEstimate": 981524
+  },
+  {
+    "algorithm": "DBSCAN++",
+    "datasetId": "density",
+    "role": "limit",
+    "before": 120,
+    "after": 240,
+    "actual": 240,
+    "seed": 42,
+    "computationMs": 13.635771000001114,
+    "events": 171,
+    "traceRetainedEstimate": 1015392
+  },
+  {
+    "algorithm": "RNN-DBSCAN",
+    "datasetId": "density",
+    "role": "default",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 23.22740999999951,
+    "events": 107,
+    "traceRetainedEstimate": 757398
+  },
+  {
+    "algorithm": "RNN-DBSCAN",
+    "datasetId": "unequal",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 25.372208000000683,
+    "events": 103,
+    "traceRetainedEstimate": 730898
+  },
+  {
+    "algorithm": "RNN-DBSCAN",
+    "datasetId": "density-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 137,
+    "computationMs": 14.995890000005602,
+    "events": 103,
+    "traceRetainedEstimate": 738086
+  },
+  {
+    "algorithm": "RNN-DBSCAN",
+    "datasetId": "moons",
+    "role": "limit",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 11.485894000004919,
+    "events": 89,
+    "traceRetainedEstimate": 610086
+  },
+  {
+    "algorithm": "Multi Density DBSCAN",
+    "datasetId": "density",
+    "role": "default",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 24.813693000003695,
+    "events": 109,
+    "traceRetainedEstimate": 345606
+  },
+  {
+    "algorithm": "Multi Density DBSCAN",
+    "datasetId": "satellite",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 12.398872999998275,
+    "events": 111,
+    "traceRetainedEstimate": 354918
+  },
+  {
+    "algorithm": "Multi Density DBSCAN",
+    "datasetId": "density-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 137,
+    "computationMs": 9.052821999997832,
+    "events": 110,
+    "traceRetainedEstimate": 346464
+  },
+  {
+    "algorithm": "Multi Density DBSCAN",
+    "datasetId": "gradient",
+    "role": "limit",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 5.422296999997343,
+    "events": 107,
+    "traceRetainedEstimate": 339096
+  },
+  {
+    "algorithm": "FDBSCAN",
+    "datasetId": "modes-fixes",
+    "role": "default",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 74.44404699999723,
+    "events": 160,
+    "traceRetainedEstimate": 1732572
+  },
+  {
+    "algorithm": "FDBSCAN",
+    "datasetId": "modes-stations",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 59.20768600000156,
+    "events": 151,
+    "traceRetainedEstimate": 1487652
+  },
+  {
+    "algorithm": "FDBSCAN",
+    "datasetId": "modes-fixes-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 137,
+    "computationMs": 75.95019300000422,
+    "events": 155,
+    "traceRetainedEstimate": 1663750
+  },
+  {
+    "algorithm": "FDBSCAN",
+    "datasetId": "modes-blurred",
+    "role": "limit",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 104.91997200000333,
+    "events": 102,
+    "traceRetainedEstimate": 1122752
+  },
+  {
+    "algorithm": "DBCLASD",
+    "datasetId": "modes-plots",
+    "role": "default",
+    "before": 120,
+    "after": 360,
+    "actual": 360,
+    "seed": 42,
+    "computationMs": 97.51818300000014,
+    "events": 105,
+    "traceRetainedEstimate": 536500
+  },
+  {
+    "algorithm": "DBCLASD",
+    "datasetId": "checker",
+    "role": "additional",
+    "before": 120,
+    "after": 360,
+    "actual": 360,
+    "seed": 42,
+    "computationMs": 45.69081400000141,
+    "events": 67,
+    "traceRetainedEstimate": 266982
+  },
+  {
+    "algorithm": "DBCLASD",
+    "datasetId": "modes-plots-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 360,
+    "actual": 360,
+    "seed": 137,
+    "computationMs": 60.429949000004854,
+    "events": 97,
+    "traceRetainedEstimate": 478604
+  },
+  {
+    "algorithm": "DBCLASD",
+    "datasetId": "blobs",
+    "role": "limit",
+    "before": 120,
+    "after": 360,
+    "actual": 360,
+    "seed": 42,
+    "computationMs": 98.56381999999576,
+    "events": 304,
+    "traceRetainedEstimate": 1040390
+  },
+  {
+    "algorithm": "Quick Shift",
+    "datasetId": "five",
+    "role": "default",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 14.537368999997852,
+    "events": 157,
+    "traceRetainedEstimate": 974136
+  },
+  {
+    "algorithm": "Quick Shift",
+    "datasetId": "unequal",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 15.180707999999868,
+    "events": 155,
+    "traceRetainedEstimate": 946370
+  },
+  {
+    "algorithm": "Quick Shift",
+    "datasetId": "five-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 137,
+    "computationMs": 12.445266000002448,
+    "events": 157,
+    "traceRetainedEstimate": 974106
+  },
+  {
+    "algorithm": "Quick Shift",
+    "datasetId": "crescent",
+    "role": "limit",
+    "before": 120,
+    "after": 150,
+    "actual": 150,
+    "seed": 42,
+    "computationMs": 9.239049000003433,
+    "events": 155,
+    "traceRetainedEstimate": 946448
+  },
+  {
+    "algorithm": "ToMATo",
+    "datasetId": "moons",
+    "role": "default",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 42,
+    "computationMs": 18.735584000001836,
+    "events": 110,
+    "traceRetainedEstimate": 1006714
+  },
+  {
+    "algorithm": "ToMATo",
+    "datasetId": "blobs",
+    "role": "additional",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 42,
+    "computationMs": 35.22431599999982,
+    "events": 110,
+    "traceRetainedEstimate": 1040106
+  },
+  {
+    "algorithm": "ToMATo",
+    "datasetId": "moons-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 137,
+    "computationMs": 13.7403789999953,
+    "events": 112,
+    "traceRetainedEstimate": 1023876
+  },
+  {
+    "algorithm": "ToMATo",
+    "datasetId": "crescent",
+    "role": "limit",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 42,
+    "computationMs": 22.033792999995057,
+    "events": 110,
+    "traceRetainedEstimate": 1093648
+  },
+  {
+    "algorithm": "SkinnyDip",
+    "datasetId": "modes-sea",
+    "role": "default",
+    "before": 120,
+    "after": 480,
+    "actual": 480,
+    "seed": 42,
+    "computationMs": 147.10390699999698,
+    "events": 38,
+    "traceRetainedEstimate": 153720
+  },
+  {
+    "algorithm": "SkinnyDip",
+    "datasetId": "checker",
+    "role": "additional",
+    "before": 120,
+    "after": 480,
+    "actual": 480,
+    "seed": 42,
+    "computationMs": 105.33843999999954,
+    "events": 51,
+    "traceRetainedEstimate": 232168
+  },
+  {
+    "algorithm": "SkinnyDip",
+    "datasetId": "modes-sea-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 480,
+    "actual": 480,
+    "seed": 137,
+    "computationMs": 77.75785700000415,
+    "events": 34,
+    "traceRetainedEstimate": 136238
+  },
+  {
+    "algorithm": "SkinnyDip",
+    "datasetId": "modes-tilted",
+    "role": "limit",
+    "before": 120,
+    "after": 480,
+    "actual": 480,
+    "seed": 42,
+    "computationMs": 55.67293499999505,
+    "events": 12,
+    "traceRetainedEstimate": 66034
+  },
+  {
+    "algorithm": "Genie",
+    "datasetId": "outliers",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 59.10791199999949,
+    "events": 127,
+    "traceRetainedEstimate": 3257304
+  },
+  {
+    "algorithm": "Genie",
+    "datasetId": "moons",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 63.37649099999544,
+    "events": 128,
+    "traceRetainedEstimate": 3298640
+  },
+  {
+    "algorithm": "Genie",
+    "datasetId": "outliers-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 56.799188000004506,
+    "events": 127,
+    "traceRetainedEstimate": 3258718
+  },
+  {
+    "algorithm": "Genie",
+    "datasetId": "satellite",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 40.6777660000007,
+    "events": 125,
+    "traceRetainedEstimate": 3177402
+  },
+  {
+    "algorithm": "Zahn MST Clustering",
+    "datasetId": "linkage-spacing",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 4.182923000000301,
+    "events": 85,
+    "traceRetainedEstimate": 164952
+  },
+  {
+    "algorithm": "Zahn MST Clustering",
+    "datasetId": "sparse",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 3.389503999998851,
+    "events": 89,
+    "traceRetainedEstimate": 212846
+  },
+  {
+    "algorithm": "Zahn MST Clustering",
+    "datasetId": "linkage-spacing-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 7.710553999997501,
+    "events": 85,
+    "traceRetainedEstimate": 165080
+  },
+  {
+    "algorithm": "Zahn MST Clustering",
+    "datasetId": "moons",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 6.583700999995926,
+    "events": 90,
+    "traceRetainedEstimate": 224794
+  },
+  {
+    "algorithm": "Minimax Linkage",
+    "datasetId": "four",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 147.63339699999779,
+    "events": 121,
+    "traceRetainedEstimate": 9187568
+  },
+  {
+    "algorithm": "Minimax Linkage",
+    "datasetId": "blobs",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 147.95969900000637,
+    "events": 121,
+    "traceRetainedEstimate": 9990000
+  },
+  {
+    "algorithm": "Minimax Linkage",
+    "datasetId": "four-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 223.8081600000005,
+    "events": 121,
+    "traceRetainedEstimate": 10109128
+  },
+  {
+    "algorithm": "Minimax Linkage",
+    "datasetId": "moons",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 119.59888800000044,
+    "events": 121,
+    "traceRetainedEstimate": 9921132
+  },
+  {
+    "algorithm": "Bayesian Hierarchical Clustering",
+    "datasetId": "anisotropic",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 121.69876400000066,
+    "events": 121,
+    "traceRetainedEstimate": 2587252
+  },
+  {
+    "algorithm": "Bayesian Hierarchical Clustering",
+    "datasetId": "blobs",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 48.81671300000016,
+    "events": 121,
+    "traceRetainedEstimate": 2585530
+  },
+  {
+    "algorithm": "Bayesian Hierarchical Clustering",
+    "datasetId": "anisotropic-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 77.18524500000058,
+    "events": 121,
+    "traceRetainedEstimate": 2587224
+  },
+  {
+    "algorithm": "Bayesian Hierarchical Clustering",
+    "datasetId": "circles",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 67.40183299999626,
+    "events": 121,
+    "traceRetainedEstimate": 2582692
+  },
+  {
+    "algorithm": "Convex Clustering",
+    "datasetId": "moons",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 263.77407200000016,
+    "events": 44,
+    "traceRetainedEstimate": 2968012
+  },
+  {
+    "algorithm": "Convex Clustering",
+    "datasetId": "blobs",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 68.83244399999967,
+    "events": 32,
+    "traceRetainedEstimate": 2179044
+  },
+  {
+    "algorithm": "Convex Clustering",
+    "datasetId": "moons-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 227.446305999998,
+    "events": 49,
+    "traceRetainedEstimate": 3472274
+  },
+  {
+    "algorithm": "Convex Clustering",
+    "datasetId": "bridge",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 91.93372899999667,
+    "events": 36,
+    "traceRetainedEstimate": 2484666
+  },
+  {
+    "algorithm": "Power Iteration Clustering",
+    "datasetId": "moons",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 36.614988000001176,
+    "events": 41,
+    "traceRetainedEstimate": 186380
+  },
+  {
+    "algorithm": "Power Iteration Clustering",
+    "datasetId": "linkage-spacing",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 22.46001200000319,
+    "events": 21,
+    "traceRetainedEstimate": 108454
+  },
+  {
+    "algorithm": "Power Iteration Clustering",
+    "datasetId": "moons-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 42.27760700000363,
+    "events": 78,
+    "traceRetainedEstimate": 422246
+  },
+  {
+    "algorithm": "Power Iteration Clustering",
+    "datasetId": "circles",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 38.89931300000171,
+    "events": 31,
+    "traceRetainedEstimate": 142704
+  },
+  {
+    "algorithm": "Self-Tuning Spectral Clustering",
+    "datasetId": "linkage-spacing",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 125.06062699999893,
+    "events": 19,
+    "traceRetainedEstimate": 66118
+  },
+  {
+    "algorithm": "Self-Tuning Spectral Clustering",
+    "datasetId": "three-rings",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 49.5503200000021,
+    "events": 19,
+    "traceRetainedEstimate": 67634
+  },
+  {
+    "algorithm": "Self-Tuning Spectral Clustering",
+    "datasetId": "linkage-spacing-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 43.2689010000031,
+    "events": 22,
+    "traceRetainedEstimate": 72002
+  },
+  {
+    "algorithm": "Self-Tuning Spectral Clustering",
+    "datasetId": "uniform",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 48.389310999999,
+    "events": 20,
+    "traceRetainedEstimate": 68174
+  },
+  {
+    "algorithm": "SpecialK",
+    "datasetId": "three-rings",
+    "role": "default",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 42,
+    "computationMs": 200.53085599999758,
+    "events": 15,
+    "traceRetainedEstimate": 607736
+  },
+  {
+    "algorithm": "SpecialK",
+    "datasetId": "uniform",
+    "role": "additional",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 42,
+    "computationMs": 91.84607999999571,
+    "events": 8,
+    "traceRetainedEstimate": 383914
+  },
+  {
+    "algorithm": "SpecialK",
+    "datasetId": "three-rings-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 137,
+    "computationMs": 151.65295699999842,
+    "events": 18,
+    "traceRetainedEstimate": 825176
+  },
+  {
+    "algorithm": "SpecialK",
+    "datasetId": "rings",
+    "role": "limit",
+    "before": 120,
+    "after": 200,
+    "actual": 200,
+    "seed": 42,
+    "computationMs": 104.2920180000001,
+    "events": 7,
+    "traceRetainedEstimate": 308382
+  },
+  {
+    "algorithm": "SCAN (Structural Clustering)",
+    "datasetId": "community-roles",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 5.296017000000575,
+    "events": 19,
+    "traceRetainedEstimate": 110092
+  },
+  {
+    "algorithm": "SCAN (Structural Clustering)",
+    "datasetId": "community-complexes",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 1.2335629999943194,
+    "events": 26,
+    "traceRetainedEstimate": 112726
+  },
+  {
+    "algorithm": "SCAN (Structural Clustering)",
+    "datasetId": "community-roles-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 1.709607999997388,
+    "events": 21,
+    "traceRetainedEstimate": 117646
+  },
+  {
+    "algorithm": "SCAN (Structural Clustering)",
+    "datasetId": "graph-bipartite",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 1.4492930000051274,
+    "events": 51,
+    "traceRetainedEstimate": 221734
+  },
+  {
+    "algorithm": "SLPA",
+    "datasetId": "community-shared",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 44.612602999994124,
+    "events": 56,
+    "traceRetainedEstimate": 138406
+  },
+  {
+    "algorithm": "SLPA",
+    "datasetId": "graph-planted",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 17.680866999995487,
+    "events": 57,
+    "traceRetainedEstimate": 118110
+  },
+  {
+    "algorithm": "SLPA",
+    "datasetId": "community-shared-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 29.652344000001904,
+    "events": 60,
+    "traceRetainedEstimate": 141060
+  },
+  {
+    "algorithm": "SLPA",
+    "datasetId": "graph-random",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 15.413440000003902,
+    "events": 59,
+    "traceRetainedEstimate": 114396
+  },
+  {
+    "algorithm": "DEMON",
+    "datasetId": "community-shared",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 11.246750999998767,
+    "events": 58,
+    "traceRetainedEstimate": 105786
+  },
+  {
+    "algorithm": "DEMON",
+    "datasetId": "community-complexes",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 2.8010099999955855,
+    "events": 55,
+    "traceRetainedEstimate": 67710
+  },
+  {
+    "algorithm": "DEMON",
+    "datasetId": "community-shared-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 9.480415999998513,
+    "events": 65,
+    "traceRetainedEstimate": 111114
+  },
+  {
+    "algorithm": "DEMON",
+    "datasetId": "graph-random",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 1.7238780000043334,
+    "events": 61,
+    "traceRetainedEstimate": 74456
+  },
+  {
+    "algorithm": "Spinglass",
+    "datasetId": "graph-planted",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 71.82867800000531,
+    "events": 20,
+    "traceRetainedEstimate": 47732
+  },
+  {
+    "algorithm": "Spinglass",
+    "datasetId": "community-nested",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 61.87180700000317,
+    "events": 20,
+    "traceRetainedEstimate": 49312
+  },
+  {
+    "algorithm": "Spinglass",
+    "datasetId": "graph-planted-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 22.197369000001345,
+    "events": 20,
+    "traceRetainedEstimate": 46334
+  },
+  {
+    "algorithm": "Spinglass",
+    "datasetId": "community-triangles",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 35.34374000000389,
+    "events": 28,
+    "traceRetainedEstimate": 51640
+  },
+  {
+    "algorithm": "Leading Eigenvector",
+    "datasetId": "graph-planted",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 59.15580699999555,
+    "events": 14,
+    "traceRetainedEstimate": 39458
+  },
+  {
+    "algorithm": "Leading Eigenvector",
+    "datasetId": "community-nested",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 25.96571400000539,
+    "events": 16,
+    "traceRetainedEstimate": 42776
+  },
+  {
+    "algorithm": "Leading Eigenvector",
+    "datasetId": "graph-planted-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 22.72196900000563,
+    "events": 14,
+    "traceRetainedEstimate": 37470
+  },
+  {
+    "algorithm": "Leading Eigenvector",
+    "datasetId": "community-triangles",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 33.48326200000156,
+    "events": 26,
+    "traceRetainedEstimate": 43650
+  },
+  {
+    "algorithm": "Paris",
+    "datasetId": "community-nested",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 7.9640720000024885,
+    "events": 146,
+    "traceRetainedEstimate": 667572
+  },
+  {
+    "algorithm": "Paris",
+    "datasetId": "graph-planted",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 11.287852999994357,
+    "events": 146,
+    "traceRetainedEstimate": 660922
+  },
+  {
+    "algorithm": "Paris",
+    "datasetId": "community-nested-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 20.96371999999974,
+    "events": 146,
+    "traceRetainedEstimate": 666838
+  },
+  {
+    "algorithm": "Paris",
+    "datasetId": "graph-random",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 15.98529899999994,
+    "events": 146,
+    "traceRetainedEstimate": 642974
+  },
+  {
+    "algorithm": "COPRA",
+    "datasetId": "community-shared",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 9.241412000003038,
+    "events": 68,
+    "traceRetainedEstimate": 176676
+  },
+  {
+    "algorithm": "COPRA",
+    "datasetId": "graph-planted",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 4.2543210000003455,
+    "events": 77,
+    "traceRetainedEstimate": 162212
+  },
+  {
+    "algorithm": "COPRA",
+    "datasetId": "community-shared-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 4.448619000002509,
+    "events": 72,
+    "traceRetainedEstimate": 180516
+  },
+  {
+    "algorithm": "COPRA",
+    "datasetId": "graph-random",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 7.989989000001515,
+    "events": 90,
+    "traceRetainedEstimate": 170060
+  },
+  {
+    "algorithm": "LFM",
+    "datasetId": "community-shared",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 8.060830999995233,
+    "events": 62,
+    "traceRetainedEstimate": 112162
+  },
+  {
+    "algorithm": "LFM",
+    "datasetId": "community-nested",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 10.592235000003711,
+    "events": 67,
+    "traceRetainedEstimate": 98264
+  },
+  {
+    "algorithm": "LFM",
+    "datasetId": "community-shared-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 2.6021810000020196,
+    "events": 62,
+    "traceRetainedEstimate": 109938
+  },
+  {
+    "algorithm": "LFM",
+    "datasetId": "graph-random",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 5.630692999999155,
+    "events": 127,
+    "traceRetainedEstimate": 158196
+  },
+  {
+    "algorithm": "MCODE",
+    "datasetId": "community-complexes",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 6.50824200000352,
+    "events": 59,
+    "traceRetainedEstimate": 110290
+  },
+  {
+    "algorithm": "MCODE",
+    "datasetId": "community-roles",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 8.284522000001743,
+    "events": 52,
+    "traceRetainedEstimate": 116854
+  },
+  {
+    "algorithm": "MCODE",
+    "datasetId": "community-complexes-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 5.514407000002393,
+    "events": 60,
+    "traceRetainedEstimate": 109800
+  },
+  {
+    "algorithm": "MCODE",
+    "datasetId": "graph-planted",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 15.71709700000065,
+    "events": 58,
+    "traceRetainedEstimate": 122188
+  },
+  {
+    "algorithm": "Link Communities",
+    "datasetId": "community-cliques",
+    "role": "default",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 21.73135000000184,
+    "events": 14,
+    "traceRetainedEstimate": 577936
+  },
+  {
+    "algorithm": "Link Communities",
+    "datasetId": "community-complexes",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 9.669506999998703,
+    "events": 24,
+    "traceRetainedEstimate": 539060
+  },
+  {
+    "algorithm": "Link Communities",
+    "datasetId": "community-cliques-alternate",
+    "role": "additional",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 137,
+    "computationMs": 14.451830999998492,
+    "events": 11,
+    "traceRetainedEstimate": 442522
+  },
+  {
+    "algorithm": "Link Communities",
+    "datasetId": "graph-random",
+    "role": "limit",
+    "before": 48,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 4.18819899999653,
+    "events": 32,
+    "traceRetainedEstimate": 64790
+  },
+  {
+    "algorithm": "Squeezer",
+    "datasetId": "records-requests",
+    "role": "default",
+    "before": 100,
+    "after": 100,
+    "actual": 100,
+    "seed": 42,
+    "computationMs": 2.515062999998918,
+    "events": 64,
+    "traceRetainedEstimate": 88062
+  },
+  {
+    "algorithm": "Squeezer",
+    "datasetId": "hierarchy-profiles",
+    "role": "additional",
+    "before": 60,
+    "after": 100,
+    "actual": 100,
+    "seed": 42,
+    "computationMs": 1.0526170000011916,
+    "events": 66,
+    "traceRetainedEstimate": 89730
+  },
+  {
+    "algorithm": "Squeezer",
+    "datasetId": "records-requests-alternate",
+    "role": "additional",
+    "before": 100,
+    "after": 100,
+    "actual": 100,
+    "seed": 137,
+    "computationMs": 0.8894369999979972,
+    "events": 64,
+    "traceRetainedEstimate": 88056
+  },
+  {
+    "algorithm": "Squeezer",
+    "datasetId": "records-requests-drift",
+    "role": "limit",
+    "before": 100,
+    "after": 100,
+    "actual": 100,
+    "seed": 42,
+    "computationMs": 1.1642219999994268,
+    "events": 66,
+    "traceRetainedEstimate": 87702
+  },
+  {
+    "algorithm": "CLOPE",
+    "datasetId": "records-baskets",
+    "role": "default",
+    "before": 96,
+    "after": 96,
+    "actual": 96,
+    "seed": 42,
+    "computationMs": 4.705291999998735,
+    "events": 58,
+    "traceRetainedEstimate": 98840
+  },
+  {
+    "algorithm": "CLOPE",
+    "datasetId": "records-requests",
+    "role": "additional",
+    "before": 100,
+    "after": 96,
+    "actual": 96,
+    "seed": 42,
+    "computationMs": 8.640971000000718,
+    "events": 71,
+    "traceRetainedEstimate": 128664
+  },
+  {
+    "algorithm": "CLOPE",
+    "datasetId": "records-baskets-alternate",
+    "role": "additional",
+    "before": 96,
+    "after": 96,
+    "actual": 96,
+    "seed": 137,
+    "computationMs": 7.371531999997387,
+    "events": 63,
+    "traceRetainedEstimate": 106074
+  },
+  {
+    "algorithm": "CLOPE",
+    "datasetId": "records-baskets-random",
+    "role": "limit",
+    "before": 96,
+    "after": 96,
+    "actual": 96,
+    "seed": 42,
+    "computationMs": 4.496213999998872,
+    "events": 68,
+    "traceRetainedEstimate": 120898
+  },
+  {
+    "algorithm": "CACTUS",
+    "datasetId": "records-members",
+    "role": "default",
+    "before": 180,
+    "after": 180,
+    "actual": 180,
+    "seed": 42,
+    "computationMs": 5.01421599999594,
+    "events": 19,
+    "traceRetainedEstimate": 46700
+  },
+  {
+    "algorithm": "CACTUS",
+    "datasetId": "categorical-base",
+    "role": "additional",
+    "before": 24,
+    "after": 180,
+    "actual": 180,
+    "seed": 42,
+    "computationMs": 2.156806000006327,
+    "events": 17,
+    "traceRetainedEstimate": 39730
+  },
+  {
+    "algorithm": "CACTUS",
+    "datasetId": "records-members-alternate",
+    "role": "additional",
+    "before": 180,
+    "after": 180,
+    "actual": 180,
+    "seed": 137,
+    "computationMs": 2.7068579999977374,
+    "events": 19,
+    "traceRetainedEstimate": 46796
+  },
+  {
+    "algorithm": "CACTUS",
+    "datasetId": "hierarchy-profiles",
+    "role": "limit",
+    "before": 60,
+    "after": 180,
+    "actual": 180,
+    "seed": 42,
+    "computationMs": 2.31697400000121,
+    "events": 31,
+    "traceRetainedEstimate": 63264
+  },
+  {
+    "algorithm": "LIMBO",
+    "datasetId": "records-films",
+    "role": "default",
+    "before": 90,
+    "after": 90,
+    "actual": 90,
+    "seed": 42,
+    "computationMs": 10.092162000000826,
+    "events": 79,
+    "traceRetainedEstimate": 157234
+  },
+  {
+    "algorithm": "LIMBO",
+    "datasetId": "records-members",
+    "role": "additional",
+    "before": 180,
+    "after": 90,
+    "actual": 90,
+    "seed": 42,
+    "computationMs": 3.2985399999961373,
+    "events": 69,
+    "traceRetainedEstimate": 98182
+  },
+  {
+    "algorithm": "LIMBO",
+    "datasetId": "records-films-alternate",
+    "role": "additional",
+    "before": 90,
+    "after": 90,
+    "actual": 90,
+    "seed": 137,
+    "computationMs": 3.4570129999992787,
+    "events": 76,
+    "traceRetainedEstimate": 135224
+  },
+  {
+    "algorithm": "LIMBO",
+    "datasetId": "records-requests-drift",
+    "role": "limit",
+    "before": 100,
+    "after": 90,
+    "actual": 90,
+    "seed": 42,
+    "computationMs": 6.314002999999502,
+    "events": 86,
+    "traceRetainedEstimate": 202056
+  },
+  {
+    "algorithm": "STREAM",
+    "datasetId": "records-stream-turns",
+    "role": "default",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 42,
+    "computationMs": 79.6281170000002,
+    "events": 56,
+    "traceRetainedEstimate": 1517174
+  },
+  {
+    "algorithm": "STREAM",
+    "datasetId": "records-stream-bursts",
+    "role": "additional",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 42,
+    "computationMs": 30.904018000001088,
+    "events": 50,
+    "traceRetainedEstimate": 979080
+  },
+  {
+    "algorithm": "STREAM",
+    "datasetId": "records-stream-turns-alternate",
+    "role": "additional",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 137,
+    "computationMs": 37.75955200000317,
+    "events": 56,
+    "traceRetainedEstimate": 1549446
+  },
+  {
+    "algorithm": "STREAM",
+    "datasetId": "density-stream-shift",
+    "role": "limit",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 42,
+    "computationMs": 30.00601800000004,
+    "events": 51,
+    "traceRetainedEstimate": 1009516
+  },
+  {
+    "algorithm": "ClusTree",
+    "datasetId": "records-stream-bursts",
+    "role": "default",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 42,
+    "computationMs": 70.33757299999706,
+    "events": 93,
+    "traceRetainedEstimate": 3765668
+  },
+  {
+    "algorithm": "ClusTree",
+    "datasetId": "density-stream-shift",
+    "role": "additional",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 42,
+    "computationMs": 82.81099499999982,
+    "events": 93,
+    "traceRetainedEstimate": 3613692
+  },
+  {
+    "algorithm": "ClusTree",
+    "datasetId": "records-stream-bursts-alternate",
+    "role": "additional",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 137,
+    "computationMs": 68.16098400000192,
+    "events": 93,
+    "traceRetainedEstimate": 3766924
+  },
+  {
+    "algorithm": "ClusTree",
+    "datasetId": "density-stream-shapes",
+    "role": "limit",
+    "before": 300,
+    "after": 300,
+    "actual": 300,
+    "seed": 42,
+    "computationMs": 69.01267199999711,
+    "events": 92,
+    "traceRetainedEstimate": 3520352
+  },
+  {
+    "algorithm": "DBSTREAM",
+    "datasetId": "records-stream-banks",
+    "role": "default",
+    "before": 300,
+    "after": 500,
+    "actual": 500,
+    "seed": 42,
+    "computationMs": 112.46447700000135,
+    "events": 113,
+    "traceRetainedEstimate": 3670834
+  },
+  {
+    "algorithm": "DBSTREAM",
+    "datasetId": "density-stream-shapes",
+    "role": "additional",
+    "before": 300,
+    "after": 500,
+    "actual": 500,
+    "seed": 42,
+    "computationMs": 123.53266699999949,
+    "events": 109,
+    "traceRetainedEstimate": 2995286
+  },
+  {
+    "algorithm": "DBSTREAM",
+    "datasetId": "records-stream-banks-alternate",
+    "role": "additional",
+    "before": 300,
+    "after": 500,
+    "actual": 500,
+    "seed": 137,
+    "computationMs": 129.69310499999847,
+    "events": 115,
+    "traceRetainedEstimate": 3860876
+  },
+  {
+    "algorithm": "DBSTREAM",
+    "datasetId": "density-stream-scatter",
+    "role": "limit",
+    "before": 300,
+    "after": 500,
+    "actual": 500,
+    "seed": 42,
+    "computationMs": 195.07420200000342,
+    "events": 112,
+    "traceRetainedEstimate": 8821984
+  },
+  {
+    "algorithm": "Soft-DTW K-Means",
+    "datasetId": "records-gestures",
+    "role": "default",
+    "before": 36,
+    "after": 36,
+    "actual": 36,
+    "seed": 42,
+    "computationMs": 240.00434600000153,
+    "events": 52,
+    "traceRetainedEstimate": 436322
+  },
+  {
+    "algorithm": "Soft-DTW K-Means",
+    "datasetId": "timeseries-base",
+    "role": "additional",
+    "before": 24,
+    "after": 36,
+    "actual": 36,
+    "seed": 42,
+    "computationMs": 174.2906129999974,
+    "events": 48,
+    "traceRetainedEstimate": 430154
+  },
+  {
+    "algorithm": "Soft-DTW K-Means",
+    "datasetId": "records-gestures-alternate",
+    "role": "additional",
+    "before": 36,
+    "after": 36,
+    "actual": 36,
+    "seed": 137,
+    "computationMs": 253.10843300000124,
+    "events": 52,
+    "traceRetainedEstimate": 436324
+  },
+  {
+    "algorithm": "Soft-DTW K-Means",
+    "datasetId": "timeseries-boundary",
+    "role": "limit",
+    "before": 24,
+    "after": 36,
+    "actual": 36,
+    "seed": 42,
+    "computationMs": 128.7496700000047,
+    "events": 49,
+    "traceRetainedEstimate": 431550
+  },
+  {
+    "algorithm": "CSPA",
+    "datasetId": "moons",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 90.58474299999943,
+    "events": 36,
+    "traceRetainedEstimate": 73676
+  },
+  {
+    "algorithm": "CSPA",
+    "datasetId": "five",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 47.17162099999405,
+    "events": 42,
+    "traceRetainedEstimate": 72262
+  },
+  {
+    "algorithm": "CSPA",
+    "datasetId": "moons-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 27.073891000000003,
+    "events": 36,
+    "traceRetainedEstimate": 73854
+  },
+  {
+    "algorithm": "CSPA",
+    "datasetId": "unequal",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 11.544756999996025,
+    "events": 38,
+    "traceRetainedEstimate": 67506
+  },
+  {
+    "algorithm": "HGPA",
+    "datasetId": "four",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 71.69509000000107,
+    "events": 42,
+    "traceRetainedEstimate": 66308
+  },
+  {
+    "algorithm": "HGPA",
+    "datasetId": "moons",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 19.227271000003384,
+    "events": 41,
+    "traceRetainedEstimate": 63470
+  },
+  {
+    "algorithm": "HGPA",
+    "datasetId": "four-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 33.87098100000003,
+    "events": 46,
+    "traceRetainedEstimate": 72658
+  },
+  {
+    "algorithm": "HGPA",
+    "datasetId": "circles",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 19.34520500000508,
+    "events": 44,
+    "traceRetainedEstimate": 71754
+  },
+  {
+    "algorithm": "MCLA",
+    "datasetId": "unequal",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 14.096339000003354,
+    "events": 60,
+    "traceRetainedEstimate": 765694
+  },
+  {
+    "algorithm": "MCLA",
+    "datasetId": "five",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 33.43686300000263,
+    "events": 60,
+    "traceRetainedEstimate": 1781002
+  },
+  {
+    "algorithm": "MCLA",
+    "datasetId": "unequal-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 31.819602999996278,
+    "events": 60,
+    "traceRetainedEstimate": 765132
+  },
+  {
+    "algorithm": "MCLA",
+    "datasetId": "circles",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 44.95794200000091,
+    "events": 69,
+    "traceRetainedEstimate": 516070
+  },
+  {
+    "algorithm": "NR-Kmeans",
+    "datasetId": "consensus-two-groupings",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 36.15820800000074,
+    "events": 30,
+    "traceRetainedEstimate": 204262
+  },
+  {
+    "algorithm": "NR-Kmeans",
+    "datasetId": "consensus-turned-groupings",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 62.096926999998686,
+    "events": 46,
+    "traceRetainedEstimate": 411748
+  },
+  {
+    "algorithm": "NR-Kmeans",
+    "datasetId": "consensus-two-groupings-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 48.55470300000161,
+    "events": 21,
+    "traceRetainedEstimate": 142416
+  },
+  {
+    "algorithm": "NR-Kmeans",
+    "datasetId": "numeric-base",
+    "role": "limit",
+    "before": 24,
+    "after": 48,
+    "actual": 48,
+    "seed": 42,
+    "computationMs": 12.06229699999676,
+    "events": 39,
+    "traceRetainedEstimate": 158496
+  },
+  {
+    "algorithm": "Co-Regularized Spectral Clustering",
+    "datasetId": "consensus-quarters",
+    "role": "default",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 481.57170600000245,
+    "events": 38,
+    "traceRetainedEstimate": 262340
+  },
+  {
+    "algorithm": "Co-Regularized Spectral Clustering",
+    "datasetId": "consensus-noisy-views",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 290.0235059999977,
+    "events": 26,
+    "traceRetainedEstimate": 175822
+  },
+  {
+    "algorithm": "Co-Regularized Spectral Clustering",
+    "datasetId": "consensus-quarters-alternate",
+    "role": "additional",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 137,
+    "computationMs": 395.48810400000366,
+    "events": 38,
+    "traceRetainedEstimate": 263248
+  },
+  {
+    "algorithm": "Co-Regularized Spectral Clustering",
+    "datasetId": "consensus-two-groupings",
+    "role": "limit",
+    "before": 120,
+    "after": 120,
+    "actual": 120,
+    "seed": 42,
+    "computationMs": 355.5196670000005,
+    "events": 46,
+    "traceRetainedEstimate": 252286
   }
 ]
