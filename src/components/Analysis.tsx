@@ -314,11 +314,14 @@ export function Analysis({
           좌표는 표시용입니다. Jaccard 및 Link는 features 토큰으로만 계산합니다.
         </p>
       )}
-      {!state.metric.length && !state.tree.length && algorithm !== "OPTICS" && (
-        <p className="small muted">
-          재생하면 알고리즘의 실제 연산 기록이 여기에 쌓입니다.
-        </p>
-      )}
+      {!state.metric.length &&
+        !state.tree.length &&
+        !state.analysis &&
+        algorithm !== "OPTICS" && (
+          <p className="small muted">
+            재생하면 알고리즘의 실제 연산 기록이 여기에 쌓입니다.
+          </p>
+        )}
     </div>
   );
 }

@@ -479,6 +479,16 @@ select.canvas-constraint-options {
   background: var(--sheet);
   overflow: auto;
 }
+.dataset-preview .record {
+  transition:
+    transform 0.35s ease,
+    fill 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dataset-preview .record {
+    transition: none;
+  }
+}
 .native-stage .dataset-preview {
   flex: 1;
   min-height: 120px;

@@ -108,9 +108,7 @@ export function DatasetPreview({
             x={10 + (j * 280) / columns}
             width={280 / columns - 1}
             height={Math.max(0.6, height - 0.35)}
-            opacity={
-              1 - (0.75 * shades[j].indexOf(value)) / shades[j].length
-            }
+            opacity={1 - (0.75 * shades[j].indexOf(value)) / shades[j].length}
           >
             <title>{`${i + 1}행 · ${value}`}</title>
           </rect>
