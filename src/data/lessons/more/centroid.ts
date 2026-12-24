@@ -1,6 +1,10 @@
 import type { Lesson } from "../types";
 import type { MoreId } from "../../../engine/more/ids";
+import { centroidLessons2 } from "./centroid-2";
+import { centroidLessons3 } from "./centroid-3";
 export const centroidLessons = {
+  ...centroidLessons2,
+  ...centroidLessons3,
   "K-Center": {
     purpose:
       "가장 멀리 떨어진 점까지의 거리를 줄이도록 대표점 K개를 고릅니다. 평균이 아니라 최악의 경우를 줄이는 문제라서, 시설 배치나 데이터 요약에 어울립니다.",
@@ -114,4 +118,4 @@ export const centroidLessons = {
     ],
     experimentParams: { k: 3 },
   },
-} as Record<MoreId<"centroid">, Lesson>;
+} satisfies Record<MoreId<"centroid">, Lesson>;
