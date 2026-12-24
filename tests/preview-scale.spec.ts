@@ -244,11 +244,16 @@ test("actual frames loop, stop offscreen/hidden, respect live reduced motion and
   await page.waitForTimeout(300);
   expect((await metrics(page)).draws).toBe(reduced.draws);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  // A short window, so the few search results are tall enough to scroll the first away.
+  const viewport = page.viewportSize()!;
+  await page.setViewportSize({ width: viewport.width, height: 400 });
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(preview).not.toBeInViewport();
   await expect(preview).toHaveAttribute("data-preview-motion", "paused");
   const outside = await preview.getAttribute("data-preview-frame");
   await page.waitForTimeout(300);
   expect(await preview.getAttribute("data-preview-frame")).toBe(outside);
+  await page.setViewportSize(viewport);
   await page.goto("");
   const home = page.locator(".finder-answer .algorithm-preview");
   await home.scrollIntoViewIfNeeded();
