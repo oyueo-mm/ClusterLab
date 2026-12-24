@@ -75,7 +75,16 @@ import {
   recommendations,
 } from "./data/recommendations";
 import { readPreference, writePreference } from "./lab/storage";
-import { restoreParams } from "./lab/parameters";
+import { recommendedParams, restoreParams } from "./lab/parameters";
+import {
+  canRunOn,
+  isPlanar,
+  ownData,
+  ownDataShown,
+  rememberOwnData,
+  showOwnData,
+} from "./lab/ownData";
+import { OwnDataButton } from "./components/OwnDataButton";
 function download(name: string, content: string) {
   const url = URL.createObjectURL(
       new Blob([content], {
@@ -107,6 +116,7 @@ export default function App() {
     [label, setLabel] = useState(0),
     [query, setQuery] = useState(""),
     [notice, setNotice] = useState(""),
+    [offerOwn, setOfferOwn] = useState(false),
     [guideAlgorithm, setGuideAlgorithm] = useState<Algorithm>("K-Means"),
     [guideEvent, setGuideEvent] = useState<EventKind | null>(null),
     [compareAlgorithms, setCompareAlgorithms] = useState<Algorithm[]>([
@@ -119,6 +129,8 @@ export default function App() {
     [compareStart, setCompareStart] = useState(0);
   const algorithmRef = useRef(algorithm);
   const pointsOwned = useRef(readPreference("points-owned", false));
+  /** The algorithm the stored points were last used with. */
+  const storedFor = useRef(readPreference("points-algorithm", ""));
   const ownPoints = () => {
     pointsOwned.current = true;
     writePreference("points-owned", true);
@@ -204,15 +216,28 @@ export default function App() {
   const { points, preset } = editor.value;
   useEffect(() => {
     if (!editor.ready) return;
-    if (!editor.value.preset) ownPoints();
-    else if (!pointsOwned.current) initializePoints(algorithmRef.current);
+    const a = algorithmRef.current;
+    if (
+      route.algorithm &&
+      route.page === "lab" &&
+      storedFor.current &&
+      storedFor.current !== a
+    )
+      recommendFor(a);
+    else if (!editor.value.preset) ownPoints();
+    else if (!pointsOwned.current) initializePoints(a);
   }, [editor.ready]);
+  useEffect(() => {
+    if (editor.ready && page === "lab")
+      writePreference("points-algorithm", algorithm);
+  }, [editor.ready, page, algorithm]);
   useEffect(() => {
     if (editor.ready) setDataOptions({ ...editor.value.options });
   }, [editor.ready, editor.value.options]);
   const { undo, redo } = editor;
   const restoreEditor = (snapshot: EditorSnapshot) => {
     ownPoints();
+    showOwnData(false);
     setDataOptions({ ...snapshot.options });
     setSelection([]);
   };
@@ -240,6 +265,7 @@ export default function App() {
   }, [page, dataEditing, undo, redo]);
   const setPoints = (next: Point[]) => {
     ownPoints();
+    showOwnData(false);
     editor.commit({ ...editor.value, points: next, preset: "" });
     setSelection([]);
   };
@@ -264,20 +290,11 @@ export default function App() {
     if (route.page === "compare")
       setModernCompare(location.hash !== "#compare");
     if (route.algorithm && algorithmRef.current !== route.algorithm) {
-      if (
-        (page === "lab" || page === "data") &&
-        (pointsOwned.current || !editor.value.preset) &&
-        supportsDataset(route.algorithm, "numeric")
-      ) {
-        setStructuredRequest({
-          algorithm: route.algorithm,
-          data: legacyDataset(points),
-        });
-      }
       algorithmRef.current = route.algorithm;
-      initializePoints(route.algorithm);
+      setStructuredRequest(undefined);
+      recommendFor(route.algorithm);
       setAlgorithm(route.algorithm);
-      setParams(restoreParams(route.algorithm));
+      setParams(recommendedParams(route.algorithm));
     }
   }, [route]);
   const go = (next: Page) => {
@@ -302,6 +319,7 @@ export default function App() {
           ? recommended.display
           : dataset(id, options);
       editor.commit({ points: nextPoints, preset: id, options });
+      showOwnData(false);
       ownPoints();
     } catch (e) {
       setNotice(e instanceof Error ? e.message : String(e));
@@ -314,7 +332,8 @@ export default function App() {
     if (pointsOwned.current) return false;
     const id = recommendations[a][0].datasetId,
       data = generateForRecommendation(a);
-    if (data.kind !== "numeric" || !data.display) return false;
+    if (data.kind !== "numeric" || !data.display || !isPlanar(data))
+      return false;
     const options = {
       ...dataDefaults,
       seed: datasetRegistry[id].seed,
@@ -325,40 +344,47 @@ export default function App() {
     setSelection([]);
     return true;
   }
-  const changeAlgorithm = (a: Algorithm, source?: Dataset) => {
-    if (source && !structuredAlgorithms.some((id) => id === a)) {
-      if (
-        source.kind === "numeric" &&
-        source.values.every((row) => row.length === 2)
-      ) {
-        ownPoints();
-        editor.commit({
-          points: source.values.map((row, i) => ({
-            x: row[0],
-            y: row[1],
-            ...(source.labels?.[i] === undefined
-              ? {}
-              : { label: source.labels[i] }),
-          })),
-          preset: "",
-          options: { ...dataOptions, count: source.values.length },
-        });
-      } else {
-        setNotice(
-          `${source.kind} 원본은 이 2D 실험실로 변환할 수 없어 원본 편집 기록에 보존했습니다. 데이터셋 편집에서 호환되는 추천을 선택하세요.`,
-        );
-      }
-    }
+  /** Every algorithm opens on its own recommended data; a person's data stays one press away. */
+  function recommendFor(a: Algorithm) {
+    const current = editor.value;
+    const custom = !current.preset && current.points.length > 2;
+    if (custom && !ownDataShown())
+      rememberOwnData(legacyDataset(current.points));
+    const leaving = ownDataShown();
+    showOwnData(false);
+    pointsOwned.current = false;
+    writePreference("points-owned", false);
+    const own = ownData();
+    setOfferOwn(leaving && !!own && canRunOn(a, own));
+    setNotice("");
+    return initializePoints(a);
+  }
+  const bringOwnData = () => {
+    const own = ownData();
+    const a = algorithmRef.current;
+    setOfferOwn(false);
+    if (!own || !canRunOn(a, own)) return;
+    showOwnData(true);
     if (
-      page === "lab" &&
-      pointsOwned.current &&
-      !supportsDataset(a, "numeric") &&
-      structuredAlgorithms.some((id) => id === a)
+      own.kind === "numeric" &&
+      isPlanar(own) &&
+      (page === "lab" || !structuredAlgorithms.some((id) => id === a))
     ) {
-      setNotice(
-        `${a}는 현재 수치 데이터를 지원하지 않습니다. 편집 데이터는 보존했습니다. 데이터셋 편집에서 호환되는 추천을 선택하세요.`,
-      );
-    }
+      const next = own.values.map((row, i) => ({
+        x: row[0],
+        y: row[1],
+        ...(own.labels?.[i] === undefined ? {} : { label: own.labels[i] }),
+      }));
+      ownPoints();
+      editor.commit({
+        points: next,
+        preset: "",
+        options: { ...dataOptions, count: next.length },
+      });
+      setSelection([]);
+    } else setStructuredRequest({ algorithm: a, data: { ...own } });
+  };
+  const changeAlgorithm = (a: Algorithm, keepData = false) => {
     playOnArrival();
     writePreference(
       "recent-algorithms",
@@ -369,16 +395,24 @@ export default function App() {
         ),
       ].slice(0, 5),
     );
-    const initialRecommendation = initializePoints(a);
+    const same = a === algorithmRef.current;
+    const initialized = keepData
+      ? false
+      : same
+        ? initializePoints(a)
+        : recommendFor(a);
     algorithmRef.current = a;
     setAlgorithm(a);
-    const retainPoints = page === "lab" && supportsLegacyPoints(a);
-    location.hash = labHref(a) + (retainPoints ? "?input=points" : "");
-    if (!retainPoints && structuredAlgorithms.some((id) => id === a)) {
-      setParams(restoreParams(a));
+    const onPoints =
+      page === "lab" &&
+      supportsLegacyPoints(a) &&
+      (keepData || same || initialized);
+    location.hash = labHref(a) + (onPoints ? "?input=points" : "");
+    if (!onPoints && structuredAlgorithms.some((id) => id === a)) {
+      setParams(same || keepData ? restoreParams(a) : recommendedParams(a));
       setStructuredRequest(
-        page !== "structured" &&
-          pointsOwned.current &&
+        page === "lab" &&
+          (keepData || (same && pointsOwned.current)) &&
           supportsDataset(a, "numeric")
           ? { algorithm: a, data: legacyDataset(points) }
           : undefined,
@@ -386,15 +420,7 @@ export default function App() {
       go("structured");
       return;
     }
-    if (initialRecommendation || registry[a].resetParametersOnSelect) {
-      setParams(restoreParams(a));
-      return;
-    }
-    setParams((o) => ({
-      ...o,
-      threshold: a === "ROCK" ? 0.5 : a === "OPTICS" ? 0.09 : 0.055,
-      initialization: a === "PAM" ? "build" : "kmeans++",
-    }));
+    if (!same) setParams(keepData ? restoreParams(a) : recommendedParams(a));
   };
   useEffect(() => {
     if (!drawing) return;
@@ -531,6 +557,11 @@ export default function App() {
     const timer = setTimeout(() => setNotice(""), 6000);
     return () => clearTimeout(timer);
   }, [notice]);
+  useEffect(() => {
+    if (!offerOwn) return;
+    const timer = setTimeout(() => setOfferOwn(false), 10000);
+    return () => clearTimeout(timer);
+  }, [offerOwn, algorithm]);
   const share = async () => {
     const link = { title: document.title, url: location.href };
     try {
@@ -623,6 +654,7 @@ export default function App() {
             >
               <StructuredLab
                 onAlgorithmChange={changeAlgorithm}
+                onOwnData={bringOwnData}
                 onCompare={(pair, data) => {
                   setCompareRequest({ algorithms: pair, data });
                   go("compare");
@@ -702,6 +734,11 @@ export default function App() {
                 <>
                   <section className="panel-section">
                     <h3>데이터 고르기</h3>
+                    <OwnDataButton
+                      algorithm={algorithm}
+                      shown={!preset}
+                      onUse={bringOwnData}
+                    />
                     <div className="preset-row">
                       <select
                         aria-label="실험 프리셋"
@@ -892,6 +929,7 @@ export default function App() {
                       changeAlgorithm(a);
                       playOnArrival(!event);
                       if (input) {
+                        showOwnData(false);
                         setStructuredRequest({
                           algorithm: a,
                           data: input,
@@ -987,7 +1025,7 @@ export default function App() {
                       suggestion={suggestion}
                       onSuggestion={(next) => {
                         ownPoints();
-                        changeAlgorithm(next);
+                        changeAlgorithm(next, true);
                       }}
                       onAnalyze={() => {
                         setLabTab("analysis");
@@ -1257,6 +1295,7 @@ export default function App() {
                   changeAlgorithm(a);
                   playOnArrival(!event);
                   if (input) {
+                    showOwnData(false);
                     setStructuredRequest({
                       algorithm: a,
                       data: input,
@@ -1292,6 +1331,7 @@ export default function App() {
               try {
                 const imported = importData(await f.text());
                 ownPoints();
+                showOwnData(false);
                 editor.commit({
                   points: imported,
                   preset: "",
@@ -1308,6 +1348,15 @@ export default function App() {
               e.target.value = "";
             }}
           />
+          {offerOwn && !notice && isLab && (
+            <div className="toast" role="status">
+              추천 데이터로 바꿨어요
+              <button onClick={bringOwnData}>내 데이터로 보기</button>
+              <button aria-label="알림 닫기" onClick={() => setOfferOwn(false)}>
+                <X size={16} />
+              </button>
+            </div>
+          )}
           {notice && (
             <div className="toast" role="status">
               {notice}

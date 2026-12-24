@@ -104,7 +104,7 @@ test("user points restore from IndexedDB even when preference storage is blocked
   await page.reload();
   await expect(page.locator(".point-count")).toHaveText("4 points");
 });
-test("catalog entry selects the algorithm default until a user owns the point data", async ({
+test("every algorithm opens on its recommended data and own points come back in one press", async ({
   page,
 }) => {
   await page.goto("");
@@ -131,47 +131,73 @@ test("catalog entry selects the algorithm default until a user owns the point da
     .filter({ has: page.getByText("GMM", { exact: true }) })
     .getByRole("link")
     .click();
+  await expect(page.getByLabel("실험 프리셋", { exact: true })).toHaveValue(
+    "anisotropic",
+  );
+  await expect(page.locator(".point-count")).not.toHaveText("4 points");
+  await page.getByRole("button", { name: "내 데이터로 보기" }).first().click();
+  await expect(page.locator(".point-count")).toHaveText("4 points");
+  // The browser store is written shortly after the last change.
+  await page.waitForTimeout(1000);
+  await page.reload();
   await expect(page.locator(".point-count")).toHaveText("4 points");
 });
-test("untouched native defaults follow each algorithm while explicit source data survives incompatible navigation", async ({
+test("native data follows each algorithm even after a dataset was applied by hand", async ({
   page,
 }) => {
-  await page.goto("#/lab/Spectral%20Clustering");
-  const lab = page.locator(".structured-page");
-  await ready(lab);
+  const lab = page.locator(".structured-page"),
+    json = lab.getByLabel("원본 데이터 JSON", { exact: true }),
+    kind = async () => JSON.parse(await json.inputValue()).data.kind;
   await page.goto("#/lab/Louvain");
   await ready(lab);
-  await expect
-    .poll(
-      async () =>
-        JSON.parse(
-          await lab
-            .getByLabel("원본 데이터 JSON", { exact: true })
-            .inputValue(),
-        ).data.kind,
-    )
-    .toBe("graph");
-  const narrow = (page.viewportSize()?.width ?? 1440) <= 800;
-  if (narrow)
-    await lab.getByRole("button", { name: "설정 열기", exact: true }).click();
   await openData(lab);
   await lab
     .getByRole("button", { name: "이 데이터셋 적용", exact: true })
     .click();
-  const before = JSON.parse(
-    await lab.getByLabel("원본 데이터 JSON", { exact: true }).inputValue(),
-  ).data;
-  if (narrow) await lab.getByLabel("데이터 패널 닫기", { exact: true }).click();
+  await expect.poll(kind).toBe("graph");
   await page.goto("#/lab/Bimax");
-  await expect(lab.getByRole("alert")).toContainText(
-    "현재 graph 원본은 Bimax에서 지원하지 않습니다",
+  await expect.poll(kind).toBe("matrix");
+  await ready(lab);
+  await expect(lab.getByRole("alert")).toHaveCount(0);
+  await page.goto("#/lab/K-Modes");
+  await expect.poll(kind).toBe("categorical");
+  await ready(lab);
+});
+test("imported records return after a recommendation replaced them, also after a reload", async ({
+  page,
+}) => {
+  const lab = page.locator(".structured-page"),
+    json = lab.getByLabel("원본 데이터 JSON", { exact: true }),
+    values = async () => JSON.parse(await json.inputValue()).data.values;
+  const mine = [
+    [0, 0, 0],
+    [0, 0, 0.2],
+    [0, 0, 4],
+    [0, 0, 4.2],
+  ];
+  await page.goto("#/lab/X-Means");
+  await ready(lab);
+  await openData(lab);
+  await json.fill(
+    JSON.stringify({
+      ...JSON.parse(await json.inputValue()),
+      data: { kind: "numeric", values: mine },
+    }),
   );
-  expect(
-    JSON.parse(
-      await lab.getByLabel("원본 데이터 JSON", { exact: true }).inputValue(),
-    ).data,
-  ).toEqual(before);
-  await expect(lab.getByLabel("재생", { exact: true })).toBeDisabled();
+  await lab.getByRole("button", { name: "데이터 적용", exact: true }).click();
+  await expect.poll(values).toEqual(mine);
+  await page.goto("#/lab/Bimax");
+  await expect(
+    page.getByRole("button", { name: "내 데이터로 보기" }),
+  ).toHaveCount(0);
+  await page.goto("#/lab/G-Means");
+  await expect.poll(values).not.toEqual(mine);
+  await page.reload();
+  await ready(lab);
+  expect(await values()).not.toEqual(mine);
+  await openData(lab);
+  await lab.getByRole("button", { name: "내 데이터로 보기" }).click();
+  await expect.poll(values).toEqual(mine);
 });
 test("an alternate recommendation keeps its seed when regenerated", async ({
   page,
@@ -272,17 +298,29 @@ test("edited data, undo/redo and IndexedDB restoration survive algorithm navigat
       ),
     )
     .toBe(4);
-  await page.goto("#/lab/DBSCAN");
-  await expect(page.locator(".point-count")).toHaveText("4 points");
   await page.reload();
   await expect(page.locator(".point-count")).toHaveText("4 points");
+  await page.goto("#/lab/DBSCAN");
+  await expect(page.locator(".point-count")).not.toHaveText("4 points");
   await page.goto("#/lab/Spectral%20Clustering");
-  // ID entry must retain original work; explicitly recommended replacements remain undoable.
   await expect(
     page
       .locator(".structured-page")
       .getByLabel("알고리즘 선택", { exact: true }),
   ).toContainText("Spectral Clustering");
+  await openData(page.locator(".structured-page"));
+  await page
+    .locator(".structured-page")
+    .getByRole("button", { name: "내 데이터로 보기" })
+    .click();
+  await expect
+    .poll(() =>
+      page
+        .locator(".structured-page")
+        .getByLabel("원본 데이터 JSON", { exact: true })
+        .inputValue(),
+    )
+    .toContain("0.9");
   const raw = JSON.parse(
     await page
       .locator(".structured-page")

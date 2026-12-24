@@ -1,6 +1,12 @@
 import { LabWorkspace } from "../lab/LabWorkspace";
 import { LabTabs } from "../lab/LabTabs";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   displayPoints,
   type Dataset,
@@ -59,10 +65,19 @@ import {
   readPreference,
   writePreference,
 } from "../lab/storage";
-import { restoreParams } from "../lab/parameters";
+import { recommendedParams, restoreParams } from "../lab/parameters";
+import {
+  ownData,
+  ownDataShown,
+  rememberOwnData,
+  showOwnData,
+  subscribeOwnData,
+} from "../lab/ownData";
+import { OwnDataButton } from "./OwnDataButton";
 import type { DatasetHistory } from "../editor/datasetHistory";
 let sessionHistory: DatasetHistory | undefined;
 let sessionOwned = false;
+let sessionAlgorithm = "";
 import { nativeResult } from "../engine/datasetExecution";
 
 const numericExample: NumericDataset = {
@@ -103,22 +118,31 @@ export default function StructuredLab({
   initialParams,
   initialEvent,
   onAlgorithmChange,
+  onOwnData,
   onCompare,
 }: {
   initialAlgorithm?: Algorithm;
   initialData?: Dataset;
   initialParams?: ReturnType<typeof algorithmDefaults>;
   initialEvent?: EventKind;
-  onAlgorithmChange?: (algorithm: Algorithm, source?: Dataset) => void;
+  onAlgorithmChange?: (algorithm: Algorithm, keepData?: boolean) => void;
+  onOwnData?: () => void;
   onCompare?: (pair: [Algorithm, Algorithm], data: Dataset) => void;
 }) {
   const requestedAlgorithm =
     initialAlgorithm && structuredAlgorithms.some((a) => a === initialAlgorithm)
       ? initialAlgorithm
       : undefined;
+  // Stored data belongs to the algorithm it was used with; another one starts on its recommendation.
+  const [moved] = useState(() => {
+    const last = sessionAlgorithm || readPreference("structured-algorithm", "");
+    return !!requestedAlgorithm && !!last && last !== requestedAlgorithm;
+  });
   const rawOwned = useRef(
-    !!initialData || sessionOwned || readPreference("structured-owned", false),
+    !!initialData ||
+      (!moved && (sessionOwned || readPreference("structured-owned", false))),
   );
+  const ownShown = useSyncExternalStore(subscribeOwnData, ownDataShown);
   const ownRaw = () => {
     rawOwned.current = true;
     sessionOwned = true;
@@ -150,14 +174,14 @@ export default function StructuredLab({
   const [requestedEvent, setRequestedEvent] = useState(initialEvent);
   const dataRequest = useRef(initialData);
   useEffect(() => {
-    if ((rawOwned.current && sessionHistory) || initialData) {
+    if ((rawOwned.current && sessionHistory) || initialData || moved) {
       setRestored(true);
       return;
     }
     let active = true;
-    readDatasetState<Dataset | { version: 2; data: Dataset; owned: boolean }>(
-      "structured-v1",
-    )
+    readDatasetState<
+      Dataset | { version: 2; data: Dataset; owned: boolean; custom?: boolean }
+    >("structured-v1")
       .then((saved) => {
         if (active && saved) {
           // Records written before ownership metadata are treated as user data.
@@ -168,6 +192,8 @@ export default function StructuredLab({
             ownRaw();
             setHistory(createDatasetHistory(source));
             setText(exportDataset(source));
+            if ("kind" in saved || saved.custom !== false)
+              rememberOwnData(source);
           }
         }
       })
@@ -188,12 +214,15 @@ export default function StructuredLab({
     if (!restored) return;
     sessionHistory = history;
     sessionOwned = rawOwned.current;
+    sessionAlgorithm = algorithm;
+    writePreference("structured-algorithm", algorithm);
     writePreference("structured-owned", rawOwned.current);
     const timer = setTimeout(() => {
       void writeDatasetState("structured-v1", {
         version: 2,
         data: history.present,
         owned: rawOwned.current,
+        custom: ownDataShown(),
       }).catch(() =>
         setStorageError(
           "원본 데이터 저장에 실패했습니다. JSON으로 내보내 주세요.",
@@ -277,7 +306,7 @@ export default function StructuredLab({
     if (requestedAlgorithm && requestedAlgorithm !== algorithm) {
       initializeRaw(requestedAlgorithm);
       setAlgorithm(requestedAlgorithm);
-      setParams(restoreParams(requestedAlgorithm));
+      setParams(recommendedParams(requestedAlgorithm));
     }
     if (initialData && dataRequest.current !== initialData) {
       ownRaw();
@@ -305,7 +334,13 @@ export default function StructuredLab({
     params,
     data.kind === "graph" ? data.edges.length : undefined,
   );
-  const apply = (value: Dataset) => {
+  const apply = (
+    value: Dataset,
+    {
+      own = false,
+      target = algorithm,
+    }: { own?: boolean; target?: Algorithm } = {},
+  ) => {
     validateDataset(value);
     const compatible = structuredAlgorithms.filter((a) =>
       supportsDataset(a, value.kind),
@@ -319,8 +354,10 @@ export default function StructuredLab({
         "현재 실행은 무방향 그래프만 지원합니다. 방향성은 자동으로 제거하지 않습니다.",
       );
     ownRaw();
-    if (!supportsDataset(algorithm, value.kind)) {
-      onAlgorithmChange?.(compatible[0]);
+    if (own) rememberOwnData(value);
+    else showOwnData(false);
+    if (!supportsDataset(target, value.kind)) {
+      onAlgorithmChange?.(compatible[0], true);
       setAlgorithm(compatible[0]);
       setParams({
         ...algorithmDefaults(compatible[0]),
@@ -333,7 +370,9 @@ export default function StructuredLab({
     setError("");
   };
   function initializeRaw(a: Algorithm) {
-    if (rawOwned.current || legacyLayout) return;
+    if (legacyLayout) return;
+    rawOwned.current = false;
+    sessionOwned = false;
     const next = generateForRecommendation(a);
     setHistory((h) => commitDatasetHistory(h, next));
     setText(exportDataset(next));
@@ -341,19 +380,20 @@ export default function StructuredLab({
   }
   const choose = (a: Algorithm) => {
     playOnArrival();
-    initializeRaw(a);
+    if (a === algorithm) return;
     onAlgorithmChange?.(a);
+    initializeRaw(a);
     setAlgorithm(a);
-    setParams({
-      ...algorithmDefaults(a),
-      ...(a === "Spectral Clustering" ? { k: 2 } : {}),
-    });
+    setParams(recommendedParams(a));
   };
   const restore = (reverse: boolean) => {
     ownRaw();
     const next = reverse
       ? undoDatasetHistory(history)
       : redoDatasetHistory(history);
+    showOwnData(
+      !!ownData() && exportDataset(ownData()!) === exportDataset(next.present),
+    );
     setHistory(next);
     setText(exportDataset(next.present));
     setError("");
@@ -362,7 +402,7 @@ export default function StructuredLab({
         supportsDataset(a, next.present.kind),
       );
       if (a) {
-        onAlgorithmChange?.(a);
+        onAlgorithmChange?.(a, true);
         setAlgorithm(a);
         setParams(algorithmDefaults(a));
       }
@@ -413,7 +453,7 @@ export default function StructuredLab({
         algorithm={algorithm}
         onAlgorithmChange={(a) => {
           if (structuredAlgorithms.some((id) => id === a)) choose(a);
-          else onAlgorithmChange?.(a, data);
+          else onAlgorithmChange?.(a);
         }}
         data={
           <>
@@ -482,6 +522,11 @@ export default function StructuredLab({
                   ))}
                 </div>
               )}
+              <OwnDataButton
+                algorithm={algorithm}
+                shown={ownShown}
+                onUse={onOwnData}
+              />
               <Recommendations
                 key={algorithm}
                 algorithm={algorithm}
@@ -569,24 +614,30 @@ export default function StructuredLab({
                 </button>
                 <button
                   onClick={() => {
-                    apply(makeExperimentPreset("bernoulli", 24, 3, 42));
                     choose("Bernoulli Mixture");
+                    apply(makeExperimentPreset("bernoulli", 24, 3, 42), {
+                      target: "Bernoulli Mixture",
+                    });
                   }}
                 >
                   이진 응답 예제
                 </button>
                 <button
                   onClick={() => {
-                    apply(makeExperimentPreset("poisson", 24, 3, 42));
                     choose("Poisson Mixture");
+                    apply(makeExperimentPreset("poisson", 24, 3, 42), {
+                      target: "Poisson Mixture",
+                    });
                   }}
                 >
                   포아송 카운트 예제
                 </button>
                 <button
                   onClick={() => {
-                    apply(makeExperimentPreset("multinomial", 24, 3, 42));
                     choose("Multinomial Mixture");
+                    apply(makeExperimentPreset("multinomial", 24, 3, 42), {
+                      target: "Multinomial Mixture",
+                    });
                   }}
                 >
                   다항 카운트 예제
@@ -730,7 +781,7 @@ export default function StructuredLab({
                 className="primary"
                 onClick={() => {
                   try {
-                    apply(importDataset(text));
+                    apply(importDataset(text), { own: true });
                   } catch (e) {
                     setError(e instanceof Error ? e.message : String(e));
                   }
@@ -753,7 +804,7 @@ export default function StructuredLab({
                           "파일 파싱의 추정 메모리 예산을 초과합니다.",
                         );
                       const value = importDataset(await file.text());
-                      apply(value);
+                      apply(value, { own: true });
                     } catch (ex) {
                       setError(ex instanceof Error ? ex.message : String(ex));
                     }
@@ -861,7 +912,7 @@ export default function StructuredLab({
               onSelect={choose}
               onExperiment={(a, _preset, event, nextParams, input) => {
                 choose(a);
-                if (input) apply(input);
+                if (input) apply(input, { target: a });
                 if (nextParams) setParams(nextParams);
                 soughtGuideEvent.current = false;
                 setRequestedEvent(event);

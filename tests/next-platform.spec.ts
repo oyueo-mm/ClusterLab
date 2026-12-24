@@ -174,8 +174,6 @@ test("six numeric engines run real split, penalty and subspace operations with r
   test.setTimeout(180000);
   await page.goto("#lab");
   const lab = page.locator(".lab-page");
-  await openData(lab);
-  await lab.getByLabel("실험 프리셋", { exact: true }).selectOption("tiny");
   const cases = [
     ["X-Means", "test", "자동 군집 수 결정 · X-Means"],
     ["G-Means", "test", "자동 군집 수 결정 · G-Means"],
@@ -185,7 +183,11 @@ test("six numeric engines run real split, penalty and subspace operations with r
     ["PROCLUS", "dimension", "PROCLUS 실제 선택 차원"],
   ] as const;
   for (const [name, event, heading] of cases) {
-    const trace = await choose(page, lab, name, false, 12);
+    const before = await tracesSoFar(page);
+    await page.goto(`#/lab/${encodeURIComponent(name)}?input=points`);
+    await openData(lab);
+    await lab.getByLabel("실험 프리셋", { exact: true }).selectOption("tiny");
+    const trace = await afterRun(page, before, name, 12);
     await inspectTrace(lab, trace, event, heading, 12);
     const analysis = stateAt(trace, trace.steps.length).analysis!;
     if (analysis.kind === "model-selection") {

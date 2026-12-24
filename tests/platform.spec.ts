@@ -45,7 +45,6 @@ test("ten new engines expose real events, dedicated analysis and reversible prod
   test.setTimeout(120000);
   await page.goto("#lab");
   await openData(page);
-  await page.getByLabel("실험 프리셋", { exact: true }).selectOption("tiny");
   const search = page.getByLabel("실험실 알고리즘 검색", { exact: true });
   await page.getByLabel("알고리즘 선택", { exact: true }).click();
   await search.fill("스펙트럴");
@@ -72,9 +71,17 @@ test("ten new engines expose real events, dedicated analysis and reversible prod
   ];
   for (const [name, event, title] of cases) {
     await chooseAlgorithm(page, name);
+    // Each algorithm arrives with its own data; this check wants the same twelve points.
+    await openData(page);
+    await page.getByLabel("실험 프리셋", { exact: true }).selectOption("tiny");
     await expect
-      .poll(() => page.evaluate(() => window.platformTraces.at(-1)?.algorithm))
-      .toBe(name);
+      .poll(() =>
+        page.evaluate(() => {
+          const last = window.platformTraces.at(-1);
+          return `${last?.algorithm} ${last?.initial.labels.length}`;
+        }),
+      )
+      .toBe(`${name} 12`);
     await ready(page);
     const trace = await page.evaluate(() => window.platformTraces.at(-1)!);
     expect(trace.steps.some((s) => s.kind === event)).toBe(true);

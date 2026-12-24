@@ -127,6 +127,7 @@ test("100k import has no truncation and cancellation actually terminates its wor
     .click();
   await ready(page);
   await chooseAlgorithm(page, "GMM");
+  await page.getByRole("button", { name: "내 데이터로 보기" }).first().click();
   await expect(page.locator(".step-explanation")).toContainText(
     "전체 데이터 계산 중",
   );
