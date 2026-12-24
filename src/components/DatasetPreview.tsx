@@ -79,40 +79,44 @@ export function DatasetPreview({
       />
     ));
   } else if (data.kind === "categorical") {
-    const columns = data.values[0].length;
-    const sample = data.values.slice(0, 1000);
-    view = Array.from({ length: Math.min(6, columns) }, (_, j) => {
-      const frequencies = new Map<string, number>();
-      sample.forEach((row) =>
-        frequencies.set(row[j], (frequencies.get(row[j]) ?? 0) + 1),
-      );
-      const entries = [...frequencies.entries()];
-      const values =
-        entries.length <= 12
-          ? entries
-          : [
-              ...entries.slice(0, 11),
-              [
-                "나머지",
-                entries.slice(11).reduce((sum, [, count]) => sum + count, 0),
-              ] as [string, number],
-            ];
-      let y = 140;
-      return values.map(([token, count], k) => {
-        const h = (125 * count) / sample.length;
-        y -= h;
-        return (
+    // One line per record; its place follows its cluster, its shades are the values.
+    const rows = data.values.slice(0, 120),
+      columns = Math.min(12, rows[0].length);
+    const shades = Array.from({ length: columns }, (_, j) => [
+      ...new Set(rows.map((row) => row[j])),
+    ]);
+    const rank = (i: number) => {
+      const label = labels?.[i] ?? -1;
+      return label < 0 ? Infinity : label;
+    };
+    const place: number[] = [];
+    rows
+      .map((_, i) => i)
+      .sort((a, b) => (rank(a) === rank(b) ? a - b : rank(a) - rank(b)))
+      .forEach((row, at) => (place[row] = at));
+    const height = 124 / rows.length;
+    view = rows.map((row, i) => (
+      <g
+        key={i}
+        className="record"
+        fill={color(i)}
+        style={{ transform: `translateY(${16 + place[i] * height}px)` }}
+      >
+        {row.slice(0, columns).map((value, j) => (
           <rect
-            key={`${j}-${token}`}
-            x={15 + (j * 270) / Math.min(6, columns)}
-            y={y}
-            width={220 / Math.min(6, columns)}
-            height={h - 1}
-            fill={palette[k % palette.length]}
-          />
-        );
-      });
-    });
+            key={j}
+            x={10 + (j * 280) / columns}
+            width={280 / columns - 1}
+            height={Math.max(0.6, height - 0.35)}
+            opacity={
+              1 - (0.75 * shades[j].indexOf(value)) / shades[j].length
+            }
+          >
+            <title>{`${i + 1}행 · ${value}`}</title>
+          </rect>
+        ))}
+      </g>
+    ));
   } else if (data.kind === "stream") {
     const rows = data.samples,
       start = rows[0].time,
@@ -168,7 +172,7 @@ export function DatasetPreview({
     {
       numeric: "원본 첫 두 축의 2D 표시",
       mixed: "수치 특성의 첫 두 축",
-      categorical: "범주별 속성 분포",
+      categorical: "행마다 한 줄, 진하기는 범주 값",
       graph: "실제 노드·간선",
       matrix: "원본 행렬 히트맵",
       timeseries: "원본 시계열 파형",
@@ -225,7 +229,7 @@ export function DatasetPreview({
           : data.kind === "timeseries"
             ? ` · 표시 ${Math.min(16, data.series.length)}개 파형`
             : data.kind === "categorical"
-              ? ` · 표시 표본 ${Math.min(1000, data.values.length)}행`
+              ? ` · ${Math.min(120, data.values.length)}행`
               : ""}
       </figcaption>
     </figure>

@@ -220,6 +220,7 @@ export const densitySpecs: MoreSpecs<"density"> = {
       references: ["https://doi.org/10.1007/11731139_16"],
     },
     recommend: {
+      previewCount: 120,
       primary: "density",
       extra: "moons",
       limit: "bridge",
@@ -339,6 +340,7 @@ export const densitySpecs: MoreSpecs<"density"> = {
       references: ["https://doi.org/10.1109/CIT.2008.4594646"],
     },
     recommend: {
+      previewCount: 120,
       primary: "moons",
       extra: "sparse",
       limit: "density",
@@ -414,6 +416,7 @@ export const densitySpecs: MoreSpecs<"density"> = {
       references: ["https://doi.org/10.1016/j.datak.2006.01.013"],
     },
     recommend: {
+      previewCount: 120,
       primary: "density-crossing",
       extra: "density-warming",
       limit: "density-gradual",

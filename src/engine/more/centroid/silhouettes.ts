@@ -163,7 +163,7 @@ const search =
         (a, b) => labels[a] - labels[b] || each[b] - each[a] || a - b,
       );
       return {
-        title: "점별 실루엣, 군집 순서 (0 아래는 빈칸)",
+        title: "점별 실루엣, 군집 순서",
         values: order.map((i) => each[i]),
         labels: order.map((i) => labels[i]),
         threshold: Math.max(0, average(each)),

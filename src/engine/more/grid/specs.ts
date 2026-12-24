@@ -300,6 +300,7 @@ export const gridSpecs = {
     },
     workingBytes: (n) => n * n * 8,
     recommend: {
+      previewCount: 150,
       primary: "grid-subspace",
       extra: "grid-rods",
       limit: "grid-buried",
@@ -374,7 +375,7 @@ export const gridSpecs = {
     },
     workingBytes: (n) => n * n * 8,
     recommend: {
-      previewParams: { epsilon: 0.35, minPts: 6 },
+      previewCount: 200,
       primary: "grid-rods-noisy",
       extra: "grid-subspace",
       limit: "grid-oriented",
@@ -509,6 +510,7 @@ export const gridSpecs = {
       ],
     },
     recommend: {
+      previewCount: 200,
       primary: "grid-subspace",
       extra: "grid-rods",
       limit: "grid-buried",

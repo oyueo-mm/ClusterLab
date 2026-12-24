@@ -129,7 +129,11 @@ export function drawOverlay(
       const assigned = c.label !== undefined && c.label >= 0;
       ctx.fillStyle = assigned
         ? tint(color(c.label!), 0.42)
-        : blend(field.ground, "#14171f", 0.3 * Math.min(1, c.weight ?? 0));
+        : // Untouched cells stay clear, so the clusters under a grid keep showing.
+          "#14171f" +
+          Math.round(77 * Math.min(1, Math.max(0, c.weight ?? 0)))
+            .toString(16)
+            .padStart(2, "0");
       ctx.fillRect(x, y, x2 - x, y2 - y);
       ctx.strokeStyle = assigned ? color(c.label!) + "88" : "#c3cad7";
       ctx.lineWidth = 0.7;
@@ -145,7 +149,9 @@ export function drawOverlay(
       });
       ctx.strokeStyle =
         c.label !== undefined && c.label >= 0 ? color(c.label) : field.signal;
-      ctx.lineWidth = thickness;
+      // Many plain lines are scaffolding (a grid, rays); a few are the result.
+      const scaffold = (a.curves?.length ?? 0) > 12 && !(c.label! >= 0);
+      ctx.lineWidth = scaffold ? thickness / 2 : thickness;
       ctx.setLineDash(c.dashed ? [5, 4] : []);
       ctx.stroke();
     }
