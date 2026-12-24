@@ -27,7 +27,7 @@ import {
   type Point,
 } from "./engine/types";
 import { stateAt } from "./engine/trace";
-import { useExperiment } from "./animation/useExperiment";
+import { playOnArrival, useExperiment } from "./animation/useExperiment";
 import { palette, field } from "./animation/renderer";
 import { legacyDataset, type Dataset } from "./engine/dataset";
 import {
@@ -52,6 +52,7 @@ const StructuredLab = lazy(() => import("./components/StructuredLab"));
 const CompareWorkbench = lazy(() => import("./compare/CompareWorkbench"));
 import { Canvas } from "./components/Canvas";
 import { Playback } from "./components/Playback";
+import { PhaseRail } from "./components/PhaseRail";
 import { Settings } from "./components/Settings";
 import { Analysis } from "./components/Analysis";
 import { Home } from "./pages/Home";
@@ -141,6 +142,7 @@ export default function App() {
     writePreference("panel-tab", labTab);
   }, [labTab]);
   const [dataEditing, setDataEditing] = useState(false);
+  const [drawing, setDrawing] = useState(false);
   const [focused, setFocused] = useState(false);
   const isLab = page === "lab" || page === "structured";
   useEffect(() => {
@@ -244,6 +246,8 @@ export default function App() {
   const file = useRef<HTMLInputElement>(null),
     lab = useExperiment(algorithm, points, params, {
       active: page === "lab" && editor.ready,
+      responsive: true,
+      live: drawing,
     }),
     stepIndex = Math.floor(lab.position),
     state = useMemo(
@@ -355,6 +359,16 @@ export default function App() {
         `${a}는 현재 수치 데이터를 지원하지 않습니다. 편집 데이터는 보존했습니다. 데이터셋 편집에서 호환되는 추천을 선택하세요.`,
       );
     }
+    playOnArrival();
+    writePreference(
+      "recent-algorithms",
+      [
+        a,
+        ...readPreference<string[]>("recent-algorithms", []).filter(
+          (id) => id !== a,
+        ),
+      ].slice(0, 5),
+    );
     const initialRecommendation = initializePoints(a);
     algorithmRef.current = a;
     setAlgorithm(a);
@@ -382,6 +396,19 @@ export default function App() {
       initialization: a === "PAM" ? "build" : "kmeans++",
     }));
   };
+  useEffect(() => {
+    if (!drawing) return;
+    const stop = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDrawing(false);
+    };
+    window.addEventListener("keydown", stop);
+    return () => window.removeEventListener("keydown", stop);
+  }, [drawing]);
+  useEffect(() => {
+    if (page !== "lab") setDrawing(false);
+  }, [page]);
+  /** Too few dots to cluster yet is a starting point here, not a mistake. */
+  const sketching = drawing && !!lab.error && points.length < 12;
   const activeStep =
       lab.trace?.steps[
         Math.min(
@@ -646,7 +673,10 @@ export default function App() {
           )}
           {page === "home" && (
             <Home
-              navigate={go}
+              navigate={(next) => {
+                if (next === "lab") playOnArrival();
+                go(next);
+              }}
               onChoose={(selection) => {
                 ownPoints();
                 changeAlgorithm(selection.algorithm);
@@ -887,7 +917,7 @@ export default function App() {
             >
               <section className="stage">
                 {" "}
-                {lab.error && (
+                {lab.error && !sketching && (
                   <div className="error" role="alert">
                     {lab.error}
                   </div>
@@ -896,15 +926,25 @@ export default function App() {
                   active={page === "lab"}
                   algorithm={algorithm}
                   points={points}
-                  trace={lab.traceIsCurrent ? lab.trace : null}
+                  trace={lab.drawn}
                   position={lab.position}
                   clock={lab.clock}
-                  edit={dataEditing}
-                  tool={tool}
+                  edit={dataEditing || drawing}
+                  tool={drawing ? "add" : tool}
+                  hold={lab.holding}
+                  drawing={drawing}
+                  onDraw={(on) => {
+                    setDrawing(on);
+                    // Show the answer, so every new dot changes something visible.
+                    if (on && lab.trace) {
+                      lab.setPlaying(false);
+                      lab.seek(lab.trace.steps.length);
+                    }
+                  }}
                   selected={selection}
                   onSelect={setSelection}
                   onChange={setPoints}
-                  label={label}
+                  label={drawing && algorithm !== "LVQ" ? undefined : label}
                 />
                 <div className="stage-bar">
                   <div className="canvas-legend">
@@ -938,6 +978,7 @@ export default function App() {
                           </span>
                         )}
                   </div>
+                  {!finished && <PhaseRail lab={lab} />}
                   {finished && (
                     <RunResult
                       algorithm={algorithm}
@@ -959,17 +1000,19 @@ export default function App() {
                   )}
                 </div>
                 <div className="playback-dock">
-                  <Playback lab={lab} shortcuts />
+                  <Playback lab={lab} shortcuts quiet={sketching} />
                 </div>
                 <StepCaption
                   playing={lab.playing}
                   kind={activeStep?.kind}
                   text={
-                    lab.busy
+                    lab.busy && !drawing
                       ? lab.progress
-                      : lab.error ||
-                        activeStep?.description ||
-                        "재생을 눌러 시작하세요."
+                      : drawing
+                        ? "캔버스를 누르거나 끌어서 점을 찍어 보세요."
+                        : lab.error ||
+                          activeStep?.description ||
+                          "재생을 눌러 시작하세요."
                   }
                 />
               </section>
@@ -1127,21 +1170,21 @@ export default function App() {
             <div className="compare-page">
               <header className="page-intro">
                 <h1>비교</h1>
+                <div className="segmented">
+                  <button
+                    aria-pressed={modernCompare}
+                    onClick={() => setModernCompare(true)}
+                  >
+                    추천 조합으로 비교
+                  </button>
+                  <button
+                    aria-pressed={!modernCompare}
+                    onClick={() => setModernCompare(false)}
+                  >
+                    내 2D 데이터로 비교
+                  </button>
+                </div>
               </header>
-              <div className="segmented">
-                <button
-                  aria-pressed={modernCompare}
-                  onClick={() => setModernCompare(true)}
-                >
-                  추천 조합으로 비교
-                </button>
-                <button
-                  aria-pressed={!modernCompare}
-                  onClick={() => setModernCompare(false)}
-                >
-                  내 2D 데이터로 비교
-                </button>
-              </div>
               {modernCompare ? (
                 <Suspense
                   fallback={<p role="status">비교 화면을 불러오는 중입니다.</p>}

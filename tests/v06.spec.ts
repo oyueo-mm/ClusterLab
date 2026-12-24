@@ -1,3 +1,4 @@
+import { ready } from "./workspace-helpers";
 import { test, expect, type Page } from "@playwright/test";
 import type { Point } from "../src/engine/types";
 
@@ -472,7 +473,7 @@ test.describe("v0.6 desktop editing", () => {
     await count(page, 3);
     await page.goto("#lab");
     await expect(page.locator(".lab-page")).toBeVisible();
-    await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+    await ready(page);
     await page.keyboard.press("Control+z");
     expect(
       await page.locator("html").getAttribute("data-shortcut-prevented"),

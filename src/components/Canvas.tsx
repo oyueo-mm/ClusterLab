@@ -1,6 +1,6 @@
-import { Scan } from "lucide-react";
+import { Eraser, LocateFixed, Pencil } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Algorithm, Point, Trace } from "../engine/types";
+import type { Algorithm, Edge, Point, Trace } from "../engine/types";
 import { emptyState } from "../engine/types";
 import { stateAt } from "../engine/trace";
 import { draw, unproject, type View } from "../animation/renderer";
@@ -59,11 +59,18 @@ interface Props {
   nativeAxes?: [number, number];
   constraintLines?: "original" | "violated" | "none";
   algorithm: Algorithm;
+  /** Links of a graph dataset. */
+  network?: Edge[];
   points: Point[];
   trace: Trace | null;
   position: number;
   clock?: { current: number };
   minimal?: boolean;
+  /** Keep the last labels of points that are still there while recomputing. */
+  hold?: boolean;
+  /** The point-drawing switch, when this canvas offers one. */
+  onDraw?: (drawing: boolean) => void;
+  drawing?: boolean;
   active?: boolean;
   edit?: boolean;
   tool?: string;
@@ -148,6 +155,7 @@ export function Canvas(props: Props) {
       to: ReturnType<typeof emptyState>;
     } | null = null;
     const flow = new LabelFlow();
+    let shown: { points: Point[]; labels: number[] } | null = null;
     let identity: ReturnType<typeof traceIdentity> = null;
     let identified: Trace | null = null;
     let fitted: { points: Point[]; w: number; h: number } | null = null;
@@ -171,7 +179,9 @@ export function Canvas(props: Props) {
       const p = latest.current,
         points = preview.current ?? p.points,
         position = p.clock?.current ?? p.position,
-        index = Math.floor(position);
+        index = Math.floor(position),
+        // While a stroke or drag is unfinished, the trace describes older points.
+        trace = preview.current ? null : p.trace;
       // Apply size changes once per animation frame, including display DPR changes.
       const pixelWidth = Math.round(w * devicePixelRatio),
         pixelHeight = Math.round(h * devicePixelRatio);
@@ -181,23 +191,27 @@ export function Canvas(props: Props) {
       }
       if (
         !cache ||
-        cache.trace !== p.trace ||
-        (!p.trace && cache.points !== points) ||
+        cache.trace !== trace ||
+        (!trace && cache.points !== points) ||
         cache.index !== index ||
         cache.from.labels.length !== points.length
       ) {
-        const from = p.trace
-            ? stateAt(p.trace, index)
+        const held =
+          !trace && (p.hold || preview.current) && shown
+            ? new Map(shown.points.map((v, i) => [v, shown!.labels[i]]))
+            : undefined;
+        const from = trace
+            ? stateAt(trace, index)
             : {
                 ...emptyState(points.length),
-                labels: points.map((v) => v.label ?? -2),
+                labels: points.map((v) => held?.get(v) ?? v.label ?? -2),
               },
-          to = p.trace ? stateAt(p.trace, index + 1) : from;
-        cache = { trace: p.trace, points, index, from, to };
+          to = trace ? stateAt(trace, index + 1) : from;
+        cache = { trace, points, index, from, to };
       }
-      if (identified !== p.trace) {
-        identified = p.trace;
-        identity = p.trace ? traceIdentity(p.trace) : null;
+      if (identified !== trace) {
+        identified = trace;
+        identity = trace ? traceIdentity(trace) : null;
       }
       const target = position > index ? index + 1 : index;
       flow.update(
@@ -205,6 +219,8 @@ export function Canvas(props: Props) {
         now,
         reducedMotion.matches,
       );
+      if (trace && points === p.points)
+        shown = { points, labels: cache.to.labels };
       if (touched.current) fitted = null;
       if (
         (p.minimal || (!p.edit && !touched.current)) &&
@@ -242,6 +258,7 @@ export function Canvas(props: Props) {
           nativeAxes: p.nativeAxes,
           constraintLines: p.constraintLines,
           flow,
+          network: p.network,
         },
       );
       frame = requestAnimationFrame(tick);
@@ -515,6 +532,26 @@ export function Canvas(props: Props) {
             onClose={() => setInspectedRow(null)}
           />
         )}
+      {props.onDraw && (
+        <div className="draw-tools">
+          <button
+            aria-pressed={!!props.drawing}
+            onClick={() => props.onDraw!(!props.drawing)}
+          >
+            <Pencil size={18} aria-hidden="true" />
+            {props.drawing ? "그만 찍기" : "점 찍기"}
+          </button>
+          {props.drawing && (
+            <button
+              disabled={!props.points.length}
+              onClick={() => props.onChange?.([])}
+            >
+              <Eraser size={18} aria-hidden="true" />
+              모두 지우기
+            </button>
+          )}
+        </div>
+      )}
       {!props.minimal && (
         <button
           className="view-reset"
@@ -526,7 +563,7 @@ export function Canvas(props: Props) {
           title="화면에 맞추기"
           aria-label="화면에 맞추기"
         >
-          <Scan size={20} aria-hidden="true" />
+          <LocateFixed size={20} aria-hidden="true" />
         </button>
       )}
     </div>

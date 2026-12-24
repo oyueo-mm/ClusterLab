@@ -4,6 +4,7 @@ import {
   openSettings,
   openAnalysis,
   closeData,
+  ready,
 } from "./workspace-helpers";
 import type { Algorithm, Params, Trace } from "../src/engine/types";
 import type { Dataset } from "../src/engine/dataset";
@@ -126,7 +127,7 @@ test("MPCKMeans real learned diagonal metrics, global maximum pairs, ND data and
   );
   await card.getByRole("link").click();
   const lab = page.locator(".structured-page");
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await expect(lab.locator(".workspace-settings")).toBeHidden();
   const data: Dataset = {
     kind: "constrained",
@@ -330,7 +331,7 @@ test("FPCM real ND row U and column T, reversible trace, editable data and stabl
   await card.getByRole("link").click();
   const lab = page.locator(".structured-page"),
     algorithm = "Fuzzy Possibilistic C-Means" as const;
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await expect(lab.locator(".workspace-settings")).toBeHidden();
   const data: Dataset = {
     kind: "numeric",
@@ -512,7 +513,7 @@ test("PCM actual ND typicalities, scale controls, reversible trace, projection a
   );
   await card.getByRole("link").click();
   const lab = page.locator(".structured-page");
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await expect(lab.locator(".workspace-settings")).toBeHidden();
   const source: Dataset = {
     kind: "numeric",
@@ -699,7 +700,7 @@ test("PCKMeans actual finite penalties, ND projection, editable relations, rewin
   );
   await card.getByRole("link").click();
   const lab = page.locator(".structured-page");
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await expect(lab.locator(".workspace-settings")).toBeHidden();
   await openData(lab);
   await lab

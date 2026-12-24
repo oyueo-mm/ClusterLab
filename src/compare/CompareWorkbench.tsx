@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { algorithms, type Algorithm, emptyState } from "../engine/types";
-import { supportsDataset, supportsLegacyPoints } from "../engine/registry";
+import {
+  algorithms,
+  clusterCount,
+  type Algorithm,
+  emptyState,
+} from "../engine/types";
+import {
+  registry,
+  supportsDataset,
+  supportsLegacyPoints,
+} from "../engine/registry";
 import { displayPoints, type Dataset } from "../engine/dataset";
 import { useExperiment } from "../animation/useExperiment";
 import { restoreParams } from "../lab/parameters";
@@ -138,6 +147,8 @@ function ComparePane({
   const state = lab.trace
     ? stateAt(lab.trace, Math.floor(lab.position))
     : emptyState(points.length);
+  const found = clusterCount(state),
+    left = state.labels.filter((label) => label === -1).length;
   return (
     <article className="compare-card">
       <div className="compare-heading">
@@ -161,6 +172,17 @@ function ComparePane({
             </option>
           ))}
         </select>
+        {lab.trace && found > 0 && (
+          <span className="compare-found">
+            군집 <b>{found}</b>
+            {left > 0 && (
+              <>
+                {" "}
+                · {registry[algorithm].unassignedLabel} <b>{left}</b>
+              </>
+            )}
+          </span>
+        )}
       </div>
       {reason ? (
         <p role="alert">{reason}</p>

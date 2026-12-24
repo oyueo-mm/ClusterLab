@@ -1,3 +1,4 @@
+import { ready } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 import { writeFileSync } from "node:fs";
 test("home visual evidence and sustained animation frame timings", async ({
@@ -51,7 +52,7 @@ test("home visual evidence and sustained animation frame timings", async ({
     fullPage: true,
   });
   await page.getByRole("button", { name: "시뮬레이션 시작" }).click();
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await page.getByLabel("재생", { exact: true }).click();
   const timings = await page.evaluate(
     () =>

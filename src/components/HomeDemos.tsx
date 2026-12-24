@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from "react";
+import { memo, useEffect, useReducer, useRef, useState } from "react";
 import { Check, Pause, Play } from "lucide-react";
 import { Canvas } from "./Canvas";
 import {
@@ -8,7 +8,33 @@ import {
   type HomeSelection,
   type WorkerPort,
 } from "../animation/homeCycle";
-import { roundName, HOME_POINT_COUNT } from "../data/homeRounds";
+import {
+  roundData,
+  roundName,
+  HOME_POINT_COUNT,
+  type HomeRound,
+} from "../data/homeRounds";
+
+const Shape = memo(function Shape({ round }: { round: HomeRound }) {
+  const points = roundData(round),
+    xs = points.map((p) => p.x),
+    ys = points.map((p) => p.y),
+    left = Math.min(...xs),
+    top = Math.max(...ys),
+    scale = 36 / Math.max(Math.max(...xs) - left, top - Math.min(...ys), 1e-9);
+  return (
+    <svg viewBox="0 0 72 44" aria-hidden="true">
+      {points.map((p, i) => (
+        <circle
+          key={i}
+          cx={36 + (p.x - (left + Math.max(...xs)) / 2) * scale * 1.4}
+          cy={22 - (p.y - (top + Math.min(...ys)) / 2) * scale}
+          r="1.7"
+        />
+      ))}
+    </svg>
+  );
+});
 
 function Demo({
   cycle,
@@ -175,17 +201,23 @@ export function HomeDemos({
       data-phase={cycle.phase}
       data-count={HOME_POINT_COUNT}
     >
+      <div className="round-picker" role="group" aria-label="데이터 모양">
+        {cycle.rounds.map((round, i) => (
+          <button
+            key={round.preset}
+            aria-pressed={i === cycle.current.index}
+            onClick={() => cycle.jump(i)}
+          >
+            <Shape round={round} />
+            <span>{roundName(round)}</span>
+          </button>
+        ))}
+      </div>
       <div
         ref={content}
         className="round-content"
         style={{ opacity: cycle.opacity }}
       >
-        <div className="round-meta">
-          <span>{roundName(cycle.current.definition)}</span>
-          <span>
-            {cycle.current.index + 1} / {cycle.rounds.length}
-          </span>
-        </div>
         <div className="home-demo-grid">
           {cycle.current.cards.map((c, i) => (
             <Demo key={i} cycle={cycle} card={c} index={i} />

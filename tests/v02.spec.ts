@@ -1,3 +1,4 @@
+import { algorithms } from "../src/engine/types";
 import { chooseAlgorithm, openSettings } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 type Audit = {
@@ -43,7 +44,9 @@ test("four real home Workers share exactly the same source data and stop when no
   await expect(
     page.getByRole("heading", { name: "군집화 알고리즘 도감", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".hero-subtitle")).toHaveText(/알고리즘 57가지/);
+  await expect(page.locator(".hero-subtitle")).toHaveText(
+    new RegExp(`알고리즘 ${algorithms.length}가지`),
+  );
   await page.locator(".home-cycle").scrollIntoViewIfNeeded();
   await page.waitForFunction(
     () =>

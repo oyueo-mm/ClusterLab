@@ -27,10 +27,18 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
   const [reduced, setReduced] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const data = useMemo(() => previewInput(algorithm), [algorithm]);
+  // A hundred datasets are not worth building before anyone scrolls to them.
+  const [seen, setSeen] = useState(false);
+  const data = useMemo(
+    () => (seen ? previewInput(algorithm) : null),
+    [algorithm, seen],
+  );
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([e]) => setVisible(e.isIntersecting),
+      ([e]) => {
+        setVisible(e.isIntersecting);
+        if (e.isIntersecting) setSeen(true);
+      },
       { threshold: 0.05 },
     );
     observer.observe(ref.current!);
@@ -50,7 +58,7 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
     });
   }, [algorithm, visible, clip, error]);
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || !data) return;
     const draw = previewPainter(canvas.current!, data);
     // Merging methods renumber their groups; keep each region one colour throughout.
     const recorded = clip?.frames.map((f) => f.labels);
@@ -125,11 +133,11 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
         <i ref={bar} className="preview-progress" aria-hidden="true" />
         <figcaption>
           실제 연산 주요 상태 ·{" "}
-          {data.kind === "matrix"
+          {data?.kind === "matrix"
             ? "행렬 영역"
-            : data.kind === "timeseries"
+            : data?.kind === "timeseries"
               ? "파형·정렬"
-              : data.kind === "categorical"
+              : data?.kind === "categorical"
                 ? "원본 범주 행·속성"
                 : "원본 입력의 2D 표시"}
         </figcaption>

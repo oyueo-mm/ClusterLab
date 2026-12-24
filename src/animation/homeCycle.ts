@@ -209,6 +209,19 @@ export class HomeCycle {
     this.sync();
     this.notify();
   }
+  /** Show another data shape now instead of waiting for its turn. */
+  jump(index: number) {
+    if (this.disposed || !this.rounds[index]) return;
+    for (const r of [this.current, this.pending])
+      r?.cards.forEach((c) => this.stop(c));
+    this.pending = null;
+    this.current = this.create(index);
+    this.phase = "loading";
+    this.elapsed = 0;
+    this.opacity = 1;
+    this.sync();
+    this.notify();
+  }
   toggle(index: number) {
     const c = this.current.cards[index];
     if (this.phase !== "playing" || !c.trace || cardDone(c)) return;

@@ -3,11 +3,34 @@ import type { Algorithm, Point, Params, Trace } from "../engine/types";
 import { advance } from "../engine/trace";
 import { tracePace } from "./pace";
 import type { Dataset } from "../engine/dataset";
+/** Set when someone picks an algorithm: they asked to see it run, so it does. */
+let arriving = false;
+export const playOnArrival = () => {
+  arriving = true;
+};
+/** Edited points keep most of their objects; a different dataset shares none. */
+const sameData = (before: Point[], after: Point[]) => {
+  if (before === after) return true;
+  const known = new Set(before);
+  return (
+    !after.length ||
+    after.filter((p) => known.has(p)).length * 2 >= before.length
+  );
+};
+type Follow = "result" | "replay" | null;
 export function useExperiment(
   algorithm: Algorithm,
   points: Point[],
   params: Params,
-  options: { active?: boolean; uiInterval?: number; dataset?: Dataset } = {},
+  options: {
+    active?: boolean;
+    uiInterval?: number;
+    dataset?: Dataset;
+    /** Start on arrival, and answer edits with the new result straight away. */
+    responsive?: boolean;
+    /** Points are being drawn: always show the result, never replay. */
+    live?: boolean;
+  } = {},
 ) {
   const active = options.active ?? true,
     uiInterval = options.uiInterval ?? 0;
@@ -24,6 +47,12 @@ export function useExperiment(
   const worker = useRef<Worker | null>(null),
     positionRef = useRef(0);
   const serial = useRef(0);
+  const responsive = options.responsive ?? false;
+  const wasPlaying = useRef(false);
+  wasPlaying.current = playing;
+  const follow = useRef<Follow>(null);
+  const live = useRef(false);
+  live.current = options.live ?? false;
   const completed = useRef<{
     algorithm: Algorithm;
     points: Point[];
@@ -49,10 +78,30 @@ export function useExperiment(
       cache.input === input
     ) {
       setTrace(cache.trace);
+      if (responsive && arriving) {
+        arriving = false;
+        if (positionRef.current === 0) setPlaying(true);
+      }
       return;
     }
-    setTrace(null);
-    seek(0);
+    const tweaked =
+      responsive &&
+      cache?.algorithm === algorithm &&
+      cache.input === input &&
+      sameData(cache.points, points);
+    if (live.current) follow.current = "result";
+    else if (!tweaked) follow.current = null;
+    else if (positionRef.current > 0 && !follow.current)
+      follow.current = wasPlaying.current
+        ? "replay"
+        : positionRef.current >= cache.trace.steps.length
+          ? "result"
+          : null;
+    // Keep the last drawing while the same points are recomputed: no grey flash.
+    if (!(follow.current === "result" && cache?.points === points)) {
+      setTrace(null);
+      seek(0);
+    }
     setPlaying(false);
     setError("");
     setProgress("입력 검사 대기");
@@ -82,6 +131,14 @@ export function useExperiment(
           input,
         };
         setTrace(e.data.trace);
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (follow.current === "result") seek(e.data.trace.steps.length);
+        else if (follow.current === "replay") {
+          seek(0);
+          setPlaying(true);
+        } else if (responsive && arriving && !still) setPlaying(true);
+        follow.current = null;
+        if (responsive) arriving = false;
       }
       w.terminate();
     };
@@ -106,7 +163,7 @@ export function useExperiment(
       clearTimeout(timer);
       w.terminate();
     };
-  }, [algorithm, points, params, seek, active, attempt, input]);
+  }, [algorithm, points, params, seek, active, attempt, input, responsive]);
   const pace = useMemo(() => trace && tracePace(trace), [trace]);
   useEffect(() => {
     if (!playing || !trace || !active) return;
@@ -152,6 +209,17 @@ export function useExperiment(
   return {
     trace: traceIsCurrent ? trace : null,
     traceIsCurrent,
+    /** What to draw: the current trace, or the previous one while it is recomputed. */
+    drawn:
+      traceIsCurrent ||
+      (trace &&
+        completed.current?.algorithm === algorithm &&
+        completed.current.points === points &&
+        completed.current.input === input)
+        ? trace
+        : null,
+    /** Edited points keep their last colours until the new result is in. */
+    holding: busy && follow.current === "result",
     error,
     busy,
     progress,

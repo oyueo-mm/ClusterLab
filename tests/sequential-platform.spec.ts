@@ -1,4 +1,4 @@
-import { openSettings } from "./workspace-helpers";
+import { openSettings, ready } from "./workspace-helpers";
 import { chooseAlgorithm, openData, openAnalysis } from "./workspace-helpers";
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -120,7 +120,7 @@ async function runSource(
 }
 async function showFinal(box: Locator, trace: Trace) {
   expect(trace.steps.at(-1)?.kind).toBe("finish");
-  await expect(box.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(box);
   await box.getByLabel("마지막으로", { exact: true }).click();
   await expect(box.getByLabel("타임라인", { exact: true })).toHaveValue(
     String(trace.steps.length),

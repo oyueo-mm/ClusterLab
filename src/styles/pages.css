@@ -136,6 +136,13 @@
   font-size: 13px;
   color: var(--ink-3);
 }
+.compare-page > .page-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding-bottom: 0;
+}
 .segmented {
   display: inline-flex;
   max-width: 100%;
@@ -204,6 +211,19 @@
   padding-left: 8px;
   font-size: 20px;
   font-weight: 750;
+}
+.compare-found {
+  align-self: center;
+  flex: none;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.compare-found b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.compare-heading select {
+  min-width: 0;
 }
 .compare-heading button {
   padding: 8px 12px;
@@ -555,6 +575,12 @@
   }
   .compare-controls label {
     flex: 1 1 100%;
+  }
+  .compare-controls label:nth-of-type(2) {
+    flex: 1 1 0;
+  }
+  .compare-controls label:nth-of-type(3) {
+    flex: 0 0 84px;
   }
   .segmented {
     display: flex;

@@ -1,3 +1,4 @@
+import { ready } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 
 const mobileWidth = (width?: number) => (width ?? 1440) <= 800;
@@ -68,7 +69,7 @@ test("media keys drive playback; the end reports the result and keeps the same p
   await page.goto("#/lab/K-Means");
   const lab = page.locator(".lab-page"),
     timeline = lab.getByLabel("타임라인", { exact: true });
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
   await expect(timeline).toHaveValue("2");
@@ -90,7 +91,7 @@ test("media keys drive playback; the end reports the result and keeps the same p
     "PAM",
   );
   await expect(lab.locator(".point-count")).toHaveText(count!);
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled({
+  await ready(lab, {
     timeout: 20000,
   });
   await lab.getByLabel("마지막으로", { exact: true }).click();

@@ -1,3 +1,4 @@
+import { ready } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 import { homeRounds } from "../src/data/homeRounds";
 import { field, palette } from "../src/animation/renderer";
@@ -62,7 +63,7 @@ test("font failure uses fallbacks without clipping or disabling navigation", asy
   ).toBe(true);
   await page.getByRole("button", { name: "시뮬레이션 시작" }).click();
   await expect(page.getByLabel("알고리즘 선택")).toBeVisible();
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
 });
 test(
   "automatic cycle holds real final results, changes every preset/combination and wraps after exposing all 13",
@@ -109,8 +110,7 @@ test(
       expect(names).toEqual([...homeRounds[i].algorithms]);
       names.forEach((n) => seen.add(n));
       const preset = await page
-        .locator(".round-meta>span")
-        .first()
+        .locator(".round-picker [aria-pressed=true]")
         .textContent();
       expect(seenPresets.has(preset!)).toBe(false);
       seenPresets.add(preset!);

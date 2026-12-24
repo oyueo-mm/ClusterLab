@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openData, openSettings } from "./workspace-helpers";
+import { openData, openSettings, ready } from "./workspace-helpers";
 
 for (const algorithm of ["K-Means", "TTSAS"]) {
   test(`${algorithm} starts with settings closed and preserves user panel preferences and Trace`, async ({
@@ -37,7 +37,7 @@ for (const algorithm of ["K-Means", "TTSAS"]) {
       "false",
     );
     await expect(settings).toBeHidden();
-    await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+    await ready(lab);
     await lab.getByLabel("한 단계 앞으로", { exact: true }).click();
     const timeline = lab.getByLabel("타임라인", { exact: true }),
       position = await timeline.inputValue(),
@@ -118,7 +118,7 @@ test("resizing independent panels and focus preserve actual Trace, edits and pla
   await page.goto("#/lab/K-Means");
   const lab = page.locator(".lab-page"),
     canvas = lab.locator("canvas");
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await lab.getByLabel("한 단계 앞으로", { exact: true }).click();
   const position = await lab
     .getByLabel("타임라인", { exact: true })
@@ -211,23 +211,17 @@ test("search picker supports Korean, keyboard selection and long names", async (
   await expect(page.getByLabel("알고리즘 선택", { exact: true })).toHaveText(
     "Mini-Batch K-Means",
   );
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
 });
 
-test("one click anywhere on a catalog card opens its lab; planned candidates stay inert", async ({
-  page,
-}) => {
+test("one click anywhere on a catalog card opens its lab", async ({ page }) => {
   await page.goto("#/catalog?q=Mini-Batch%20K-Means");
   await page
     .locator(".catalog-grid article")
     .first()
     .click({ position: { x: 60, y: 60 } });
   await expect(page).toHaveURL(/lab\/Mini-Batch/);
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
-  await page.goto("#/catalog");
-  await page.getByText(/^준비 중인 알고리즘/).click();
-  await page.locator(".planned .candidate").first().click();
-  await expect(page).toHaveURL(/catalog/);
+  await ready(page);
 });
 
 test("mobile drawers keep playback exposed and Escape returns to canvas", async ({
@@ -243,7 +237,7 @@ test("mobile drawers keep playback exposed and Escape returns to canvas", async 
   const playback = (await lab.locator(".playback").boundingBox())!;
   expect(panel.y + panel.height).toBeLessThanOrEqual(playback.y + 1);
   expect(playback.y + playback.height).toBeLessThanOrEqual(640);
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await lab.getByLabel("한 단계 앞으로", { exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(lab.locator(".workspace-settings")).toBeHidden();

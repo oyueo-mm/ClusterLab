@@ -24,11 +24,13 @@ import {
   supportsDataset,
 } from "../engine/registry";
 import { estimateResources, DEFAULT_WORKING_BYTES } from "../engine/resources";
-import { useExperiment } from "../animation/useExperiment";
+import { playOnArrival, useExperiment } from "../animation/useExperiment";
 import { stateAt } from "../engine/trace";
 import { Canvas } from "./Canvas";
 import { DatasetPreview } from "./DatasetPreview";
+import { graphDrawing } from "../engine/graphLayout";
 import { Playback } from "./Playback";
+import { PhaseRail } from "./PhaseRail";
 import { clusterCount } from "../engine/types";
 import { StepCaption } from "./StepCaption";
 import { RunResult } from "./RunResult";
@@ -253,6 +255,7 @@ export default function StructuredLab({
   );
   const lab = useExperiment(algorithm, computePoints, params, {
     dataset: data,
+    responsive: true,
     active: restored && supportsDataset(algorithm, data.kind),
   });
   const soughtGuideEvent = useRef(false);
@@ -337,6 +340,7 @@ export default function StructuredLab({
     setAxes([0, 1]);
   }
   const choose = (a: Algorithm) => {
+    playOnArrival();
     initializeRaw(a);
     onAlgorithmChange?.(a);
     setAlgorithm(a);
@@ -914,7 +918,11 @@ export default function StructuredLab({
                   : undefined
               }
               points={points}
-              trace={lab.traceIsCurrent ? lab.trace : null}
+              network={
+                data.kind === "graph" ? graphDrawing(data).edges : undefined
+              }
+              hold={lab.holding}
+              trace={lab.drawn}
               position={lab.position}
               clock={lab.clock}
             />
@@ -931,6 +939,7 @@ export default function StructuredLab({
                     </span>
                   )}
             </div>
+            {!finished && <PhaseRail lab={lab} />}
             {finished && (
               <RunResult
                 algorithm={algorithm}

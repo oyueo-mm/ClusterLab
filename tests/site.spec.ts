@@ -1,4 +1,4 @@
-import { chooseAlgorithm, openData } from "./workspace-helpers";
+import { chooseAlgorithm, openData, ready } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 test("home demo, navigation, playback pause/resume/seek and mobile layout", async ({
   page,
@@ -12,7 +12,7 @@ test("home demo, navigation, playback pause/resume/seek and mobile layout", asyn
   await expect(page.locator(".home-demo")).toHaveCount(4);
   await page.getByRole("button", { name: "시뮬레이션 시작" }).click();
   await expect(page.locator(".lab-page canvas")).toBeVisible();
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await page.getByLabel("재생", { exact: true }).click();
   await page.waitForTimeout(700);
   await page.getByLabel("일시정지", { exact: true }).click();

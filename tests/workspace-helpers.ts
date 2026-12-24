@@ -53,3 +53,14 @@ export async function expectAlgorithm(scope: Scope, algorithm: string) {
     algorithm,
   );
 }
+/**
+ * Waits for the computed trace. A lab opened from inside the site starts by itself,
+ * so a test that inspects single steps first returns to the beginning.
+ */
+export async function ready(scope: Scope, options?: { timeout?: number }) {
+  const button = scope.getByLabel(/^(재생|일시정지)$/);
+  await expect(button).toBeEnabled(options);
+  if ((await button.getAttribute("aria-label")) === "일시정지")
+    await scope.getByLabel("처음으로", { exact: true }).click();
+  await expect(scope.getByLabel("재생", { exact: true })).toBeEnabled();
+}

@@ -5,7 +5,16 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { BookOpen, Database, Focus, Settings2, X } from "lucide-react";
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Database,
+  Focus,
+  Settings2,
+  X,
+} from "lucide-react";
+import { shelfOrder } from "../navigation/categories";
 import type { Algorithm } from "../engine/types";
 import { registry } from "../engine/registry";
 import { AlgorithmPicker } from "./AlgorithmPicker";
@@ -165,6 +174,9 @@ export function LabWorkspace({
     root.current?.querySelector<HTMLElement>(".guide-close")?.focus();
     return () => lastFocus.current?.focus();
   }, [guide]);
+  const place = shelfOrder.indexOf(algorithm),
+    previous = shelfOrder[(place + shelfOrder.length - 1) % shelfOrder.length],
+    following = shelfOrder[(place + 1) % shelfOrder.length];
   return (
     <div
       ref={root}
@@ -179,6 +191,22 @@ export function LabWorkspace({
       <div className="workspace-toolbar" inert={guide}>
         <AlgorithmPicker algorithm={algorithm} onChange={onAlgorithmChange} />
         <span className="workspace-name">{registry[algorithm].koreanName}</span>
+        <div className="workspace-pager">
+          <button
+            aria-label={`이전 알고리즘 ${previous}`}
+            title={previous}
+            onClick={() => onAlgorithmChange(previous)}
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <button
+            aria-label={`다음 알고리즘 ${following}`}
+            title={following}
+            onClick={() => onAlgorithmChange(following)}
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </div>
         <div className="workspace-tools">
           <button
             title="데이터셋 편집"

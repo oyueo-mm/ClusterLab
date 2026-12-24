@@ -1,4 +1,4 @@
-import { chooseAlgorithm } from "./workspace-helpers";
+import { chooseAlgorithm, ready } from "./workspace-helpers";
 import { openData, openAnalysis } from "./workspace-helpers";
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -105,7 +105,7 @@ async function choose(
   const before = await tracesSoFar(page);
   const selector = scope.getByLabel("알고리즘 선택", { exact: true });
   if ((await selector.textContent()) === algorithm) {
-    await expect(scope.getByLabel("재생", { exact: true })).toBeEnabled();
+    await ready(scope);
     return page.evaluate(
       (algorithm) =>
         window.nextTraces.filter((t) => t.algorithm === algorithm).at(-1)!,
@@ -132,7 +132,7 @@ async function inspectTrace(
     end.labels.every((label) => Number.isInteger(label) && label >= -1),
   ).toBe(true);
   expect(end.analysis).toBeDefined();
-  await expect(scope.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(scope);
   await scope.getByLabel("마지막으로", { exact: true }).click();
   await openAnalysis(scope);
   const panel = scope.locator("details.analysis-panel");

@@ -4,6 +4,7 @@ import { HomeDiscovery } from "../components/HomeDiscovery";
 import { ShapeFinder } from "../components/ShapeFinder";
 import type { HomeSelection } from "../animation/homeCycle";
 import type { Page } from "../router";
+import { algorithms } from "../engine/types";
 export function Home({
   navigate,
   onChoose,
@@ -20,7 +21,8 @@ export function Home({
           </h1>
           <div className="hero-lead">
             <p className="hero-subtitle">
-              알고리즘 57가지가 점을 나누는 과정을 시뮬레이션으로 봅니다.
+              알고리즘 {algorithms.length}가지가 점을 나누는 과정을
+              시뮬레이션으로 봅니다.
             </p>
             <div className="hero-actions">
               <button className="primary" onClick={() => navigate("catalog")}>

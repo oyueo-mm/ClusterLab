@@ -1,4 +1,4 @@
-import { openData, openSettings, closeData } from "./workspace-helpers";
+import { openData, openSettings, closeData, ready } from "./workspace-helpers";
 import { expect, test } from "@playwright/test";
 import type { Trace } from "../src/engine/types";
 import { stateAt } from "../src/engine/trace";
@@ -26,7 +26,7 @@ test("a fresh lab applies its tailored initial parameters and produces real defe
   await expect(lab.getByLabel("생성 상한 θ₂", { exact: true })).toHaveValue(
     "1",
   );
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   const trace = await page.evaluate(() =>
     (window as unknown as { freshTraces: Trace[] }).freshTraces.at(-1)!,
   );
@@ -42,7 +42,7 @@ test("keyboard panel tabs, integrated math guide and fullscreen remain usable", 
 }) => {
   await page.goto("#/lab/K-Means");
   const lab = page.locator(".lab-page");
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await openSettings(lab);
   const data = lab.getByRole("tab", { name: "설정", exact: true });
   await data.click();
@@ -83,7 +83,7 @@ test("modern point and original-data panels fit seven viewport widths without co
       const lab = page.locator(
         algorithm === "K-Means" ? ".lab-page" : ".structured-page",
       );
-      await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+      await ready(lab);
       if (width <= 800) {
         await openSettings(lab);
         await openData(lab);
@@ -120,7 +120,7 @@ test("unavailable persistent storage reports the failure while real computation 
   await expect(
     page.getByRole("status").filter({ hasText: /데이터 복원|자동 저장/ }),
   ).toBeVisible();
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await page.getByLabel("마지막으로", { exact: true }).click();
   expect(
     Number(await page.getByLabel("타임라인", { exact: true }).inputValue()),

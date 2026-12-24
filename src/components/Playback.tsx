@@ -8,7 +8,7 @@ import {
   RotateCcw,
   Repeat,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActivityStrip } from "./ActivityStrip";
 import { speedMultiplier } from "../engine/trace";
 import type { Experiment } from "../animation/useExperiment";
@@ -20,13 +20,26 @@ export function Playback({
   lab,
   compact = false,
   shortcuts = false,
+  quiet = false,
 }: {
   lab: Experiment;
   compact?: boolean;
   /** Space plays and the arrow keys step, as in any media player. */
   shortcuts?: boolean;
+  /** The input is still being made, so its error needs no retry button. */
+  quiet?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  // Most runs finish before a cancel button could be read; show it only for slow ones.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!lab.busy) return;
+    const timer = setTimeout(() => setSlow(true), 500);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [lab.busy]);
   const { trace, position, seek } = lab,
     max = trace?.steps.length ?? 0;
   const action = (v: number) => {
@@ -74,7 +87,7 @@ export function Playback({
           className="timeline"
           type="range"
           aria-label="타임라인"
-          title="막대 높이는 그 단계에서 소속이 바뀐 점의 수입니다"
+          title="색 띠는 그 순간 각 군집에 속한 점의 비율입니다"
           min="0"
           max={max || 1}
           step="0.01"
@@ -83,12 +96,12 @@ export function Playback({
         />
       </div>
       <div className="transport">
-        {lab.busy && (
+        {lab.busy && slow && (
           <button aria-label="계산 취소" onClick={lab.cancel}>
             계산 취소
           </button>
         )}
-        {!lab.busy && lab.error && (
+        {!lab.busy && lab.error && !quiet && (
           <button onClick={lab.retry}>다시 실행</button>
         )}
         <button

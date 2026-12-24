@@ -1,3 +1,4 @@
+import { graphDrawing } from "./graphLayout";
 import type { Point } from "./types";
 
 export interface DatasetMetadata {
@@ -157,13 +158,18 @@ export function displayPoints(
       y: 0.1 + (0.8 * (v[b] - lo[1])) / (hi[1] - lo[1] || 1),
     }));
   }
-  if (data.kind === "graph")
-    return data.nodes.map(
-      (node, i) =>
-        node.position ?? {
-          x: 0.5 + 0.35 * Math.cos((2 * Math.PI * i) / data.nodes.length),
-          y: 0.5 + 0.35 * Math.sin((2 * Math.PI * i) / data.nodes.length),
-        },
-    );
+  if (data.kind === "graph") {
+    if (data.nodes.some((node) => node.position)) {
+      const n = data.nodes.length;
+      return data.nodes.map(
+        (node, i) =>
+          node.position ?? {
+            x: 0.5 + 0.35 * Math.cos((2 * Math.PI * i) / n),
+            y: 0.5 + 0.35 * Math.sin((2 * Math.PI * i) / n),
+          },
+      );
+    }
+    return graphDrawing(data).points;
+  }
   throw new Error("이 데이터 유형의 표시 편집기는 아직 지원하지 않습니다.");
 }

@@ -1,4 +1,4 @@
-import { openData } from "./workspace-helpers";
+import { openData, ready } from "./workspace-helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { algorithms } from "../src/engine/types";
 import { recommendations } from "../src/data/recommendations";
@@ -85,7 +85,7 @@ async function metrics(page: Page) {
   );
 }
 
-test("all 57 real Worker clips survive catalog scrolling and filters, with bounded Workers", async ({
+test("all real Worker clips survive catalog scrolling and filters, with bounded Workers", async ({
   page,
 }, info) => {
   test.setTimeout(180000);
@@ -93,10 +93,9 @@ test("all 57 real Worker clips survive catalog scrolling and filters, with bound
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("#/catalog");
-  await expect(page.locator(".planned .candidate")).toHaveCount(75);
   const previews = page.locator(".catalog-grid .algorithm-preview");
-  await expect(previews).toHaveCount(57);
-  for (let i = 0; i < 57; i++) {
+  await expect(previews).toHaveCount(algorithms.length);
+  for (let i = 0; i < algorithms.length; i++) {
     await previews.nth(i).scrollIntoViewIfNeeded();
     await expect(previews.nth(i)).toHaveAttribute(
       "data-preview-status",
@@ -105,7 +104,7 @@ test("all 57 real Worker clips survive catalog scrolling and filters, with bound
     );
   }
   const complete = await metrics(page);
-  expect(complete.clips).toHaveLength(57);
+  expect(complete.clips).toHaveLength(algorithms.length);
   expect(complete.max).toBeLessThanOrEqual(2);
   expect(complete.active).toBe(0);
   expect(
@@ -131,7 +130,7 @@ test("all 57 real Worker clips survive catalog scrolling and filters, with bound
     "computed",
   );
   const cached = await metrics(page);
-  expect(cached.clips.length).toBe(57);
+  expect(cached.clips.length).toBe(algorithms.length);
   expect(errors).toEqual([]);
   await info.attach("worker-and-memory", {
     body: JSON.stringify({ ...cached, mainThreadUsedJSHeapSize: heap }),
@@ -267,7 +266,7 @@ test("recommendation sizes allow presets and custom counts, retain small sequent
   page,
 }) => {
   await page.goto("#/lab/K-Means");
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await expect(
     page.getByLabel("실험실 실행 취소", { exact: true }),
   ).toBeDisabled();
@@ -300,7 +299,7 @@ test("recommendation sizes allow presets and custom counts, retain small sequent
     .click();
   if (mobile)
     await page.getByLabel("데이터 패널 닫기", { exact: true }).click();
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await expect(page.locator(".point-count")).toHaveText("321 points");
   await openData(page);
   await page.getByLabel("실험실 실행 취소", { exact: true }).click();

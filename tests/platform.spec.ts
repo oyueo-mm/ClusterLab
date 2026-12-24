@@ -1,4 +1,9 @@
-import { chooseAlgorithm, openData, openAnalysis } from "./workspace-helpers";
+import {
+  chooseAlgorithm,
+  openData,
+  openAnalysis,
+  ready,
+} from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 import type { Trace } from "../src/engine/types";
 import { stateAt } from "../src/engine/trace";
@@ -70,7 +75,7 @@ test("ten new engines expose real events, dedicated analysis and reversible prod
     await expect
       .poll(() => page.evaluate(() => window.platformTraces.at(-1)?.algorithm))
       .toBe(name);
-    await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+    await ready(page);
     const trace = await page.evaluate(() => window.platformTraces.at(-1)!);
     expect(trace.steps.some((s) => s.kind === event)).toBe(true);
     const end = stateAt(trace, trace.steps.length);
@@ -99,7 +104,7 @@ test("ND raw computation survives projection changes; weighted graph ignores dis
   await page.goto("#structured");
   const workspace = page.locator(".structured-page");
   await openData(workspace);
-  await expect(workspace.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(workspace);
   await openData(workspace);
   await expect(workspace.locator(".structured-provenance")).toContainText(
     "원본 3차원",

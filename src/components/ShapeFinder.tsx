@@ -7,7 +7,7 @@ import { labHref } from "../router";
 import { AlgorithmPreview } from "./AlgorithmPreview";
 import { DatasetPreview } from "./DatasetPreview";
 
-/** One recommendation per shape: the choice among 57 becomes a choice among six. */
+/** One recommendation per shape: the whole encyclopedia becomes a choice among six. */
 const shapes: {
   shape: string;
   algorithm: Algorithm;

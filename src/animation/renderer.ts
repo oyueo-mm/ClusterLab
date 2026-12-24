@@ -1,7 +1,7 @@
 import { palette } from "./palette";
 import type { LabelFlow } from "./labelFlow";
 import { ease } from "../engine/trace";
-import type { Point, State, Algorithm, Center } from "../engine/types";
+import type { Point, State, Algorithm, Center, Edge } from "../engine/types";
 import { projectedCenters } from "../engine/ndMath";
 import { isMore } from "../engine/more/ids";
 import { moreSpecs } from "../engine/more/specs";
@@ -168,6 +168,8 @@ export interface DrawOptions {
   constraintLines?: "original" | "violated" | "none";
   /** Wall-clock easing of display labels; falls back to the step fraction. */
   flow?: LabelFlow;
+  /** Links of the source graph, shown until a step records its own. */
+  network?: Edge[];
 }
 export function draw(
   ctx: CanvasRenderingContext2D,
@@ -399,6 +401,25 @@ export function draw(
     ctx.arc(cx, cy, 10, 0, Math.PI * 2);
     ctx.strokeStyle = field.text;
     ctx.stroke();
+  }
+  if (options.network && !from.edges.length) {
+    const visible = Math.max(1, Math.floor((w * h) / 200)),
+      stride = Math.max(1, Math.ceil(options.network.length / visible));
+    ctx.strokeStyle = field.edge;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    for (let i = 0; i < options.network.length; i += stride) {
+      const a = points[options.network[i].a],
+        b = points[options.network[i].b];
+      if (!a || !b) continue;
+      const [x, y] = xy(a),
+        [bx, by] = xy(b);
+      ctx.moveTo(x, y);
+      ctx.lineTo(bx, by);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
   }
   const edgeKey = (a: number, b: number, source = from.centers) =>
     networkNeuron ? `${source[a]?.id ?? a}:${source[b]?.id ?? b}` : `${a}:${b}`;

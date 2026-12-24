@@ -3,6 +3,7 @@ import {
   openData,
   openSettings,
   openAnalysis,
+  ready,
 } from "./workspace-helpers";
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -137,7 +138,7 @@ async function inspected(
   for (const step of [...trace.steps].reverse())
     reversed = applyStep(reversed, step, true);
   expect(reversed).toEqual(trace.initial);
-  await expect(box.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(box);
   await box.getByLabel("마지막으로", { exact: true }).click();
   await openAnalysis(box);
   const panel = box.locator("details.analysis-panel");

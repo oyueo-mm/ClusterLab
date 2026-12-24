@@ -1,19 +1,16 @@
-import { chooseAlgorithm, openAnalysis } from "./workspace-helpers";
+import { chooseAlgorithm, openAnalysis, ready } from "./workspace-helpers";
 import { algorithms } from "../src/engine/types";
 import { registry } from "../src/engine/registry";
 import { test, expect } from "@playwright/test";
 
-test("catalog distinguishes all candidates from executable engines and filters without overflow", async ({
+test("catalog lists every engine and filters without overflow", async ({
   page,
 }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("#catalog");
-  await expect(page.locator(".catalog-grid article")).toHaveCount(57);
-  await expect(page.locator(".planned .candidate")).toHaveCount(75);
   await page.getByText("상세 필터", { exact: true }).click();
-  await page.getByLabel("도감 구현 상태").selectOption("실행 가능");
   await expect(page.locator(".catalog-grid article")).toHaveCount(
     algorithms.length,
   );
@@ -54,7 +51,7 @@ test("catalog distinguishes all candidates from executable engines and filters w
   await expect(page.getByLabel("알고리즘 선택", { exact: true })).toHaveText(
     "Fuzzy C-Means",
   );
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await page.getByLabel("마지막으로", { exact: true }).click();
   await openAnalysis(page);
   await expect(
@@ -69,7 +66,7 @@ test("new algorithms compute actual events in production workers and reversible 
   await page.goto("#lab");
   for (const name of ["Fuzzy C-Means", "Bisecting K-Means"]) {
     await chooseAlgorithm(page, name);
-    await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+    await ready(page);
     await page.getByLabel("마지막으로", { exact: true }).click();
     await expect(page.locator(".status")).toHaveText("완료");
     const last = +(await page
@@ -125,7 +122,7 @@ test("100k import has no truncation and cancellation actually terminates its wor
   await page
     .getByRole("button", { name: "시뮬레이션 시작", exact: true })
     .click();
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await chooseAlgorithm(page, "GMM");
   await expect(page.locator(".step-explanation")).toContainText(
     "전체 데이터 계산 중",

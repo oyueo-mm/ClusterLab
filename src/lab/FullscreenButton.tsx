@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Maximize, Minimize } from "lucide-react";
+import { Expand, Shrink } from "lucide-react";
 export function FullscreenButton() {
   const ref = useRef<HTMLButtonElement>(null);
   const [expanded, setExpanded] = useState(false);
@@ -53,7 +53,7 @@ export function FullscreenButton() {
         }
       }}
     >
-      {expanded ? <Minimize size={20} /> : <Maximize size={20} />}
+      {expanded ? <Shrink size={20} /> : <Expand size={20} />}
     </button>
   );
 }

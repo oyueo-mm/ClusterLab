@@ -1,4 +1,4 @@
-import { openData, expectAlgorithm } from "./workspace-helpers";
+import { openData, expectAlgorithm, ready } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 import { algorithms } from "../src/engine/types";
 import { structuredAlgorithms } from "../src/engine/registry";
@@ -24,8 +24,9 @@ test("home offers one finder and nine families, and catalog filters are shareabl
   );
   await expect(page.getByLabel("노이즈 지원", { exact: true })).toBeChecked();
   await page.getByRole("button", { name: "필터 초기화" }).click();
-  await expect(page.locator(".catalog-grid .algorithm-card")).toHaveCount(57);
-  await expect(page.locator(".planned .candidate")).toHaveCount(75);
+  await expect(page.locator(".catalog-grid .algorithm-card")).toHaveCount(
+    algorithms.length,
+  );
 });
 test("each engine opens by ID and runs its actual recommended original data", async ({
   page,
@@ -51,7 +52,7 @@ test("each engine opens by ID and runs its actual recommended original data", as
       .click();
     if ((page.viewportSize()?.width ?? 1440) < 801)
       await lab.getByLabel("데이터 패널 닫기", { exact: true }).click();
-    await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled({
+    await ready(lab, {
       timeout: 20000,
     });
     await lab.getByLabel("마지막으로", { exact: true }).click();

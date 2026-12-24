@@ -76,15 +76,23 @@ const original: Partial<Record<Algorithm, CategoryId>> = {
   SOM: "neural",
   LVQ: "neural",
 };
+const byName = new Map(
+  candidates.flatMap((c) => [
+    [c.name, c],
+    ...(c.engine ? ([[c.engine, c]] as const) : []),
+  ]),
+);
 export function categoryOf(name: string): CategoryId {
-  const candidate = candidates.find(
-    (c) => c.engine === name || c.name === name,
-  );
+  const candidate = byName.get(name);
   return (
     original[name as Algorithm] ??
     masterCategory[candidate?.family[0] ?? ""] ??
     "special"
   );
 }
+/** Every algorithm in shelf order, for turning the pages one by one. */
+export const shelfOrder: Algorithm[] = categories.flatMap((c) =>
+  algorithms.filter((a) => categoryOf(a) === c.id),
+);
 export const categoryCount = (id: CategoryId) =>
   algorithms.filter((a) => categoryOf(a) === id).length;

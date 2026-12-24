@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { Algorithm } from "../engine/types";
 import { registry } from "../engine/registry";
+import { readPreference } from "../lab/storage";
 import { searchAlgorithms } from "../data/search";
 import { categories, categoryOf } from "../navigation/categories";
 
@@ -23,9 +24,17 @@ export function CommandSearch({
   const [query, setQuery] = useState(""),
     [active, setActive] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [recent] = useState(() =>
+    readPreference<string[]>("recent-algorithms", []).filter(
+      (id): id is Algorithm => id in registry,
+    ),
+  );
   const found = useMemo(
-    () => (query.trim() ? searchAlgorithms(query) : starters),
-    [query],
+    () =>
+      query.trim()
+        ? searchAlgorithms(query)
+        : [...new Set([...recent, ...starters])],
+    [query, recent],
   );
   const shown = found.slice(0, 7);
   useEffect(() => {
@@ -87,7 +96,9 @@ export function CommandSearch({
             ? found.length
               ? `${found.length}개 찾음${found.length > shown.length ? ` · 가까운 ${shown.length}개 표시` : ""}`
               : "맞는 알고리즘이 없습니다. 약어나 한국어 이름으로 찾아보세요."
-            : "처음이라면 이 여섯 개부터"}
+            : recent.length
+              ? "최근에 본 알고리즘"
+              : "처음이라면 이 여섯 개부터"}
         </p>
         <ul id="command-results" role="listbox" aria-label="검색 결과">
           {shown.map((id, i) => (

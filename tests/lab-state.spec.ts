@@ -1,4 +1,4 @@
-import { openData } from "./workspace-helpers";
+import { openData, ready } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 test("legacy saved original data migrates without being replaced by a recommendation", async ({
@@ -71,7 +71,7 @@ test("user points restore from IndexedDB even when preference storage is blocked
       });
   });
   await page.goto("#/lab/K-Means");
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await page.locator('input[type="file"]').setInputFiles({
     name: "owned.csv",
     mimeType: "text/csv",
@@ -118,7 +118,7 @@ test("catalog entry selects the algorithm default until a user owns the point da
   await expect(page.getByLabel("실험 프리셋", { exact: true })).toHaveValue(
     "moons",
   );
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   await page.locator('input[type="file"]').setInputFiles({
     name: "owned.csv",
     mimeType: "text/csv",
@@ -138,9 +138,9 @@ test("untouched native defaults follow each algorithm while explicit source data
 }) => {
   await page.goto("#/lab/Spectral%20Clustering");
   const lab = page.locator(".structured-page");
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await page.goto("#/lab/Louvain");
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await expect
     .poll(
       async () =>
@@ -179,7 +179,7 @@ test("an alternate recommendation keeps its seed when regenerated", async ({
   await page.goto("#/lab/K-Means");
   const lab = page.locator(".lab-page"),
     narrow = (page.viewportSize()?.width ?? 1440) <= 800;
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   const open = async () => {
     if (narrow) await lab.getByLabel("설정 열기", { exact: true }).click();
     await openData(lab);
@@ -222,7 +222,7 @@ test("an alternate recommendation keeps its seed when regenerated", async ({
     )
     .toBe("blobs-alternate");
   await page.reload();
-  await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(lab);
   await openData(lab);
   await lab.getByLabel("데이터 재생성", { exact: true }).click();
   await open();
@@ -235,7 +235,7 @@ test("edited data, undo/redo and IndexedDB restoration survive algorithm navigat
   page,
 }) => {
   await page.goto("#/lab/K-Means");
-  await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
+  await ready(page);
   const original = await page.locator(".point-count").textContent();
   await page.locator('input[type="file"]').setInputFiles({
     name: "custom.csv",
