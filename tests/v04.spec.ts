@@ -146,131 +146,141 @@ test("all executable textbooks render math and real events, switch levels, navig
     "PAM",
   );
 });
-test("real Worker GMM renders initialization, E/M covariance motion and final ellipses in every home round", async ({
-  page,
-}, info) => {
-  test.skip(
-    info.project.name === "mobile",
-    "Full cycle requires all cards visible; minimal renderer and mobile guide are tested separately.",
-  );
-  test.setTimeout(260000);
-  const browserErrors: string[] = [];
-  page.on("pageerror", (error) => browserErrors.push(error.message));
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.addInitScript(() => {
-    // Force the lifecycle ordering that broke precomputed next-round GMM cards:
-    // rAF fires before the first measured ResizeObserver viewport is delivered.
-    const NativeResizeObserver = window.ResizeObserver;
-    window.ResizeObserver = class extends NativeResizeObserver {
-      constructor(callback: ResizeObserverCallback) {
-        super((entries, observer) =>
-          setTimeout(() => callback(entries, observer), 100),
-        );
-      }
-    };
-    window.v04Frames = {};
-    window.v04Traces = {};
-    const clear = CanvasRenderingContext2D.prototype.clearRect;
-    CanvasRenderingContext2D.prototype.clearRect = function (...args) {
-      window.v04Frames[this.canvas.getAttribute("aria-label") ?? ""] = [];
-      return clear.apply(this, args);
-    };
-    const ellipse = CanvasRenderingContext2D.prototype.ellipse;
-    CanvasRenderingContext2D.prototype.ellipse = function (...args) {
-      const m = this.getTransform();
-      window.v04Frames[this.canvas.getAttribute("aria-label") ?? ""]?.push({
-        rx: args[2],
-        ry: args[3],
-        transform: [m.a, m.b, m.c, m.d, m.e, m.f],
-      });
-      return ellipse.apply(this, args);
-    };
-    const post = Worker.prototype.postMessage;
-    Worker.prototype.postMessage = function (message: unknown) {
-      if ((message as { purpose?: string }).purpose === "thumbnail")
+test(
+  "real Worker GMM renders initialization, E/M covariance motion and final ellipses in every home round",
+  { tag: "@cycle" },
+  async ({ page }, info) => {
+    test.skip(
+      info.project.name === "mobile",
+      "Full cycle requires all cards visible; minimal renderer and mobile guide are tested separately.",
+    );
+    test.setTimeout(260000);
+    const browserErrors: string[] = [];
+    page.on("pageerror", (error) => browserErrors.push(error.message));
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.addInitScript(() => {
+      // Force the lifecycle ordering that broke precomputed next-round GMM cards:
+      // rAF fires before the first measured ResizeObserver viewport is delivered.
+      const NativeResizeObserver = window.ResizeObserver;
+      window.ResizeObserver = class extends NativeResizeObserver {
+        constructor(callback: ResizeObserverCallback) {
+          super((entries, observer) =>
+            setTimeout(() => callback(entries, observer), 100),
+          );
+        }
+      };
+      window.v04Frames = {};
+      window.v04Traces = {};
+      const clear = CanvasRenderingContext2D.prototype.clearRect;
+      CanvasRenderingContext2D.prototype.clearRect = function (...args) {
+        window.v04Frames[this.canvas.getAttribute("aria-label") ?? ""] = [];
+        return clear.apply(this, args);
+      };
+      const ellipse = CanvasRenderingContext2D.prototype.ellipse;
+      CanvasRenderingContext2D.prototype.ellipse = function (...args) {
+        const m = this.getTransform();
+        window.v04Frames[this.canvas.getAttribute("aria-label") ?? ""]?.push({
+          rx: args[2],
+          ry: args[3],
+          transform: [m.a, m.b, m.c, m.d, m.e, m.f],
+        });
+        return ellipse.apply(this, args);
+      };
+      const post = Worker.prototype.postMessage;
+      Worker.prototype.postMessage = function (message: unknown) {
+        if ((message as { purpose?: string }).purpose === "thumbnail")
+          return post.call(this, message);
+        this.addEventListener("message", (e) => {
+          if (e.data.trace)
+            window.v04Traces[e.data.trace.algorithm] = e.data.trace;
+        });
         return post.call(this, message);
-      this.addEventListener("message", (e) => {
-        if (e.data.trace)
-          window.v04Traces[e.data.trace.algorithm] = e.data.trace;
+      };
+    });
+    await page.goto("");
+    const evidence = [];
+    for (let i = 0; i < homeRounds.length; i++) {
+      await expect(page.locator(".home-cycle")).toHaveAttribute(
+        "data-round",
+        String(i),
+        { timeout: 30000 },
+      );
+      if (!homeRounds[i].algorithms.includes("GMM")) continue;
+      const card = page.locator('.home-demo[data-algorithm="GMM"]');
+      const samples: Record<string, Ellipse[]> = {};
+      for (const [name, event] of [
+        ["initial", "initialize"],
+        ["expectation", "expectation"],
+        ["maximization", "maximization"],
+      ]) {
+        await expect(card).toHaveAttribute("data-event", event, {
+          timeout: 15000,
+        });
+        await page.waitForTimeout(80);
+        await card
+          .getByRole("button", { name: "GMM 데모 일시정지", exact: true })
+          .click();
+        await page.waitForTimeout(40);
+        samples[name] = await page.evaluate(
+          () => window.v04Frames["GMM 데이터 및 실제 연산 시각화"],
+        );
+        expect(samples[name]).toHaveLength(6);
+        expect(
+          samples[name].every(
+            (e) =>
+              e.rx > 0 &&
+              e.ry > 0 &&
+              [e.rx, e.ry, ...e.transform].every(Number.isFinite),
+          ),
+        ).toBe(true);
+        await card.screenshot({
+          path: `test-results/gmm-${homeRounds[i].preset}-${name}.png`,
+        });
+        // The longer encyclopedia home can scroll; keep all four real demos visible.
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await card
+          .getByRole("button", { name: "GMM 데모 재생", exact: true })
+          .click();
+      }
+      expect(samples.maximization).not.toEqual(samples.initial);
+      await expect(card).toHaveAttribute("data-status", "complete", {
+        timeout: 18000,
       });
-      return post.call(this, message);
-    };
-  });
-  await page.goto("");
-  const evidence = [];
-  for (let i = 0; i < homeRounds.length; i++) {
+      await card.screenshot({
+        path: `test-results/gmm-${homeRounds[i].preset}-final.png`,
+      });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const final = await page.evaluate(() => ({
+        trace: window.v04Traces.GMM,
+        ellipses: window.v04Frames["GMM 데이터 및 실제 연산 시각화"],
+      }));
+      expect(final.trace.steps.some((s) => s.kind === "expectation")).toBe(
+        true,
+      );
+      expect(final.trace.steps.some((s) => s.kind === "maximization")).toBe(
+        true,
+      );
+      expect(final.ellipses).toHaveLength(6);
+      expect(final.ellipses).not.toEqual(samples.initial);
+      evidence.push({
+        preset: homeRounds[i].preset,
+        events: final.trace.steps.length,
+        samples,
+        final: final.ellipses,
+      });
+    }
+    expect(evidence).toHaveLength(5);
+    expect(browserErrors).toEqual([]);
     await expect(page.locator(".home-cycle")).toHaveAttribute(
       "data-round",
-      String(i),
-      { timeout: 30000 },
+      "0",
+      {
+        timeout: 30000,
+      },
     );
-    if (!homeRounds[i].algorithms.includes("GMM")) continue;
-    const card = page.locator('.home-demo[data-algorithm="GMM"]');
-    const samples: Record<string, Ellipse[]> = {};
-    for (const [name, event] of [
-      ["initial", "initialize"],
-      ["expectation", "expectation"],
-      ["maximization", "maximization"],
-    ]) {
-      await expect(card).toHaveAttribute("data-event", event, {
-        timeout: 15000,
-      });
-      await page.waitForTimeout(80);
-      await card
-        .getByRole("button", { name: "GMM 데모 일시정지", exact: true })
-        .click();
-      await page.waitForTimeout(40);
-      samples[name] = await page.evaluate(
-        () => window.v04Frames["GMM 데이터 및 실제 연산 시각화"],
-      );
-      expect(samples[name]).toHaveLength(6);
-      expect(
-        samples[name].every(
-          (e) =>
-            e.rx > 0 &&
-            e.ry > 0 &&
-            [e.rx, e.ry, ...e.transform].every(Number.isFinite),
-        ),
-      ).toBe(true);
-      await card.screenshot({
-        path: `test-results/gmm-${homeRounds[i].preset}-${name}.png`,
-      });
-      // The longer encyclopedia home can scroll; keep all four real demos visible.
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await card
-        .getByRole("button", { name: "GMM 데모 재생", exact: true })
-        .click();
-    }
-    expect(samples.maximization).not.toEqual(samples.initial);
-    await expect(card).toHaveAttribute("data-status", "complete", {
-      timeout: 18000,
+    await info.attach("GMM geometry from real Canvas calls", {
+      body: JSON.stringify(evidence, null, 2),
+      contentType: "application/json",
     });
-    await card.screenshot({
-      path: `test-results/gmm-${homeRounds[i].preset}-final.png`,
-    });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    const final = await page.evaluate(() => ({
-      trace: window.v04Traces.GMM,
-      ellipses: window.v04Frames["GMM 데이터 및 실제 연산 시각화"],
-    }));
-    expect(final.trace.steps.some((s) => s.kind === "expectation")).toBe(true);
-    expect(final.trace.steps.some((s) => s.kind === "maximization")).toBe(true);
-    expect(final.ellipses).toHaveLength(6);
-    expect(final.ellipses).not.toEqual(samples.initial);
-    evidence.push({
-      preset: homeRounds[i].preset,
-      events: final.trace.steps.length,
-      samples,
-      final: final.ellipses,
-    });
-  }
-  expect(evidence).toHaveLength(5);
-  expect(browserErrors).toEqual([]);
-  await expect(page.locator(".home-cycle")).toHaveAttribute("data-round", "0", {
-    timeout: 30000,
-  });
-  await info.attach("GMM geometry from real Canvas calls", {
-    body: JSON.stringify(evidence, null, 2),
-    contentType: "application/json",
-  });
-});
+  },
+);

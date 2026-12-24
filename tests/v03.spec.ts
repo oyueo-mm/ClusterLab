@@ -64,193 +64,202 @@ test("font failure uses fallbacks without clipping or disabling navigation", asy
   await expect(page.getByLabel("알고리즘 선택")).toBeVisible();
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
 });
-test("automatic cycle holds real final results, changes every preset/combination and wraps after exposing all 13", async ({
-  page,
-}, info) => {
-  test.skip(
-    info.project.name === "mobile",
-    "Full cycle uses a desktop viewport with all four cards fully visible; mobile lifecycle/layout is covered separately.",
-  );
-  test.setTimeout(240000);
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.addInitScript(() => {
-    const original = Worker.prototype.postMessage;
-    Object.defineProperty(Worker.prototype, "postMessage", {
-      value: function (this: Worker, message: { id: number }) {
-        const handler = this.onmessage;
-        setTimeout(
-          () =>
-            handler?.call(this, {
-              data: { id: message.id, error: "STALE_REPLY_TEST" },
-            } as MessageEvent),
-          16000,
-        );
-        return original.call(this, message);
-      },
-    });
-  });
-  await page.goto("");
-  const seen = new Set<string>();
-  const seenPresets = new Set<string>();
-  for (let i = 0; i < homeRounds.length; i++) {
-    const section = page.locator(".home-cycle");
-    await expect(section).toHaveAttribute("data-round", String(i), {
-      timeout: 25000,
-    });
-    await page.waitForFunction(
-      () =>
-        document.querySelector(".home-cycle")?.getAttribute("data-phase") ===
-        "playing",
+test(
+  "automatic cycle holds real final results, changes every preset/combination and wraps after exposing all 13",
+  { tag: "@cycle" },
+  async ({ page }, info) => {
+    test.skip(
+      info.project.name === "mobile",
+      "Full cycle uses a desktop viewport with all four cards fully visible; mobile lifecycle/layout is covered separately.",
     );
-    const names = await page
-      .locator(".home-demo")
-      .evaluateAll((ns) => ns.map((n) => n.getAttribute("data-algorithm")!));
-    expect(names).toEqual([...homeRounds[i].algorithms]);
-    names.forEach((n) => seen.add(n));
-    const preset = await page.locator(".round-meta>span").first().textContent();
-    expect(seenPresets.has(preset!)).toBe(false);
-    seenPresets.add(preset!);
-    await page.waitForFunction(
-      () =>
-        [...document.querySelectorAll(".home-demo")].some(
-          (n) => n.getAttribute("data-status") === "complete",
-        ),
-      null,
-      { timeout: 20000 },
-    );
-    const early = await page
-      .locator(".home-demo[data-status=complete]")
-      .first()
-      .getAttribute("data-algorithm");
-    const held = await page
-      .locator(`.home-demo[data-algorithm="${early}"]`)
-      .getAttribute("data-position");
-    await page.waitForTimeout(120);
-    expect(
-      await page
+    test.setTimeout(240000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.addInitScript(() => {
+      const original = Worker.prototype.postMessage;
+      Object.defineProperty(Worker.prototype, "postMessage", {
+        value: function (this: Worker, message: { id: number }) {
+          const handler = this.onmessage;
+          setTimeout(
+            () =>
+              handler?.call(this, {
+                data: { id: message.id, error: "STALE_REPLY_TEST" },
+              } as MessageEvent),
+            16000,
+          );
+          return original.call(this, message);
+        },
+      });
+    });
+    await page.goto("");
+    const seen = new Set<string>();
+    const seenPresets = new Set<string>();
+    for (let i = 0; i < homeRounds.length; i++) {
+      const section = page.locator(".home-cycle");
+      await expect(section).toHaveAttribute("data-round", String(i), {
+        timeout: 25000,
+      });
+      await page.waitForFunction(
+        () =>
+          document.querySelector(".home-cycle")?.getAttribute("data-phase") ===
+          "playing",
+      );
+      const names = await page
+        .locator(".home-demo")
+        .evaluateAll((ns) => ns.map((n) => n.getAttribute("data-algorithm")!));
+      expect(names).toEqual([...homeRounds[i].algorithms]);
+      names.forEach((n) => seen.add(n));
+      const preset = await page
+        .locator(".round-meta>span")
+        .first()
+        .textContent();
+      expect(seenPresets.has(preset!)).toBe(false);
+      seenPresets.add(preset!);
+      await page.waitForFunction(
+        () =>
+          [...document.querySelectorAll(".home-demo")].some(
+            (n) => n.getAttribute("data-status") === "complete",
+          ),
+        null,
+        { timeout: 20000 },
+      );
+      const early = await page
+        .locator(".home-demo[data-status=complete]")
+        .first()
+        .getAttribute("data-algorithm");
+      const held = await page
         .locator(`.home-demo[data-algorithm="${early}"]`)
-        .getAttribute("data-position"),
-    ).toBe(held);
+        .getAttribute("data-position");
+      await page.waitForTimeout(120);
+      expect(
+        await page
+          .locator(`.home-demo[data-algorithm="${early}"]`)
+          .getAttribute("data-position"),
+      ).toBe(held);
+      await page.waitForFunction(
+        () =>
+          document.querySelector(".home-cycle")?.getAttribute("data-phase") ===
+          "holding",
+        null,
+        { timeout: 20000 },
+      );
+      const completed = await page.locator(".home-demo").evaluateAll((ns) =>
+        ns.map((n) => ({
+          position: Number(n.getAttribute("data-position")),
+          events: Number(n.getAttribute("data-events")),
+          status: n.getAttribute("data-status"),
+        })),
+      );
+      expect(
+        completed.every(
+          (c) => c.status === "complete" && c.position === c.events,
+        ),
+      ).toBe(true);
+      await page.waitForTimeout(300);
+      await expect(section).toHaveAttribute("data-round", String(i));
+      if (i === 0) {
+        await page.evaluate(() => {
+          Object.defineProperty(document, "hidden", {
+            configurable: true,
+            value: true,
+          });
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+        const generation = await section.getAttribute("data-generation");
+        await page.waitForTimeout(1300);
+        await expect(section).toHaveAttribute("data-generation", generation!);
+        await page.evaluate(() => {
+          delete (document as unknown as { hidden?: boolean }).hidden;
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+      }
+      await expect(section).toHaveAttribute(
+        "data-round",
+        String((i + 1) % homeRounds.length),
+        { timeout: 10000 },
+      );
+    }
+    expect(seen.size).toBe(13);
+    await expect(page.getByText("STALE_REPLY_TEST")).toHaveCount(0);
+  },
+);
+test(
+  "labeled and categorical home cards transfer the exact original records into the lab",
+  { tag: "@cycle" },
+  async ({ page }, info) => {
+    test.skip(
+      info.project.name === "mobile",
+      "Full round progression is checked on desktop; mobile selection is checked by the existing lifecycle test.",
+    );
+    test.setTimeout(110000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const datasets = new Map<string, unknown>();
+    await page.exposeFunction(
+      "recordDataset",
+      (algorithm: string, points: unknown) => {
+        datasets.set(algorithm, points);
+      },
+    );
+    await page.addInitScript(() => {
+      const original = Worker.prototype.postMessage;
+      Object.defineProperty(Worker.prototype, "postMessage", {
+        value: function (
+          this: Worker,
+          message: { algorithm: string; points: unknown },
+        ) {
+          (
+            window as unknown as {
+              recordDataset: (a: string, p: unknown) => void;
+            }
+          ).recordDataset(message.algorithm, message.points);
+          return original.call(this, message);
+        },
+      });
+    });
+    await page.goto("");
     await page.waitForFunction(
       () =>
-        document.querySelector(".home-cycle")?.getAttribute("data-phase") ===
-        "holding",
+        document.querySelector(".home-cycle")?.getAttribute("data-round") ===
+        "3",
       null,
-      { timeout: 20000 },
+      { timeout: 60000 },
     );
-    const completed = await page.locator(".home-demo").evaluateAll((ns) =>
-      ns.map((n) => ({
-        position: Number(n.getAttribute("data-position")),
-        events: Number(n.getAttribute("data-events")),
-        status: n.getAttribute("data-status"),
-      })),
+    await page
+      .getByRole("button", { name: "LVQ 실험실 열기", exact: true })
+      .click();
+    await expect(page.getByLabel("알고리즘 선택")).toHaveText("LVQ");
+    const expected = datasets.get("LVQ") as { label?: number }[];
+    expect(expected.every((p) => p.label !== undefined)).toBe(true);
+    // Preserve the exact data through the existing JSON export path, without reseeding.
+    await page.goto("#data");
+    const file = page.waitForEvent("download");
+    await page.getByRole("button", { name: "JSON", exact: true }).click();
+    const download = await file;
+    const stream = (await download.createReadStream())!;
+    let text = "";
+    for await (const chunk of stream) text += chunk.toString();
+    expect(JSON.parse(text).points).toEqual(expected);
+    await page.goto("");
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".home-cycle")?.getAttribute("data-round") ===
+        "4",
+      null,
+      { timeout: 70000 },
     );
-    expect(
-      completed.every(
-        (c) => c.status === "complete" && c.position === c.events,
-      ),
-    ).toBe(true);
-    await page.waitForTimeout(300);
-    await expect(section).toHaveAttribute("data-round", String(i));
-    if (i === 0) {
-      await page.evaluate(() => {
-        Object.defineProperty(document, "hidden", {
-          configurable: true,
-          value: true,
-        });
-        document.dispatchEvent(new Event("visibilitychange"));
-      });
-      const generation = await section.getAttribute("data-generation");
-      await page.waitForTimeout(1300);
-      await expect(section).toHaveAttribute("data-generation", generation!);
-      await page.evaluate(() => {
-        delete (document as unknown as { hidden?: boolean }).hidden;
-        document.dispatchEvent(new Event("visibilitychange"));
-      });
-    }
-    await expect(section).toHaveAttribute(
-      "data-round",
-      String((i + 1) % homeRounds.length),
-      { timeout: 10000 },
-    );
-  }
-  expect(seen.size).toBe(13);
-  await expect(page.getByText("STALE_REPLY_TEST")).toHaveCount(0);
-});
-test("labeled and categorical home cards transfer the exact original records into the lab", async ({
-  page,
-}, info) => {
-  test.skip(
-    info.project.name === "mobile",
-    "Full round progression is checked on desktop; mobile selection is checked by the existing lifecycle test.",
-  );
-  test.setTimeout(110000);
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  const datasets = new Map<string, unknown>();
-  await page.exposeFunction(
-    "recordDataset",
-    (algorithm: string, points: unknown) => {
-      datasets.set(algorithm, points);
-    },
-  );
-  await page.addInitScript(() => {
-    const original = Worker.prototype.postMessage;
-    Object.defineProperty(Worker.prototype, "postMessage", {
-      value: function (
-        this: Worker,
-        message: { algorithm: string; points: unknown },
-      ) {
-        (
-          window as unknown as {
-            recordDataset: (a: string, p: unknown) => void;
-          }
-        ).recordDataset(message.algorithm, message.points);
-        return original.call(this, message);
-      },
-    });
-  });
-  await page.goto("");
-  await page.waitForFunction(
-    () =>
-      document.querySelector(".home-cycle")?.getAttribute("data-round") === "3",
-    null,
-    { timeout: 60000 },
-  );
-  await page
-    .getByRole("button", { name: "LVQ 실험실 열기", exact: true })
-    .click();
-  await expect(page.getByLabel("알고리즘 선택")).toHaveText("LVQ");
-  const expected = datasets.get("LVQ") as { label?: number }[];
-  expect(expected.every((p) => p.label !== undefined)).toBe(true);
-  // Preserve the exact data through the existing JSON export path, without reseeding.
-  await page.goto("#data");
-  const file = page.waitForEvent("download");
-  await page.getByRole("button", { name: "JSON", exact: true }).click();
-  const download = await file;
-  const stream = (await download.createReadStream())!;
-  let text = "";
-  for await (const chunk of stream) text += chunk.toString();
-  expect(JSON.parse(text).points).toEqual(expected);
-  await page.goto("");
-  await page.waitForFunction(
-    () =>
-      document.querySelector(".home-cycle")?.getAttribute("data-round") === "4",
-    null,
-    { timeout: 70000 },
-  );
-  const categorical = datasets.get("ROCK") as { features?: string[] }[];
-  expect(categorical.every((p) => p.features?.length)).toBe(true);
-  await page
-    .getByRole("button", { name: "ROCK 실험실 열기", exact: true })
-    .click();
-  await expect(page.getByLabel("알고리즘 선택")).toHaveText("ROCK");
-  await expect(page.locator(".status")).toHaveText("준비됨");
-  await page.goto("#data");
-  const next = page.waitForEvent("download");
-  await page.getByRole("button", { name: "JSON", exact: true }).click();
-  const result = await next;
-  const content = (await result.createReadStream())!;
-  let json = "";
-  for await (const chunk of content) json += chunk.toString();
-  expect(JSON.parse(json).points).toEqual(categorical);
-});
+    const categorical = datasets.get("ROCK") as { features?: string[] }[];
+    expect(categorical.every((p) => p.features?.length)).toBe(true);
+    await page
+      .getByRole("button", { name: "ROCK 실험실 열기", exact: true })
+      .click();
+    await expect(page.getByLabel("알고리즘 선택")).toHaveText("ROCK");
+    await expect(page.locator(".status")).toHaveText("준비됨");
+    await page.goto("#data");
+    const next = page.waitForEvent("download");
+    await page.getByRole("button", { name: "JSON", exact: true }).click();
+    const result = await next;
+    const content = (await result.createReadStream())!;
+    let json = "";
+    for await (const chunk of content) json += chunk.toString();
+    expect(JSON.parse(json).points).toEqual(categorical);
+  },
+);
