@@ -41,11 +41,9 @@ test("four real home Workers share exactly the same source data and stop when no
   });
   await page.goto("");
   await expect(
-    page.getByRole("heading", { name: "같은 점, 다른 답.", exact: true }),
+    page.getByRole("heading", { name: "군집화 알고리즘 도감", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".hero-subtitle")).toHaveText(
-    /군집화 알고리즘 57가지/,
-  );
+  await expect(page.locator(".hero-subtitle")).toHaveText(/알고리즘 57가지/);
   await page.locator(".home-cycle").scrollIntoViewIfNeeded();
   await page.waitForFunction(
     () =>
@@ -127,7 +125,7 @@ test("four-item navigation, thumb-zone tabs and dynamic parameters", async ({
   await page.goto("");
   const nav = page.getByRole("navigation", { name: "주 메뉴", exact: true });
   const mobile = info.project.name === "mobile";
-  await expect(nav.getByRole("button")).toHaveCount(mobile ? 4 : 3);
+  await expect(nav.getByRole("button")).toHaveCount(4);
   const box = (await nav.boundingBox())!;
   if (mobile) {
     expect(box.y).toBeGreaterThan(page.viewportSize()!.height - 120);

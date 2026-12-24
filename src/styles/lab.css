@@ -143,6 +143,7 @@
   min-height: 0;
 }
 .stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -175,24 +176,14 @@
   flex: 1;
   min-height: 0;
 }
-.canvas-corner {
-  position: absolute;
-  right: 16px;
-  bottom: 32px;
-  font-size: 13px;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
 .view-reset {
   position: absolute;
   top: 12px;
   right: 12px;
-  min-height: 36px;
-  padding: 4px 12px;
+  width: var(--target);
+  padding: 0;
   border-color: transparent;
   background: #ffffffd9;
-  font-size: 14px;
 }
 .canvas-constraint-options,
 select.canvas-constraint-options {
@@ -365,51 +356,58 @@ select.canvas-constraint-options {
 .playback-options button[aria-pressed="true"] {
   border-color: var(--ink);
 }
-/* Explanation and result share one fixed-height strip, so finishing never shifts the stage. */
-.step-explanation,
-.run-result {
-  flex: none;
-  min-height: 72px;
-  padding: 10px var(--gutter);
-  border-top: 1px solid var(--line);
-}
+/* The caption sits on the drawing it describes, clear of the refit button. */
 .step-explanation {
-  max-height: 96px;
-  overflow: auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 15px;
-  color: var(--ink-2);
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: calc(var(--gutter) - 14px);
+  max-width: min(680px, calc(100% - var(--gutter) - 60px));
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #ffffffe6;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.45;
+  pointer-events: none;
 }
-.step-explanation > div {
-  flex: 1;
-  min-width: 0;
+.stage:has(> [role="alert"], .native-stage) .step-explanation {
+  position: static;
+  order: -1;
+  max-width: none;
+  padding-inline: var(--gutter);
 }
-.step-explanation b {
-  color: var(--ink);
-}
-.step-label,
-.event-tag {
-  flex: none;
-  font-size: 13px;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-.step-label {
-  display: none;
+.stage:has(.canvas-constraint-options, .typicality-open) .step-explanation {
+  max-width: calc(100% - 220px);
 }
 .stage:has(.run-result) .step-explanation {
-  display: none;
+  visibility: hidden;
+}
+/* Counts and the result share one fixed-height row, so finishing never moves the stage. */
+.stage-bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  min-height: 60px;
+  padding: 8px var(--gutter) 0;
+}
+.stage-bar .canvas-legend {
+  padding: 0;
+}
+.stage-bar b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 .run-result {
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  background: var(--sheet);
-  border-color: transparent;
 }
 .run-result p b {
   font-size: 20px;
@@ -810,6 +808,9 @@ details.panel-section > :not(summary) {
   }
   .step-explanation {
     font-size: 14px;
+  }
+  .stage-bar:has(.run-result) .canvas-legend {
+    display: none;
   }
   .run-result > div {
     width: 100%;

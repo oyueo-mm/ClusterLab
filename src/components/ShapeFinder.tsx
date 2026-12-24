@@ -60,7 +60,7 @@ export function ShapeFinder() {
   const { algorithm, why, next } = shapes[selected];
   return (
     <section className="finder" aria-labelledby="finder-title">
-      <h2 id="finder-title">내 데이터는 어떻게 생겼나요?</h2>
+      <h2 id="finder-title">데이터 모양으로 찾기</h2>
       <div className="finder-body">
         <div
           className="finder-shapes"
@@ -108,7 +108,7 @@ export function ShapeFinder() {
             <p>{why}</p>
             <div className="finder-actions">
               <a className="button primary" href={labHref(algorithm)}>
-                {algorithm} 실험하기 <ArrowRight size={18} />
+                {algorithm} 시뮬레이션 <ArrowRight size={18} />
               </a>
               <a className="button" href={labHref(next)}>
                 {next}도 볼래요

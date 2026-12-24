@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { emptyState } from "../engine/types";
+import { algorithms, emptyState } from "../engine/types";
 import { previewFrame } from "../engine/preview";
 import { displayPoints } from "../engine/dataset";
 import type { Algorithm } from "../engine/types";
@@ -10,12 +10,15 @@ import {
   requestPreview,
   playPreview,
 } from "../animation/previewRuntime";
+import { LabelFlow } from "../animation/labelFlow";
+import { needsStableColours, stableLabels } from "../animation/identity";
 import { previewPainter } from "../animation/previewPainter";
 
 export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
   const ref = useRef<HTMLDivElement>(null),
     canvas = useRef<HTMLCanvasElement>(null),
-    status = useRef<HTMLSpanElement>(null);
+    status = useRef<HTMLSpanElement>(null),
+    bar = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [clip, setClip] = useState<PreviewClip | undefined>(() =>
     previewCache.get(algorithm),
@@ -49,7 +52,17 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
   useEffect(() => {
     if (!visible) return;
     const draw = previewPainter(canvas.current!, data);
-    const frames = clip?.frames;
+    // Merging methods renumber their groups; keep each region one colour throughout.
+    const recorded = clip?.frames.map((f) => f.labels);
+    const shown =
+      recorded &&
+      clip!.frames.every((f) => !f.centers.length) &&
+      needsStableColours(recorded)
+        ? stableLabels(recorded)
+        : null;
+    const frames = shown
+      ? clip!.frames.map((f, i) => ({ ...f, labels: shown[i] }))
+      : clip?.frames;
     if (!frames) {
       const initial = previewFrame(
         emptyState(displayPoints(data).length),
@@ -62,26 +75,32 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
     }
     const last = frames.at(-1)!;
     draw(last, last, 1);
-    status.current!.textContent = `실제 Trace · ${last.description}`;
+    status.current!.textContent = last.description;
     ref.current!.dataset.previewFrame = String(last.index);
     ref.current!.dataset.previewMotion = reduced ? "reduced" : "paused";
     if (reduced) return;
-    let elapsed = 0,
+    // Neighbouring cards start a beat apart, so a shelf ripples rather than blinks.
+    let elapsed = -(algorithms.indexOf(algorithm) % 4) * 260,
+      clock = 0,
       previous = -1;
+    const flow = new LabelFlow(420).update(last.labels, 0);
     const stop = playPreview((dt) => {
       elapsed = (elapsed + dt) % 5600;
-      // 500 ms initial hold, 4000 ms actual sampled events, 1100 ms final hold.
+      clock += dt;
+      // 500 ms initial hold, 3700 ms actual sampled events, 1400 ms final hold.
       const position = Math.min(
         frames.length - 1,
-        Math.max(0, (elapsed - 500) / 4000) * (frames.length - 1),
+        Math.max(0, (elapsed - 500) / 3700) * (frames.length - 1),
       );
       const index = Math.floor(position),
         next = elapsed <= 500 ? 0 : Math.min(frames.length - 1, index + 1);
-      draw(frames[index], frames[next], position - index);
+      flow.update(frames[next].labels, clock);
+      draw(frames[index], frames[next], position - index, flow, clock);
+      bar.current!.style.transform = `scaleX(${position / (frames.length - 1)})`;
       ref.current!.dataset.previewMotion = "playing";
       ref.current!.dataset.previewFrame = String(frames[next].index);
       if (previous !== next) {
-        status.current!.textContent = `실제 Trace · ${frames[next].description}`;
+        status.current!.textContent = frames[next].description;
         previous = next;
       }
     });
@@ -89,7 +108,7 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
       stop();
       if (ref.current) ref.current.dataset.previewMotion = "paused";
     };
-  }, [visible, reduced, clip, data]);
+  }, [visible, reduced, clip, data, algorithm]);
   return (
     <div
       ref={ref}
@@ -103,6 +122,7 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
           aria-label={`${algorithm} 실제 Trace 주요 단계 미리보기`}
           style={{ width: "100%", aspectRatio: "2 / 1", display: "block" }}
         />
+        <i ref={bar} className="preview-progress" aria-hidden="true" />
         <figcaption>
           실제 연산 주요 상태 ·{" "}
           {data.kind === "matrix"
@@ -115,11 +135,7 @@ export function AlgorithmPreview({ algorithm }: { algorithm: Algorithm }) {
         </figcaption>
       </figure>
       <span ref={status} className="preview-status" title={error || undefined}>
-        {error
-          ? "계산 오류 · 실험실에서 확인"
-          : clip
-            ? "실제 계산 결과"
-            : "입력 데이터 · 계산 대기"}
+        {error ? "계산 오류 · 실험실에서 확인" : clip ? "실제 계산 결과" : ""}
       </span>
     </div>
   );

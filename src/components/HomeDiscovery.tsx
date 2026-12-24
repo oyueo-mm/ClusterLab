@@ -10,7 +10,7 @@ export function HomeDiscovery() {
   return (
     <section className="families" aria-labelledby="families-title">
       <div className="section-heading">
-        <h2 id="families-title">아홉 갈래로 나눈 57가지</h2>
+        <h2 id="families-title">계열로 찾기</h2>
         <a href="#/catalog">도감 전체 보기</a>
       </div>
       <div className="category-grid">
@@ -24,7 +24,6 @@ export function HomeDiscovery() {
             <h3>
               {c.name} <span>{categoryCount(c.id)}</span>
             </h3>
-            <p>{c.description}</p>
             <small>
               {Object.values(registry)
                 .filter((a) => categoryOf(a.id) === c.id)

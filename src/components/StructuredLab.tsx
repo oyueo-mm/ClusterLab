@@ -29,6 +29,8 @@ import { stateAt } from "../engine/trace";
 import { Canvas } from "./Canvas";
 import { DatasetPreview } from "./DatasetPreview";
 import { Playback } from "./Playback";
+import { clusterCount } from "../engine/types";
+import { StepCaption } from "./StepCaption";
 import { RunResult } from "./RunResult";
 import { Settings } from "./Settings";
 import { Analysis } from "./Analysis";
@@ -394,6 +396,11 @@ export default function StructuredLab({
     }, 700);
     return () => clearTimeout(timeout);
   }, [autoFeed, data, lab.busy]);
+  const finished =
+      lab.traceIsCurrent &&
+      !!lab.trace &&
+      lab.position >= lab.trace.steps.length,
+    found = clusterCount(state);
   return (
     <div
       className={`structured-page ${legacyLayout ? "legacy-structured" : ""}`}
@@ -821,13 +828,16 @@ export default function StructuredLab({
                 작업 공간 추정 {(estimate.workingBytes / 1048576).toFixed(1)}{" "}
                 MiB · 원본 특성 저장 공간과 전송 복사는 별도입니다.
               </p>
-              <p className="small">
-                지원하는 원본 유형과 맞는 엔진만 선택할 수 있습니다. 입력을 표시
-                좌표로 바꿔 계산하지 않습니다.
-              </p>
             </div>
             {tab === "analysis" && (
               <>
+                {lab.trace?.recording && (
+                  <p className="small">
+                    기록: {lab.trace.recording.policy} · 추정 저장{" "}
+                    {(lab.trace.recording.estimatedBytes / 1048576).toFixed(2)}{" "}
+                    MiB
+                  </p>
+                )}
                 <Analysis
                   algorithm={algorithm}
                   state={state}
@@ -889,10 +899,6 @@ export default function StructuredLab({
                     : undefined
                 }
               />
-              <p className="small">
-                전체 {points.length}개 원본으로 계산합니다. 화면 표시 예산과
-                계산 데이터는 별개입니다.
-              </p>
             </div>
           ) : (
             <Canvas
@@ -913,14 +919,22 @@ export default function StructuredLab({
               clock={lab.clock}
             />
           )}
-          <Playback lab={lab} shortcuts />
-          {lab.traceIsCurrent &&
-            !!lab.trace &&
-            lab.position >= lab.trace.steps.length && (
+          <div className="stage-bar">
+            <div className="canvas-legend">
+              <span>{points.length} points</span>
+              {lab.busy
+                ? "계산 중"
+                : !finished &&
+                  found > 0 && (
+                    <span>
+                      군집 <b>{found}</b>
+                    </span>
+                  )}
+            </div>
+            {finished && (
               <RunResult
                 algorithm={algorithm}
                 state={state}
-                steps={lab.trace.steps.length}
                 onAnalyze={() => {
                   setTab("analysis");
                   window.dispatchEvent(new Event("clusterlab:analysis"));
@@ -931,18 +945,17 @@ export default function StructuredLab({
                 }}
               />
             )}
-          <p className="step-explanation">
-            {lab.busy
-              ? lab.progress
-              : (lab.trace?.steps[Math.max(0, Math.ceil(lab.position) - 1)]
-                  ?.description ?? "초기 상태")}
-          </p>
-          {lab.trace?.recording && (
-            <p className="small">
-              기록: {lab.trace.recording.policy} · 추정 저장{" "}
-              {(lab.trace.recording.estimatedBytes / 1048576).toFixed(2)} MiB
-            </p>
-          )}
+          </div>
+          <Playback lab={lab} shortcuts />
+          <StepCaption
+            playing={lab.playing}
+            text={
+              lab.busy
+                ? lab.progress
+                : (lab.trace?.steps[Math.max(0, Math.ceil(lab.position) - 1)]
+                    ?.description ?? "초기 상태")
+            }
+          />
         </section>
       </LabWorkspace>
     </div>

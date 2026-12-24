@@ -293,12 +293,15 @@ export function advance(
   dt: number,
   speed: number,
   trace: Trace,
+  /** Length of each step in ms; the recorded durations when omitted. */
+  pace?: ArrayLike<number>,
 ) {
   let left = dt;
   let p = position;
   while (p < trace.steps.length && left > 0) {
     const i = Math.floor(p),
-      duration = trace.steps[i].duration / speedMultiplier(speed);
+      duration =
+        (pace?.[i] ?? trace.steps[i].duration) / speedMultiplier(speed);
     const remaining = (1 - (p - i)) * duration;
     if (left >= remaining) {
       p = i + 1;

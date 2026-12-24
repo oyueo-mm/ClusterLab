@@ -178,7 +178,7 @@ test("actual frames loop, stop offscreen/hidden, respect live reduced motion and
     Object.keys(end.perCanvas).filter(
       (key) => end.perCanvas[key] > (start.perCanvas[key] ?? 0),
     ).length,
-  ).toBeLessThanOrEqual(4);
+  ).toBeLessThanOrEqual(12);
   await info.attach("render-performance", {
     body: JSON.stringify({
       ...raf,

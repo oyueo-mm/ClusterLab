@@ -7,10 +7,10 @@ test("home demo, navigation, playback pause/resume/seek and mobile layout", asyn
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("");
   await expect(
-    page.getByRole("heading", { name: "같은 점, 다른 답.", exact: true }),
+    page.getByRole("heading", { name: "군집화 알고리즘 도감", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".home-demo")).toHaveCount(4);
-  await page.getByRole("button", { name: "실험 시작하기" }).click();
+  await page.getByRole("button", { name: "시뮬레이션 시작" }).click();
   await expect(page.locator(".lab-page canvas")).toBeVisible();
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
   await page.getByLabel("재생", { exact: true }).click();

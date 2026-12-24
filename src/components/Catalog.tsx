@@ -23,6 +23,9 @@ const validationNames: Record<string, string> = {
   "independent-igraph": "NumPy·igraph 비교",
   "independent-pyclustering": "NumPy·PyClustering 비교",
 };
+/** One line says what it is; the guide says the rest. */
+const firstSentence = (text: string) =>
+  text.match(/^.*?다\.(?=\s|$)/)?.[0] ?? text;
 export default function Catalog({
   onRun,
   onGuide,
@@ -130,11 +133,10 @@ export default function Catalog({
             </a>
           </h3>
           <p className="card-name">{a.koreanName}</p>
-          <p className="catalog-summary">{metadata[id].summary}</p>
+          <p className="catalog-summary">
+            {firstSentence(metadata[id].summary)}
+          </p>
           <p className="card-meta">
-            <span>
-              입력 {a.input}, {validationNames[a.validation] ?? a.validation}
-            </span>
             <button
               aria-label={`${id} 수학 가이드`}
               onClick={() => onGuide(id)}
@@ -149,8 +151,7 @@ export default function Catalog({
   return (
     <div className="catalog-page">
       <header className="page-intro">
-        <h1>도감</h1>
-        <p>카드를 누르면 바로 실험실이 열립니다.</p>
+        <h1>군집화 알고리즘 도감</h1>
       </header>
       <div className="catalog-search">
         <Search size={24} aria-hidden="true" />
@@ -221,8 +222,8 @@ export default function Catalog({
       </div>
       <div className="catalog-count">
         <p role="status">
-          실행 가능 {runnable.length}개
-          {planned.length > 0 && `, 준비 중 ${planned.length}개`}
+          알고리즘 {runnable.length}개
+          {active && planned.length > 0 && `, 준비 중 ${planned.length}개`}
         </p>
         {active && <button onClick={() => onFilter({})}>필터 초기화</button>}
       </div>
@@ -249,11 +250,7 @@ export default function Catalog({
       )}
       {planned.length > 0 && (
         <details className="planned" open={!runnable.length || undefined}>
-          <summary>아직 실행할 수 없는 후보 {planned.length}개</summary>
-          <p>
-            원문과 입출력 계약을 확인한 뒤 구현할 목록입니다. 실험실에서는 열 수
-            없습니다.
-          </p>
+          <summary>준비 중인 알고리즘 {planned.length}개</summary>
           <ul>
             {planned.map((a) => (
               <li key={a.name} className="candidate">

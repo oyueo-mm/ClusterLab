@@ -21,7 +21,7 @@ test("compact task pages retain controls and consistently show Korean preset nam
   await expect(
     page
       .locator(".editor-toolbar")
-      .getByRole("button", { name: "이 데이터로 실험" }),
+      .getByRole("button", { name: "시뮬레이션 시작" }),
   ).toBeVisible();
   await expect(page.locator(".preset-card")).toHaveCount(32);
   const names = await page.locator(".preset-card h3").allTextContents();
@@ -30,7 +30,7 @@ test("compact task pages retain controls and consistently show Korean preset nam
   await expect(page.locator(".preset-card")).toHaveCount(2);
   await page.getByLabel("프리셋 검색").fill("가우시안");
   await page.locator(".preset-card").click();
-  await page.getByRole("button", { name: "이 데이터로 실험" }).click();
+  await page.getByRole("button", { name: "시뮬레이션 시작" }).click();
   await expect(page.getByLabel("실험 프리셋")).toHaveValue("blobs");
   await expect(
     page.getByLabel("실험 프리셋").locator("option:checked"),
@@ -128,7 +128,10 @@ test("all executable textbooks render math and real events, switch levels, navig
     .getByRole("button", { name: "이 단계 실험에서 보기" })
     .click();
   await expect(page.getByLabel("알고리즘 선택")).toHaveText("GMM");
-  await expect(page.locator(".event-tag")).toHaveText("maximization");
+  await expect(page.locator(".lab-page .step-explanation")).toHaveAttribute(
+    "data-event",
+    "maximization",
+  );
   await expect(page.locator(".toast[role=status]")).toContainText(
     "실제 이벤트",
   );

@@ -2,6 +2,12 @@ import type { Point, Params } from "../types";
 import { Recorder } from "../trace";
 import type { TreeNode } from "../types";
 import { distance, mean, sq, sum } from "../math";
+const linkageNames: Record<string, string> = {
+  single: "최단",
+  complete: "최장",
+  average: "평균",
+  ward: "Ward",
+};
 export function agnes(p: Point[], o: Params, r: Recorder) {
   const groups = p.map((_, i) => ({ id: i, ids: [i] }));
   const tree: TreeNode[] = p.map((_, i) => ({
@@ -52,7 +58,7 @@ export function agnes(p: Point[], o: Params, r: Recorder) {
       b = groups[bi];
     r.emit(
       "distance",
-      `${o.linkage} linkage 최소 거리 ${best.toFixed(4)}: 군집 ${a.id}, ${b.id}`,
+      `가장 가까운 두 군집을 찾습니다. ${linkageNames[o.linkage] ?? o.linkage} 거리 ${best.toFixed(3)}`,
       {
         focus: [...a.ids, ...b.ids],
         edges: [{ a: a.ids[0], b: b.ids[0], weight: best }],
@@ -72,18 +78,14 @@ export function agnes(p: Point[], o: Params, r: Recorder) {
     const labels = Array(p.length).fill(-1);
     groups.forEach((g, k) => g.ids.forEach((i) => (labels[i] = k)));
     if (groups.length === o.k) saved = [...labels];
-    r.emit(
-      "merge",
-      `군집 병합 → ${groups.length}개. 덴드로그램에 높이를 기록합니다.`,
-      {
-        labels,
-        tree,
-        metric: [...r.state.metric, best],
-        metricName: "병합 높이",
-      },
-    );
+    r.emit("merge", `두 군집을 합칩니다. 남은 군집 ${groups.length}개`, {
+      labels,
+      tree,
+      metric: [...r.state.metric, best],
+      metricName: "병합 높이",
+    });
   }
-  r.emit("extract", `완전한 계층에서 ${o.k}개 군집으로 자릅니다.`, {
+  r.emit("extract", `합친 순서를 되짚어 ${o.k}개 군집에서 자릅니다.`, {
     labels: saved ?? (o.k >= p.length ? p.map((_, i) => i) : r.state.labels),
     focus: [],
     edges: [],

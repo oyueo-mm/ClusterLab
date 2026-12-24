@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Algorithm, Point, Params, Trace } from "../engine/types";
 import { advance } from "../engine/trace";
+import { tracePace } from "./pace";
 import type { Dataset } from "../engine/dataset";
 export function useExperiment(
   algorithm: Algorithm,
@@ -106,6 +107,7 @@ export function useExperiment(
       w.terminate();
     };
   }, [algorithm, points, params, seek, active, attempt, input]);
+  const pace = useMemo(() => trace && tracePace(trace), [trace]);
   useEffect(() => {
     if (!playing || !trace || !active) return;
     let frame = 0,
@@ -114,7 +116,7 @@ export function useExperiment(
     const tick = (now: number) => {
       if (last) {
         const dt = document.hidden ? 0 : Math.min(100, now - last),
-          next = advance(positionRef.current, dt, speed, trace);
+          next = advance(positionRef.current, dt, speed, trace, pace!);
         positionRef.current = next;
         if (
           now - shown >= Math.max(uiInterval, speed >= 120 ? 33 : 0) ||
@@ -139,14 +141,14 @@ export function useExperiment(
       cancelAnimationFrame(frame);
       setPosition(positionRef.current);
     };
-  }, [playing, trace, speed, loop, seek, active, uiInterval]);
+  }, [playing, trace, pace, speed, loop, seek, active, uiInterval]);
   const traceIsCurrent =
-      !!trace &&
-      completed.current?.trace === trace &&
-      completed.current.algorithm === algorithm &&
-      completed.current.points === points &&
-      completed.current.params === params &&
-      completed.current.input === input;
+    !!trace &&
+    completed.current?.trace === trace &&
+    completed.current.algorithm === algorithm &&
+    completed.current.points === points &&
+    completed.current.params === params &&
+    completed.current.input === input;
   return {
     trace: traceIsCurrent ? trace : null,
     traceIsCurrent,

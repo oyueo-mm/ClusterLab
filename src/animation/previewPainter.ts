@@ -1,6 +1,7 @@
 import { displayPoints, type Dataset } from "../engine/dataset";
 import type { PreviewFrame } from "../engine/preview";
 import type { Point } from "../engine/types";
+import type { LabelFlow } from "./labelFlow";
 import { palette, field, interpolateCenters, drawTerritory } from "./renderer";
 
 const color = (label: number) =>
@@ -76,7 +77,27 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
       ctx.fill();
     }
   };
-  return (from: PreviewFrame, frame: PreviewFrame, t: number) => {
+  const diamond = (p: Point, radius: number, fill: string) => {
+    const [x, y] = xy(p);
+    ctx.beginPath();
+    ctx.moveTo(x, y - radius);
+    ctx.lineTo(x + radius, y);
+    ctx.lineTo(x, y + radius);
+    ctx.lineTo(x - radius, y);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  };
+  return (
+    from: PreviewFrame,
+    frame: PreviewFrame,
+    t: number,
+    flow?: LabelFlow,
+    now = 0,
+  ) => {
     ctx.clearRect(0, 0, 300, 150);
     ctx.globalAlpha = 1;
     const fill = (i: number) =>
@@ -85,7 +106,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
           const old = from.responsibilities[i]?.[j] ?? v;
           return old + (v - old) * t;
         }),
-        frame.labels[i],
+        flow ? flow.to[i] : frame.labels[i],
       );
     if (data.kind === "matrix" || data.kind === "categorical") {
       const rows = data.values,
@@ -162,7 +183,15 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
         ctx,
         positions.map((p, i) => {
           const [x, y] = xy(p);
-          return { x, y, from: from.labels[i], to: frame.labels[i] };
+          return flow
+            ? {
+                x,
+                y,
+                from: flow.from[i],
+                to: flow.to[i],
+                at: flow.progress(i, now),
+              }
+            : { x, y, from: from.labels[i], to: frame.labels[i] };
         }),
         t,
         13,
@@ -225,9 +254,18 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
               : 3,
           fill(i),
         );
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
         ctx.globalAlpha = 1;
-        if (frame.focus.includes(i)) {
-          dot(p, 5, frame.kind === "defer" ? field.alert : field.warn, true);
+        // A ring marks one point being examined; on whole batches it is only clutter.
+        if (frame.focus.length <= 4 && frame.focus.includes(i)) {
+          dot(
+            p,
+            5.5,
+            frame.kind === "defer" ? field.alert : field.signal,
+            true,
+          );
         }
         if (
           frame.roles[i]?.includes("defer") ||
@@ -275,7 +313,8 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
           ctx.stroke();
           ctx.restore();
         }
-        dot(c, 5, color(c.label ?? i), true);
+        if (frame.neuronEdges) dot(c, 4, color(c.label ?? i));
+        else diamond(c, 6, color(c.label ?? i));
       });
       if (
         frame.aggregateMembers &&
@@ -297,15 +336,6 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
         });
         aggregate.forEach((p, i) => dot(p, 3, color(i)));
       }
-      if (frame.sequential) {
-        ctx.fillStyle = field.text;
-        ctx.font = "9px sans-serif";
-        ctx.fillText(
-          `pass ${frame.sequential.pass} · 미할당 ${frame.sequential.unassigned}`,
-          12,
-          148,
-        );
-      }
       if (data.kind === "stream" && frame.micro) {
         const rows = data.samples.map((s) => s.values);
         const lo = [0, 1].map((j) => Math.min(...rows.map((r) => r[j] ?? 0)));
@@ -320,13 +350,6 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
             c.potential ? field.signal : field.warn,
             true,
           ),
-        );
-        ctx.fillStyle = field.text;
-        ctx.font = "10px sans-serif";
-        ctx.fillText(
-          `t=${frame.time?.toFixed(1) ?? 0} · ${frame.processed ?? 0}/${points.length}`,
-          12,
-          148,
         );
       }
       if (frame.hierarchy?.length) {
@@ -362,10 +385,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
       const rows = frame.panel.values;
       const max = Math.max(1e-12, ...rows.flat().map(Math.abs));
       ctx.fillStyle = field.ground + "f0";
-      ctx.fillRect(8, 111, 284, 39);
-      ctx.font = "8px sans-serif";
-      ctx.fillStyle = field.text;
-      ctx.fillText(frame.panel.title, 12, 120);
+      ctx.fillRect(8, 119, 284, 31);
       rows.forEach((row, i) =>
         row.forEach((value, j) => {
           ctx.fillStyle = value < 0 ? field.alert : field.signal;

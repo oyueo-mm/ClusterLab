@@ -1,14 +1,16 @@
 import {
   Database,
   GitCompareArrows,
-  House,
   LibraryBig,
+  Play,
   Search,
+  Share2,
 } from "lucide-react";
 import type { Page } from "../router";
 
 const items = [
   { id: "catalog", label: "도감", icon: LibraryBig },
+  { id: "lab", label: "시뮬레이션", icon: Play },
   { id: "compare", label: "비교", icon: GitCompareArrows },
   { id: "data", label: "데이터", icon: Database },
 ] as const;
@@ -31,13 +33,19 @@ export function TopBar({
   page,
   go,
   onSearch,
+  onShare,
 }: {
   page: Page;
   go: (page: Page) => void;
   onSearch: () => void;
+  onShare: () => void;
 }) {
   const current = (id: string) =>
-    page === id || (id === "catalog" && page === "guide") ? "page" : undefined;
+    page === id ||
+    (id === "catalog" && page === "guide") ||
+    (id === "lab" && page === "structured")
+      ? "page"
+      : undefined;
   return (
     <header className="topbar">
       <a className="brand" href="#/" aria-label="ClusterLab 홈">
@@ -45,13 +53,6 @@ export function TopBar({
         <span>ClusterLab</span>
       </a>
       <nav className="topnav" aria-label="주 메뉴">
-        <button
-          className="tab-home"
-          aria-current={current("home")}
-          onClick={() => go("home")}
-        >
-          <House size={22} aria-hidden="true" />홈
-        </button>
         {items.map(({ id, label, icon: Icon }) => (
           <button key={id} aria-current={current(id)} onClick={() => go(id)}>
             <Icon size={22} aria-hidden="true" />
@@ -63,6 +64,14 @@ export function TopBar({
         <Search size={18} aria-hidden="true" />
         <span>알고리즘 찾기</span>
         <kbd aria-hidden="true">/</kbd>
+      </button>
+      <button
+        className="share"
+        title="이 화면의 링크 공유"
+        aria-label="공유"
+        onClick={onShare}
+      >
+        <Share2 size={18} aria-hidden="true" />
       </button>
     </header>
   );

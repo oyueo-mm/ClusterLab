@@ -165,14 +165,9 @@ export default function GuidePage({
                   )
                 }
               >
-                이 알고리즘으로 실험 ↗
+                시뮬레이션 보기
               </button>
             </div>
-            <p className="level-note">
-              {advanced
-                ? "심화 · 수식 유도와 가정, 복잡도·구현 차이를 함께 읽습니다."
-                : "기초 · 직관, 핵심 수식과 계산 예제로 시작합니다. 심화에서 유도와 구현 분석을 더 볼 수 있습니다."}
-            </p>
           </header>
           <details className="mobile-toc">
             <summary>학습 목차</summary>

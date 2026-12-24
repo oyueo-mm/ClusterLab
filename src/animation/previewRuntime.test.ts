@@ -75,7 +75,7 @@ it("one disappearing subscriber cannot cancel another visible copy and errors re
   expect(runtime.previewStats.workers).toBe(0);
 });
 
-it("limits six visible players to four, hands over slots and suspends the shared clock when hidden", async () => {
+it("limits fourteen visible players to twelve, hands over slots and suspends the shared clock when hidden", async () => {
   let visibility = () => {};
   const document = {
     hidden: false,
@@ -92,7 +92,7 @@ it("limits six visible players to four, hands over slots and suspends the shared
   });
   vi.stubGlobal("cancelAnimationFrame", (id: number) => pending.delete(id));
   const runtime = await import("./previewRuntime");
-  const callbacks = Array.from({ length: 6 }, () => vi.fn());
+  const callbacks = Array.from({ length: 14 }, () => vi.fn());
   const disposers = callbacks.map((callback) => runtime.playPreview(callback));
   const frame = (now: number) => {
     const callbacks = [...pending.values()];
@@ -103,12 +103,14 @@ it("limits six visible players to four, hands over slots and suspends the shared
   frame(10);
   frame(50);
   expect(callbacks.map((callback) => callback.mock.calls.length)).toEqual([
-    1, 1, 1, 1, 0, 0,
+    ...Array(12).fill(1),
+    0,
+    0,
   ]);
   disposers[0]();
   frame(90);
-  expect(callbacks[4]).toHaveBeenCalledOnce();
-  expect(callbacks[5]).not.toHaveBeenCalled();
+  expect(callbacks[12]).toHaveBeenCalledOnce();
+  expect(callbacks[13]).not.toHaveBeenCalled();
   document.hidden = true;
   visibility();
   expect(pending.size).toBe(0);

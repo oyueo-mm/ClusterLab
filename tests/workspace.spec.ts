@@ -225,7 +225,7 @@ test("one click anywhere on a catalog card opens its lab; planned candidates sta
   await expect(page).toHaveURL(/lab\/Mini-Batch/);
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
   await page.goto("#/catalog");
-  await page.getByText(/^아직 실행할 수 없는 후보/).click();
+  await page.getByText(/^준비 중인 알고리즘/).click();
   await page.locator(".planned .candidate").first().click();
   await expect(page).toHaveURL(/catalog/);
 });

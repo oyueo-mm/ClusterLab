@@ -92,8 +92,8 @@ export function requestPreview(
   };
 }
 
-/** One clock for the entire gallery, at most four animated canvases, 30 draws/s. */
-export const MAX_PLAYING_PREVIEWS = 4;
+/** One clock for the entire gallery, at most twelve animated canvases, 30 draws/s. */
+export const MAX_PLAYING_PREVIEWS = 12;
 const players = new Set<(dt: number) => void>();
 let raf = 0,
   previous = 0;

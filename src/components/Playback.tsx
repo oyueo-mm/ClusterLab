@@ -10,7 +10,12 @@ import {
 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { ActivityStrip } from "./ActivityStrip";
+import { speedMultiplier } from "../engine/trace";
 import type { Experiment } from "../animation/useExperiment";
+const rate = (speed: number) => {
+  const value = speedMultiplier(speed);
+  return value < 10 ? +value.toFixed(1) : Math.round(value);
+};
 export function Playback({
   lab,
   compact = false,
@@ -89,6 +94,7 @@ export function Playback({
         <button
           title="처음으로"
           aria-label="처음으로"
+          disabled={!trace}
           onClick={() => action(0)}
         >
           <ChevronsLeft size={20} />
@@ -96,6 +102,7 @@ export function Playback({
         <button
           title="한 단계 뒤로"
           aria-label="한 단계 뒤로"
+          disabled={!trace}
           onClick={() => action(Math.ceil(position) - 1)}
         >
           <ChevronLeft size={20} />
@@ -111,6 +118,7 @@ export function Playback({
         <button
           title="한 단계 앞으로"
           aria-label="한 단계 앞으로"
+          disabled={!trace}
           onClick={() => action(Math.floor(position) + 1)}
         >
           <ChevronRight size={20} />
@@ -118,6 +126,7 @@ export function Playback({
         <button
           title="마지막으로"
           aria-label="마지막으로"
+          disabled={!trace}
           onClick={() => action(max)}
         >
           <ChevronsRight size={20} />
@@ -144,7 +153,7 @@ export function Playback({
             value={lab.speed}
             onChange={(e) => lab.setSpeed(+e.target.value)}
           />
-          <b>{lab.speed}</b>
+          <b>{rate(lab.speed)}×</b>
         </label>
         <button
           className={lab.loop ? "active" : ""}

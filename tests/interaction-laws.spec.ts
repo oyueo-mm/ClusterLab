@@ -57,7 +57,7 @@ test("finder answers one question with one computed recommendation", async ({
   );
   await page.keyboard.press("ArrowDown");
   await expect(answer.getByRole("heading")).toContainText("K-Shape");
-  await answer.getByRole("link", { name: "K-Shape 실험하기" }).click();
+  await answer.getByRole("link", { name: "K-Shape 시뮬레이션" }).click();
   await expect(page.getByLabel("알고리즘 선택", { exact: true })).toHaveText(
     "K-Shape",
   );
@@ -98,4 +98,19 @@ test("media keys drive playback; the end reports the result and keeps the same p
   await expect(
     lab.getByRole("tab", { name: "분석", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
+});
+test("share copies the address of the simulation on screen", async ({
+  page,
+}, info) => {
+  test.skip(
+    info.project.name !== "chromium",
+    "Phones use the system share sheet.",
+  );
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("#/lab/DBSCAN");
+  await page.getByRole("button", { name: "공유", exact: true }).click();
+  await expect(page.locator(".toast")).toContainText("링크를 복사했습니다");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /#\/lab\/DBSCAN$/,
+  );
 });

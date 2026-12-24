@@ -1,12 +1,21 @@
+import { Scan } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Algorithm, Point, Trace } from "../engine/types";
 import { emptyState } from "../engine/types";
 import { stateAt } from "../engine/trace";
 import { draw, unproject, type View } from "../animation/renderer";
+import { LabelFlow } from "../animation/labelFlow";
+import { traceIdentity } from "../animation/identity";
 import { PointStroke } from "../editor/stroke";
 import { TypicalityInspector } from "./TypicalityInspector";
-/** Home plates are not zoomable, so frame the data instead of the unit square. */
-function fitView(points: Point[], w: number, h: number): View {
+/** Frame the data instead of the unit square, so it fills the stage. */
+function fitView(
+  points: Point[],
+  w: number,
+  h: number,
+  marginX: number,
+  marginY: number,
+): View {
   const xs = points.map((p) => p.x),
     ys = points.map((p) => p.y),
     left = Math.min(...xs),
@@ -18,8 +27,8 @@ function fitView(points: Point[], w: number, h: number): View {
       0.5,
       Math.min(
         2,
-        (w - Math.min(104, w * 0.36)) / Math.max(0.1, right - left) / base,
-        (h - Math.min(112, h * 0.44)) / Math.max(0.1, top - bottom) / base,
+        (w - marginX) / Math.max(0.1, right - left) / base,
+        (h - marginY) / Math.max(0.1, top - bottom) / base,
       ),
     );
   return {
@@ -80,9 +89,10 @@ export function Canvas(props: Props) {
     view = useRef<View>({ zoom: 1, panX: 0, panY: 0 }),
     drag = useRef<Gesture | null>(null),
     preview = useRef<Point[] | null>(null),
+    /** The person zoomed or panned: keep their view until they ask to refit. */
+    touched = useRef(false),
     pointers = useRef(new Map<number, { x: number; y: number }>()),
-    pinch = useRef(0),
-    [fps, setFps] = useState(0);
+    pinch = useRef(0);
   latest.current = { ...props, constraintLines };
   const finish = useCallback((commit: boolean, release = true) => {
     const gesture = drag.current;
@@ -129,9 +139,7 @@ export function Canvas(props: Props) {
     // Never render its Gaussian with a placeholder 1x1 viewport (negative radii).
     let w = 0,
       h = 0,
-      frame = 0,
-      last = 0,
-      frames = 0;
+      frame = 0;
     let cache: {
       trace: Trace | null;
       points: Point[];
@@ -139,6 +147,9 @@ export function Canvas(props: Props) {
       from: ReturnType<typeof emptyState>;
       to: ReturnType<typeof emptyState>;
     } | null = null;
+    const flow = new LabelFlow();
+    let identity: ReturnType<typeof traceIdentity> = null;
+    let identified: Trace | null = null;
     let fitted: { points: Point[]; w: number; h: number } | null = null;
     const observer = new ResizeObserver((entries) => {
       const rect = entries[0].contentRect;
@@ -184,13 +195,32 @@ export function Canvas(props: Props) {
           to = p.trace ? stateAt(p.trace, index + 1) : from;
         cache = { trace: p.trace, points, index, from, to };
       }
+      if (identified !== p.trace) {
+        identified = p.trace;
+        identity = p.trace ? traceIdentity(p.trace) : null;
+      }
+      const target = position > index ? index + 1 : index;
+      flow.update(
+        identity?.(target) ?? (position > index ? cache.to : cache.from).labels,
+        now,
+        reducedMotion.matches,
+      );
+      if (touched.current) fitted = null;
       if (
-        p.minimal &&
+        (p.minimal || (!p.edit && !touched.current)) &&
         points.length &&
         (fitted?.points !== points || fitted.w !== w || fitted.h !== h)
       ) {
         fitted = { points, w, h };
-        view.current = fitView(points, w, h);
+        view.current = p.minimal
+          ? fitView(
+              points,
+              w,
+              h,
+              Math.min(104, w * 0.36),
+              Math.min(112, h * 0.44),
+            )
+          : fitView(points, w, h, 128, Math.min(156, h * 0.34));
       }
       const ctx = canvas.getContext("2d")!;
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
@@ -211,20 +241,16 @@ export function Canvas(props: Props) {
           minimal: p.minimal,
           nativeAxes: p.nativeAxes,
           constraintLines: p.constraintLines,
+          flow,
         },
       );
-      frames++;
-      if (now - last > 1000) {
-        setFps(Math.round((frames * 1000) / (now - last)));
-        frames = 0;
-        last = now;
-      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       cancelInput();
+      touched.current = true;
       const previous = view.current.zoom;
       view.current.zoom = Math.max(
         0.5,
@@ -393,6 +419,7 @@ export function Canvas(props: Props) {
           if (pointers.current.size === 2) {
             const [a, b] = [...pointers.current.values()],
               d = Math.hypot(a.x - b.x, a.y - b.y);
+            touched.current = true;
             if (pinch.current)
               view.current.zoom = Math.max(
                 0.5,
@@ -450,6 +477,7 @@ export function Canvas(props: Props) {
                 .filter((i) => i >= 0),
             );
           } else if (d.mode === "panning") {
+            touched.current = true;
             view.current.panX = d.pan.panX + q.x - d.x;
             view.current.panY = d.pan.panY + q.y - d.y;
           }
@@ -488,20 +516,17 @@ export function Canvas(props: Props) {
           />
         )}
       {!props.minimal && (
-        <div className="canvas-corner">
-          <span className="live-dot" /> {fps} FPS
-        </div>
-      )}
-      {!props.minimal && (
         <button
           className="view-reset"
           onClick={() => {
             cancelInput();
+            touched.current = false;
             view.current = { zoom: 1, panX: 0, panY: 0 };
           }}
-          title="확대·이동 초기화"
+          title="화면에 맞추기"
+          aria-label="화면에 맞추기"
         >
-          좌표 초기화 ↺
+          <Scan size={20} aria-hidden="true" />
         </button>
       )}
     </div>

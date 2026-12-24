@@ -48,7 +48,7 @@ test("home introduces itself, then shows all four live answers side by side", as
       }).toPass({ timeout: 3000 });
     }
   await page
-    .getByRole("button", { name: "실험 시작하기", exact: true })
+    .getByRole("button", { name: "시뮬레이션 시작", exact: true })
     .click();
   await expect(page.getByLabel("알고리즘 선택")).toBeVisible();
 });

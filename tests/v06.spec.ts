@@ -262,7 +262,7 @@ test.describe("v0.6 desktop editing", () => {
       expect(await readPoints(page)).toEqual(fixture);
       await page
         .locator(".editor-stage")
-        .getByTitle("확대·이동 초기화", { exact: true })
+        .getByTitle("화면에 맞추기", { exact: true })
         .click();
     }
     await undo(page);
@@ -535,6 +535,8 @@ test.describe("v0.6 desktop editing", () => {
     await count(page, 0);
     await begin();
     await page.goto("#lab");
+    // The hash changes before React leaves the editor; release only after it has.
+    await expect(page.locator(".data-page")).toHaveCount(0);
     await page.mouse.up();
     await page.goto("#data");
     await count(page, 0);

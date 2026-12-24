@@ -7,7 +7,6 @@ import { registry } from "../engine/registry";
 export function RunResult({
   algorithm,
   state,
-  steps,
   suggestion,
   onSuggestion,
   onAnalyze,
@@ -15,7 +14,6 @@ export function RunResult({
 }: {
   algorithm: Algorithm;
   state: State;
-  steps: number;
   suggestion?: Algorithm;
   onSuggestion?: (algorithm: Algorithm) => void;
   onAnalyze: () => void;
@@ -37,8 +35,7 @@ export function RunResult({
               : "묶을 만한 군집이 없었어요"}
         </b>
         <span>
-          {steps.toLocaleString()}단계
-          {left > 0 && `, ${registry[algorithm].unassignedLabel} ${left}개`}
+          {left > 0 && `${registry[algorithm].unassignedLabel} ${left}개`}
         </span>
       </p>
       <div>

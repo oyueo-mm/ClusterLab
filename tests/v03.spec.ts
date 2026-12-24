@@ -29,7 +29,7 @@ test("one bundled typeface, one filled action and colour reserved for clusters",
     };
   });
   expect(result.loaded).toBe(true);
-  expect(result.filled).toEqual(["실험 시작하기"]);
+  expect(result.filled).toEqual(["도감 보기"]);
   expect(result.spread).toBeLessThan(30);
   expect(result.overflow).toBe(false);
   // Every cluster colour keeps 3:1 against the plotting sheet.
@@ -53,14 +53,14 @@ test("font failure uses fallbacks without clipping or disabling navigation", asy
   await page.route("**/fonts/*", (route) => route.abort());
   await page.goto("");
   await expect(
-    page.getByRole("heading", { name: "같은 점, 다른 답.", exact: true }),
+    page.getByRole("heading", { name: "군집화 알고리즘 도감", exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.getByRole("button", { name: "실험 시작하기" }).click();
+  await page.getByRole("button", { name: "시뮬레이션 시작" }).click();
   await expect(page.getByLabel("알고리즘 선택")).toBeVisible();
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
 });

@@ -1,3 +1,5 @@
+import { palette } from "./palette";
+import type { LabelFlow } from "./labelFlow";
 import { ease } from "../engine/trace";
 import type { Point, State, Algorithm, Center } from "../engine/types";
 import { projectedCenters } from "../engine/ndMath";
@@ -23,16 +25,6 @@ export function interpolateCenters(
     };
   });
 }
-export const palette = [
-  "#12946d",
-  "#d06200",
-  "#1677e0",
-  "#b924a1",
-  "#6a45e0",
-  "#e5264f",
-  "#c94fd6",
-  "#177820",
-];
 /** Every plotting surface is one pale sheet; each `palette` colour keeps 3:1 on it. */
 export const field = {
   ground: "#eef2f8",
@@ -46,6 +38,7 @@ export const field = {
   warn: "#a35200",
   alert: "#c2183f",
 } as const;
+export { palette };
 const rgb = (hex: string) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const blend = (a: string, b: string, t: number) => {
@@ -72,6 +65,8 @@ export interface TerritoryPoint {
   y: number;
   from: number;
   to: number;
+  /** Own progress of this point, when it differs from the shared one. */
+  at?: number;
 }
 /**
  * Political-map regions around assigned points, in pixels. Large discs are painted
@@ -95,8 +90,9 @@ export function drawTerritory(
   for (const p of points) {
     if (p.from === p.to) add(p.to, p.x, p.y, 1);
     else {
-      add(p.from, p.x, p.y, 1 - progress);
-      add(p.to, p.x, p.y, progress);
+      const at = p.at ?? progress;
+      add(p.from, p.x, p.y, 1 - at);
+      add(p.to, p.x, p.y, at);
     }
   }
   const layer = (grow: number, share: number, amount: number) => {
@@ -129,6 +125,8 @@ export interface DrawOptions {
   minimal?: boolean;
   nativeAxes?: [number, number];
   constraintLines?: "original" | "violated" | "none";
+  /** Wall-clock easing of display labels; falls back to the step fraction. */
+  flow?: LabelFlow;
 }
 export function draw(
   ctx: CanvasRenderingContext2D,
@@ -148,6 +146,8 @@ export function draw(
     ox = w / 2 + panX - scale / 2,
     oy = h / 2 + panY - scale / 2;
   const xy = (p: Point) => [ox + p.x * scale, oy + (1 - p.y) * scale];
+  const flow =
+    options.flow?.to.length === points.length ? options.flow : undefined;
   ctx.clearRect(0, 0, w, h);
   ctx.fillStyle = field.ground;
   ctx.fillRect(0, 0, w, h);
@@ -155,7 +155,15 @@ export function draw(
     ctx,
     points.map((p, i) => {
       const [x, y] = xy(p);
-      return { x, y, from: from.labels[i], to: to.labels[i] };
+      return flow
+        ? {
+            x,
+            y,
+            from: flow.from[i],
+            to: flow.to[i],
+            at: flow.progress(i, options.time),
+          }
+        : { x, y, from: from.labels[i], to: to.labels[i] };
     }),
     e,
     scale * (options.minimal ? 0.075 : 0.055),
@@ -543,8 +551,9 @@ export function draw(
   for (let i = 0; i < points.length; i += stride) {
     const [x, y] = xy(points[i]);
     if (x < -8 || x > w + 8 || y < -8 || y > h + 8) continue;
-    let a = color(from.labels[i]),
-      b = color(to.labels[i]);
+    let a = color(flow ? flow.from[i] : from.labels[i]),
+      b = color(flow ? flow.to[i] : to.labels[i]),
+      shade = flow ? flow.progress(i, options.time) : e;
     if (to.responsibilities[i]?.length) {
       const mix = (row: number[]) => {
         const c = [0, 0, 0];
@@ -566,10 +575,16 @@ export function draw(
       };
       a = from.responsibilities[i] ? mix(from.responsibilities[i]) : a;
       b = mix(to.responsibilities[i]);
+      shade = e;
     }
-    ctx.fillStyle = blend(a, b, e);
+    ctx.fillStyle = blend(a, b, shade);
     const highlighted = focusedPoints.has(i),
-      base = points.length > 1500 ? 3.4 : 4.4,
+      base =
+        points.length > 1500
+          ? 3.4
+          : points.length > 400 || options.minimal
+            ? 4.4
+            : Math.max(4.4, Math.min(6.4, scale / 100)),
       r = highlighted ? base + 1 + Math.sin(t * Math.PI) * 1.5 : base;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -592,7 +607,7 @@ export function draw(
     if (to.roles[i] === "core") {
       ctx.beginPath();
       ctx.arc(x, y, r + 2.2, 0, Math.PI * 2);
-      ctx.strokeStyle = blend(a, b, e);
+      ctx.strokeStyle = blend(a, b, shade);
       ctx.stroke();
     }
     if (to.labels[i] === -1) {

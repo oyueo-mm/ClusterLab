@@ -61,6 +61,7 @@ import { historyShortcut, type EditorSnapshot } from "./editor/history";
 import { TopBar } from "./components/TopBar";
 import { CommandSearch } from "./components/CommandSearch";
 import { NumberField } from "./components/NumberField";
+import { StepCaption } from "./components/StepCaption";
 import { RunResult } from "./components/RunResult";
 import metadata from "./data/catalogMetadata.json";
 import { Recommendations } from "./components/Recommendations";
@@ -125,8 +126,8 @@ export default function App() {
     window.scrollTo({ top: 0 });
     document.title =
       page === "home"
-        ? "ClusterLab · 인터랙티브 군집화 알고리즘 백과사전"
-        : `${page === "lab" || page === "structured" ? algorithm : page === "guide" ? `${guideAlgorithm} 가이드` : page === "catalog" ? "알고리즘 도감" : page === "compare" ? "알고리즘 비교" : "데이터 편집"} · ClusterLab`;
+        ? "ClusterLab · 군집화 알고리즘 도감과 시뮬레이션"
+        : `${page === "lab" || page === "structured" ? `${algorithm} 시뮬레이션` : page === "guide" ? `${guideAlgorithm} 가이드` : page === "catalog" ? "군집화 알고리즘 도감" : page === "compare" ? "알고리즘 비교" : "데이터 편집"} · ClusterLab`;
   }, [page, algorithm, guideAlgorithm]);
   useEffect(() => {
     writePreference(`params:${algorithm}`, params);
@@ -389,17 +390,9 @@ export default function App() {
         )
       ],
     clusters = clusterCount(state);
-  const legendValues = (
-    algorithm === "LVQ"
-      ? [
-          ...new Set(
-            points.flatMap((p) => (p.label === undefined ? [] : [p.label])),
-          ),
-        ]
-      : clusters
-        ? [...new Set(state.labels.filter((l) => l >= 0))]
-        : []
-  )
+  const classValues = [
+    ...new Set(points.flatMap((p) => (p.label === undefined ? [] : [p.label]))),
+  ]
     .sort((a, b) => a - b)
     .slice(0, 8);
   useEffect(() => {
@@ -511,6 +504,20 @@ export default function App() {
     const timer = setTimeout(() => setNotice(""), 6000);
     return () => clearTimeout(timer);
   }, [notice]);
+  const share = async () => {
+    const link = { title: document.title, url: location.href };
+    try {
+      if (matchMedia("(pointer: coarse)").matches && navigator.share)
+        await navigator.share(link);
+      else {
+        await navigator.clipboard.writeText(link.url);
+        setNotice("링크를 복사했습니다.");
+      }
+    } catch (error) {
+      if ((error as Error).name !== "AbortError")
+        setNotice(`이 주소를 복사해 주세요: ${link.url}`);
+    }
+  };
   const fileActions = (
     <>
       <div className="file-actions">
@@ -536,8 +543,7 @@ export default function App() {
         </button>
       </div>
       <p className="small">
-        CSV 열은 x, y, label, features입니다. 범주형 속성은 세미콜론으로
-        구분하고, 라벨과 속성은 자동으로 만들지 않습니다.
+        CSV 열: x, y, label, features. 데이터는 이 브라우저에만 저장됩니다.
       </p>
     </>
   );
@@ -560,7 +566,12 @@ export default function App() {
       >
         본문으로 이동
       </a>
-      <TopBar page={page} go={go} onSearch={() => setSearching(true)} />
+      <TopBar
+        page={page}
+        go={go}
+        onSearch={() => setSearching(true)}
+        onShare={share}
+      />
       {searching && (
         <CommandSearch
           onClose={() => setSearching(false)}
@@ -680,12 +691,6 @@ export default function App() {
                         <RefreshCw size={18} />
                       </button>
                     </div>
-                    <p className="small">
-                      지금 {points.length}개 점 ·{" "}
-                      {preset
-                        ? (datasetRegistry[preset]?.name ?? preset)
-                        : "사용자 데이터"}
-                    </p>
                   </section>
                   <section className="panel-section">
                     <h3>캔버스에서 직접 고치기</h3>
@@ -903,79 +908,72 @@ export default function App() {
                   onChange={setPoints}
                   label={label}
                 />
-                <div className="canvas-legend">
-                  <span className="point-count">{points.length} points</span>
-                  <span className="status">
-                    {lab.busy
-                      ? "계산 중"
-                      : lab.playing
-                        ? "재생 중"
-                        : lab.position >= (lab.trace?.steps.length ?? Infinity)
-                          ? "완료"
-                          : "준비됨"}
-                  </span>
-                  {legendValues.map((value) => (
-                    <span key={value}>
-                      <i
-                        style={{ background: palette[value % palette.length] }}
-                      />
-                      {algorithm === "LVQ"
-                        ? "클래스"
-                        : isPrototypeAlgorithm(algorithm)
-                          ? "뉴런"
-                          : "군집"}{" "}
-                      {algorithm === "LVQ" ? value : value + 1}
+                <div className="stage-bar">
+                  <div className="canvas-legend">
+                    <span className="point-count">{points.length} points</span>
+                    <span className="status">
+                      {lab.busy
+                        ? "계산 중"
+                        : lab.playing
+                          ? "재생 중"
+                          : lab.position >=
+                              (lab.trace?.steps.length ?? Infinity)
+                            ? "완료"
+                            : "준비됨"}
                     </span>
-                  ))}
-                  <span className="legend-hint">
-                    휠·핀치로 확대 / 드래그로 이동
-                  </span>
+                    {algorithm === "LVQ"
+                      ? classValues.map((value) => (
+                          <span key={value}>
+                            <i
+                              style={{
+                                background: palette[value % palette.length],
+                              }}
+                            />
+                            클래스 {value}
+                          </span>
+                        ))
+                      : !finished &&
+                        clusters > 0 && (
+                          <span>
+                            {isPrototypeAlgorithm(algorithm) ? "뉴런" : "군집"}{" "}
+                            <b>{clusters}</b>
+                          </span>
+                        )}
+                  </div>
+                  {finished && (
+                    <RunResult
+                      algorithm={algorithm}
+                      state={state}
+                      suggestion={suggestion}
+                      onSuggestion={(next) => {
+                        ownPoints();
+                        changeAlgorithm(next);
+                      }}
+                      onAnalyze={() => {
+                        setLabTab("analysis");
+                        window.dispatchEvent(new Event("clusterlab:analysis"));
+                      }}
+                      onReplay={() => {
+                        lab.seek(0);
+                        lab.setPlaying(true);
+                      }}
+                    />
+                  )}
                 </div>
                 <div className="playback-dock">
                   <Playback lab={lab} shortcuts />
                 </div>
-                {finished && (
-                  <RunResult
-                    algorithm={algorithm}
-                    state={state}
-                    steps={lab.trace!.steps.length}
-                    suggestion={suggestion}
-                    onSuggestion={(next) => {
-                      ownPoints();
-                      changeAlgorithm(next);
-                    }}
-                    onAnalyze={() => {
-                      setLabTab("analysis");
-                      window.dispatchEvent(new Event("clusterlab:analysis"));
-                    }}
-                    onReplay={() => {
-                      lab.seek(0);
-                      lab.setPlaying(true);
-                    }}
-                  />
-                )}
-                <div className="step-explanation">
-                  <span className="step-label">
-                    STEP {Math.floor(lab.position).toString().padStart(3, "0")}
-                  </span>
-                  <div>
-                    <b>
-                      {lab.busy
-                        ? lab.progress
-                        : activeStep?.kind === "finish"
-                          ? "실험 완료"
-                          : `${algorithm} · ${activeStep?.kind ?? "초기 상태"}`}
-                    </b>
-                    <p aria-live="polite">
-                      {lab.error ||
+                <StepCaption
+                  playing={lab.playing}
+                  kind={activeStep?.kind}
+                  text={
+                    lab.busy
+                      ? lab.progress
+                      : lab.error ||
                         activeStep?.description ||
-                        "재생을 눌러 알고리즘의 내부 연산을 관찰하세요."}
-                    </p>
-                  </div>
-                  <span className="event-tag">
-                    {activeStep?.kind ?? "ready"}
-                  </span>
-                </div>
+                        "재생을 눌러 시작하세요."
+                  }
+                />
               </section>
             </LabWorkspace>
           </div>
@@ -983,10 +981,6 @@ export default function App() {
             <div className="data-page">
               <header className="page-intro">
                 <h1>데이터</h1>
-                <p>
-                  프리셋을 고르거나 캔버스에 직접 점을 찍으세요. 여기서 만든
-                  데이터는 실험실과 비교 화면에 그대로 이어집니다.
-                </p>
               </header>
               <div className="data-editor-layout">
                 <section className="editor-stage">
@@ -995,7 +989,7 @@ export default function App() {
                       className="primary editor-experiment"
                       onClick={() => go("lab")}
                     >
-                      이 데이터로 실험 <ArrowRight size={16} />
+                      시뮬레이션 시작 <ArrowRight size={16} />
                     </button>
                     <div
                       className="editor-history"
@@ -1094,7 +1088,6 @@ export default function App() {
                     프리셋 갤러리{" "}
                     <span className="count-badge">{presets.length}</span>
                   </h2>
-                  <p>모양과 데이터 유형에 맞는 알고리즘을 찾아보세요.</p>
                 </div>
                 <label className="search">
                   <Search size={16} />
@@ -1126,13 +1119,6 @@ export default function App() {
                           {preset === p[0] && <Check size={15} />}
                         </h3>
                         <p>{p[2]}</p>
-                        <span>
-                          {p[0].startsWith("categorical")
-                            ? "범주형 · ROCK 호환"
-                            : p[0].startsWith("labeled")
-                              ? "라벨 있음 · LVQ 호환"
-                              : "수치형 · LVQ/ROCK 입력 미충족"}
-                        </span>
                       </div>
                     </button>
                   ))}
@@ -1143,10 +1129,6 @@ export default function App() {
             <div className="compare-page">
               <header className="page-intro">
                 <h1>비교</h1>
-                <p>
-                  같은 데이터를 나란히 놓고 동시에 재생해 보세요. 어디서 답이
-                  갈리는지 바로 보입니다.
-                </p>
               </header>
               <div className="segmented">
                 <button
@@ -1164,9 +1146,7 @@ export default function App() {
               </div>
               {modernCompare ? (
                 <Suspense
-                  fallback={
-                    <p role="status">비교 실험실을 불러오는 중입니다.</p>
-                  }
+                  fallback={<p role="status">비교 화면을 불러오는 중입니다.</p>}
                 >
                   <CompareWorkbench
                     initialAlgorithms={compareRequest?.algorithms}
@@ -1203,7 +1183,7 @@ export default function App() {
                         {presetOptions}
                       </select>
                     </label>
-                    <span>{points.length} points · 실험실과 데이터 공유</span>
+                    <span>{points.length} points</span>
                   </div>
                   <div className="compare-grid">
                     {Array.from({ length: compareCount }, (_, i) => (

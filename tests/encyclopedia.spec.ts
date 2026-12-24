@@ -6,11 +6,11 @@ test("home offers one finder and nine families, and catalog filters are shareabl
   page,
 }) => {
   await page.goto("");
-  await expect(page.locator(".hero h1")).toHaveText("같은 점, 다른 답.");
+  await expect(page.locator(".hero h1")).toHaveText("군집화 알고리즘 도감");
   await expect(page.locator(".home-demo")).toHaveCount(4);
   await expect(page.getByRole("radio")).toHaveCount(6);
   await expect(page.locator(".category-card")).toHaveCount(9);
-  await page.getByRole("button", { name: "알고리즘 둘러보기" }).click();
+  await page.getByRole("button", { name: "도감 보기" }).click();
   await expect(page.locator(".shelf")).toHaveCount(9);
   await page.getByRole("button", { name: /^밀도 기반/ }).click();
   await page.getByLabel("노이즈 지원", { exact: true }).check();

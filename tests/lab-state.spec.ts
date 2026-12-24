@@ -108,9 +108,7 @@ test("catalog entry selects the algorithm default until a user owns the point da
   page,
 }) => {
   await page.goto("");
-  await page
-    .getByRole("button", { name: "알고리즘 둘러보기", exact: true })
-    .click();
+  await page.getByRole("button", { name: "도감 보기", exact: true }).click();
   await page.getByLabel("알고리즘 검색", { exact: true }).fill("DBSCAN");
   await page
     .locator(".catalog-grid article")

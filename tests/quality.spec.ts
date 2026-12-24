@@ -50,7 +50,7 @@ test("home visual evidence and sustained animation frame timings", async ({
     path: `test-results/home-${info.project.name}.png`,
     fullPage: true,
   });
-  await page.getByRole("button", { name: "실험 시작하기" }).click();
+  await page.getByRole("button", { name: "시뮬레이션 시작" }).click();
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
   await page.getByLabel("재생", { exact: true }).click();
   const timings = await page.evaluate(

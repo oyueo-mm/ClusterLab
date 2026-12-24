@@ -123,7 +123,7 @@ test("100k import has no truncation and cancellation actually terminates its wor
     "100000개 데이터",
   );
   await page
-    .getByRole("button", { name: "이 데이터로 실험", exact: true })
+    .getByRole("button", { name: "시뮬레이션 시작", exact: true })
     .click();
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
   await chooseAlgorithm(page, "GMM");

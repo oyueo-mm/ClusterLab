@@ -50,6 +50,7 @@
   gap: 4px;
 }
 .topnav button {
+  white-space: nowrap;
   position: relative;
   min-height: 100%;
   padding: 0 16px;
@@ -59,8 +60,7 @@
   font-size: 16px;
   color: var(--ink-2);
 }
-.topnav button > svg,
-.topnav .tab-home {
+.topnav button > svg {
   display: none;
 }
 .topnav button:hover {
@@ -79,7 +79,9 @@
 }
 .search-trigger {
   margin-left: auto;
-  min-width: 260px;
+  flex: 0 1 260px;
+  min-width: 0;
+  white-space: nowrap;
   justify-content: flex-start;
   background: var(--sheet);
   border-color: transparent;
@@ -92,6 +94,11 @@
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   font: 600 13px/22px var(--font);
+}
+.topbar .share {
+  min-width: var(--target);
+  padding: 8px;
+  border-color: transparent;
 }
 .workspace {
   flex: 1;
@@ -219,6 +226,7 @@
     gap: 12px;
   }
   .search-trigger {
+    flex: none;
     min-width: var(--target);
     padding: 8px 12px;
   }
@@ -235,8 +243,7 @@
     background: var(--paper);
     border-top: 1px solid var(--line);
   }
-  .topnav button,
-  .topnav .tab-home {
+  .topnav button {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -250,11 +257,11 @@
   .topnav button[aria-current]::after {
     inset: -1px 28% auto;
   }
-  .toast {
-    bottom: calc(76px + env(safe-area-inset-bottom));
-  }
 }
 @media (max-width: 380px) {
+  .search-trigger span {
+    display: none;
+  }
   .brand span {
     font-size: 18px;
   }

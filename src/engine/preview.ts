@@ -217,9 +217,36 @@ export function compactPreview(trace: Trace): PreviewClip {
       selected.add(i + 1);
     if (typeof phase === "string") phases.add(phase);
   });
+  // Spend the remaining frames where points actually change hands, so a loop moves
+  // evenly instead of waiting through stretches where nothing happens.
   const remaining = MAX_PREVIEW_FRAMES - selected.size;
-  for (let i = 1; i <= remaining; i++)
-    selected.add(Math.round((i * trace.steps.length) / (remaining + 1)));
+  let labels = trace.initial.labels;
+  const moved = trace.steps.map((s) => {
+    if (s.labelChanges) {
+      if (s.labelChanges.length) {
+        labels = [...labels];
+        for (const c of s.labelChanges) labels[c.index] = c.after;
+      }
+      return s.labelChanges.length;
+    }
+    const next = s.patch.labels;
+    if (!next) return 0;
+    const count = next.reduce((n, v, i) => n + +(v !== labels[i]), 0);
+    labels = next;
+    return count;
+  });
+  const total = moved.reduce((a, b) => a + b, 0),
+    even = total ? 0.4 : 1;
+  let progress = 0,
+    due = 1;
+  moved.forEach((count, i) => {
+    progress +=
+      even / moved.length + (total ? ((1 - even) * count) / total : 0);
+    if (due <= remaining && progress >= due / (remaining + 1)) {
+      selected.add(i + 1);
+      while (due <= remaining && progress >= due / (remaining + 1)) due++;
+    }
+  });
   const frames = [previewFrame(trace.initial, 0, "initial", "초기 입력")];
   let state = trace.initial;
   trace.steps.forEach((s, i) => {
