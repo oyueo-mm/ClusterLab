@@ -1,6 +1,7 @@
 import type { Algorithm } from "../engine/types";
-import { nextLessons } from "./lessons/next";
-import { moreLessons } from "./lessons/more";
+import type { MoreId } from "../engine/more/ids";
+import type { nextLessons } from "./lessons/next";
+import type { Lesson } from "./lessons/types";
 import { algorithmFamilies } from "./algorithmFamilies";
 /** Brief introductions; full structured textbook lives in lessons/. */
 export interface Guide {
@@ -10,19 +11,17 @@ export interface Guide {
   pros: string;
   cons: string;
 }
-export const guides: Record<Algorithm, Guide> = {
-  ...(Object.fromEntries(
-    Object.entries({ ...nextLessons, ...moreLessons }).map(([id, lesson]) => [
-      id,
-      {
-        family: algorithmFamilies[id as Algorithm],
-        intro: lesson.purpose,
-        steps: lesson.operations.map((op) => op.title),
-        pros: lesson.analogy,
-        cons: lesson.complexity.cost,
-      },
-    ]),
-  ) as Record<keyof typeof nextLessons | keyof typeof moreLessons, Guide>),
+type Written = Exclude<Algorithm, MoreId | keyof typeof nextLessons>;
+/** Later lessons carry their own introduction. */
+export const guideOf = (algorithm: Algorithm, lesson: Lesson): Guide =>
+  written[algorithm as Written] ?? {
+    family: algorithmFamilies[algorithm],
+    intro: lesson.purpose,
+    steps: lesson.operations.map((op) => op.title),
+    pros: lesson.analogy,
+    cons: lesson.complexity.cost,
+  };
+const written: Record<Written, Guide> = {
   "K-Medians": {
     family: "중앙값·L1",
     intro:

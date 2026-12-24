@@ -9,8 +9,9 @@ import type { PresetId } from "../../data/presets";
 import { presets } from "../../data/presets";
 import { searchAlgorithms } from "../../data/search";
 import { categories, categoryOf } from "../../navigation/categories";
-import { guides } from "../../data/guides";
-import { lessons } from "../../data/lessons";
+import { guideOf } from "../../data/guides";
+import { lessonNow, loadLesson } from "../../data/lessons/load";
+import type { Lesson } from "../../data/lessons/types";
 import { Formula } from "./Formula";
 import { TraceLesson } from "./TraceLesson";
 import type { Dataset } from "../../engine/dataset";
@@ -27,12 +28,7 @@ const sections = [
   ["comparison", "다른 알고리즘과 비교"],
   ["references", "참고 문헌"],
 ] as const;
-export default function GuidePage({
-  algorithm,
-  onSelect,
-  onExperiment,
-  onCompare,
-}: {
+interface Props {
   algorithm: Algorithm;
   onSelect: (a: Algorithm) => void;
   onExperiment: (
@@ -43,14 +39,49 @@ export default function GuidePage({
     data?: Dataset,
   ) => void;
   onCompare: (pair: [Algorithm, Algorithm], preset: PresetId) => void;
-}) {
+}
+/** Keeps the page being read until the next lesson has arrived. */
+export default function GuidePage(props: Props) {
+  const { algorithm } = props;
+  const [loaded, setLoaded] = useState<{
+    algorithm: Algorithm;
+    lesson: Lesson;
+  } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const now = lessonNow(algorithm);
+  useEffect(() => {
+    if (lessonNow(algorithm)) return;
+    let current = true;
+    setFailed(false);
+    loadLesson(algorithm).then(
+      (lesson) => current && setLoaded({ algorithm, lesson }),
+      () => current && setFailed(true),
+    );
+    return () => {
+      current = false;
+    };
+  }, [algorithm]);
+  if (now) return <Guide {...props} lesson={now} />;
+  if (failed)
+    return <p role="alert">가이드를 불러오지 못했습니다. 새로고침해 주세요.</p>;
+  if (!loaded) return <p role="status">가이드를 불러오는 중입니다.</p>;
+  return (
+    <Guide {...props} algorithm={loaded.algorithm} lesson={loaded.lesson} />
+  );
+}
+function Guide({
+  algorithm,
+  lesson,
+  onSelect,
+  onExperiment,
+  onCompare,
+}: Props & { lesson: Lesson }) {
   const [advanced, setAdvanced] = useState(false),
     [active, setActive] = useState("overview");
   const [query, setQuery] = useState("");
   const found = searchAlgorithms(query);
   const article = useRef<HTMLElement>(null);
-  const lesson = lessons[algorithm],
-    guide = guides[algorithm];
+  const guide = guideOf(algorithm, lesson);
   useEffect(() => {
     setActive("overview");
     const observer = new IntersectionObserver(
