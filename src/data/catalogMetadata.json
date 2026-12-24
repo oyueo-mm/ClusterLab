@@ -1222,5 +1222,113 @@
     "related": ["DeepCluster", "DEC"],
     "category": "neural",
     "validation": "analytical-tests"
+  },
+  "Global K-Means": {
+    "summary": "모든 점을 새 중심의 자리로 시험하며 중심을 하나씩 더합니다. 무작위 시작점이 없어 언제 돌려도 같은 답이 나옵니다.",
+    "related": ["K-Means", "X-Means"],
+    "category": "centroid",
+    "validation": "independent-sklearn"
+  },
+  "Sparse K-Means": {
+    "summary": "군집을 가르는 데 쓸모 있는 열만 골라 K-평균을 합니다. 열은 많고 그 대부분이 잡음인 데이터를 위한 방법입니다.",
+    "related": ["K-Means", "Entropy-Weighted K-Means", "PROCLUS"],
+    "category": "centroid",
+    "validation": "independent-sklearn"
+  },
+  "Deterministic Annealing": {
+    "summary": "온도를 천천히 낮추면 하나이던 중심이 정해진 온도마다 갈라집니다. 무작위 시작점 없이 큰 무리부터 작은 무리까지 차례로 드러납니다.",
+    "related": ["K-Means", "Fuzzy C-Means", "X-Means"],
+    "category": "centroid",
+    "validation": "independent-numpy"
+  },
+  "Subtractive Clustering": {
+    "summary": "둘레에 점이 많은 점을 중심으로 뽑고 그 둘레의 점수를 깎아 다음 중심을 찾습니다. 군집 수 대신 반경 하나를 정합니다.",
+    "related": ["Canopy", "K-Means", "Density Peaks / CFSFDP"],
+    "category": "centroid",
+    "validation": "independent-numpy"
+  },
+  "QT Clustering": {
+    "summary": "지름이 한도를 넘지 않는 가장 큰 무리를 찾아 떼어 내기를 되풀이합니다. 어디에도 들지 못한 점은 억지로 넣지 않고 남깁니다.",
+    "related": ["DBSCAN", "Leader", "K-Means"],
+    "category": "centroid",
+    "validation": "independent-numpy"
+  },
+  "Fuzzy C-Shells": {
+    "summary": "속이 찬 덩어리가 아니라 원의 테두리를 군집으로 찾습니다. 군집마다 중심과 반지름을 가지므로 서로 엇갈린 고리도 나눕니다.",
+    "related": ["Fuzzy C-Means", "DBSCAN", "Spectral Clustering"],
+    "category": "fuzzy",
+    "validation": "independent-numpy"
+  },
+  "Border-Peeling": {
+    "summary": "가장자리의 점을 한 껍질씩 벗겨 군집의 중심부를 드러냅니다. 벗긴 점은 가까운 안쪽 점에 이어 두었다가 중심부의 군집을 따르게 합니다.",
+    "related": ["DBSCAN", "K-Means", "RNN-DBSCAN"],
+    "category": "density",
+    "validation": "independent-numpy"
+  },
+  "Blurring Mean Shift": {
+    "summary": "모든 점을 둘레의 평균 자리로 한꺼번에 옮기기를 되풀이합니다. 데이터 자체가 또렷해지면서 군집마다 한 자리로 모입니다.",
+    "related": ["Mean Shift", "SyncNet", "K-Means"],
+    "category": "density",
+    "validation": "analytical-tests"
+  },
+  "Robust Continuous Clustering": {
+    "summary": "점마다 둔 대표가 이웃의 대표와 서로 끌어당겨 뭉치게 합니다. 끝내 멀리 남은 연결은 힘을 잃게 해 다른 군집에 끌려가지 않습니다.",
+    "related": ["Convex Clustering", "K-Means"],
+    "category": "density",
+    "validation": "analytical-tests"
+  },
+  "Normalized Cut": {
+    "summary": "점들을 그래프로 보고 가장 싸게 끊기는 자리에서 둘로 자릅니다. 나뉜 조각을 다시 자르기를 되풀이하고, 자르는 값이 한도를 넘으면 멈춥니다.",
+    "related": ["Spectral Clustering", "Leading Eigenvector", "K-Means"],
+    "category": "graph",
+    "validation": "independent-numpy"
+  },
+  "Correlation Clustering": {
+    "summary": "쌍마다 매긴 '같다'와 '다르다' 판단을 가장 덜 어기도록 묶습니다. 군집 수도 거리도 필요 없이 판단이 군집 수를 정합니다.",
+    "related": ["Louvain", "PCKMeans"],
+    "category": "graph",
+    "validation": "analytical-tests"
+  },
+  "HCS": {
+    "summary": "그래프를 가장 적은 간선만 끊어 둘로 나누기를 되풀이합니다. 절반보다 많은 간선을 끊어야 갈라지는 덩어리는 군집으로 남깁니다.",
+    "related": ["Girvan–Newman", "MCODE", "Normalized Cut"],
+    "category": "graph",
+    "validation": "independent-networkx"
+  },
+  "TICC": {
+    "summary": "센서들이 함께 움직이는 방식으로 시간을 나눕니다. 값의 높낮이가 같아도 센서 사이의 관계가 달라지면 다른 군집이 됩니다.",
+    "related": ["GMM", "K-Means"],
+    "category": "special",
+    "validation": "independent-numpy"
+  },
+  "U-Shapelets": {
+    "summary": "시계열에 숨은 짧은 공통 모양을 찾아 묶습니다. 나머지 구간이 제각각이어도 한 조각이 닮으면 같은 군집이 됩니다.",
+    "related": ["K-Shape", "Soft-DTW K-Means"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "TRACLUS": {
+    "summary": "여러 경로가 함께 지난 구간을 찾습니다. 출발과 도착이 달라도 가운데 길을 함께 지났다면 그 부분만 묶습니다.",
+    "related": ["DBSCAN", "ST-DBSCAN"],
+    "category": "special",
+    "validation": "independent-sklearn"
+  },
+  "OPSM": {
+    "summary": "몇몇 열에서 값이 같은 순서로 커지는 행을 묶습니다. 값의 크기와 폭이 달라도 순서만 같으면 됩니다.",
+    "related": ["Cheng–Church Biclustering", "xMOTIFs"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "COOLCAT": {
+    "summary": "범주형 기록을 섞임이 가장 적게 느는 군집에 넣습니다. 섞임은 속성마다의 엔트로피로 재고, 잘 안 맞는 기록은 꺼내 다시 넣습니다.",
+    "related": ["K-Modes", "LIMBO", "Squeezer"],
+    "category": "special",
+    "validation": "analytical-tests"
+  },
+  "ClusterONE": {
+    "summary": "연결망에서 서로 겹치는 단백질 복합체를 찾습니다. 노드 하나에서 시작해 안쪽 연결의 몫이 커지는 동안 이웃을 넣고 뺍니다.",
+    "related": ["LFM", "MCODE"],
+    "category": "graph",
+    "validation": "analytical-tests"
   }
 }

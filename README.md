@@ -8,7 +8,7 @@
 
 **군집화 알고리즘 도감 & 시뮬레이션**
 
-알고리즘 202가지가 점을 나누는 과정을 한 단계씩 재생하고 되감아 봅니다.
+알고리즘 226가지가 점을 나누는 과정을 한 단계씩 재생하고 되감아 봅니다.
 
 [**도감**](https://oyueo-mm.github.io/ClusterLab/#/catalog) &nbsp;·&nbsp; [**시뮬레이션**](https://oyueo-mm.github.io/ClusterLab/#/lab/K-Means) &nbsp;·&nbsp; [비교](https://oyueo-mm.github.io/ClusterLab/#/compare)
 

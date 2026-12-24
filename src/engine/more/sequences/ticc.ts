@@ -13,11 +13,10 @@
  * cluster with the largest covariance.
  */
 import type { MoreEngine } from "../spec";
-import type { Center } from "../../types";
 import { random } from "../../math";
 import { symmetricEigen } from "../../linalg";
 import { compactLabels, meanOf, narrator, UNSEEN, wholeK } from "../kit";
-import { streamOf, whole, scaleOf } from "../density/common";
+import { streamOf, whole } from "../density/common";
 import {
   argmax,
   cholesky,
@@ -220,7 +219,7 @@ const correlation = (s: Matrix, a: number, b: number) =>
   s[a][b] / Math.sqrt(s[a][a] * s[b][b]);
 
 export const ticc: MoreEngine = (points, o, r, input) => {
-  const { rows, project } = streamOf(points, input),
+  const { rows } = streamOf(points, input),
     n = rows.length,
     sensors = rows[0].length,
     w = Math.min(whole(o.walkSteps, 1, "창 길이"), Math.max(1, n - 1)),
@@ -243,13 +242,13 @@ export const ticc: MoreEngine = (points, o, r, input) => {
         Math.sqrt(rows.reduce((s, x) => s + (x[j] - m) ** 2, 0) / n) || 1,
     ),
     tidy = rows.map((x) => x.map((v, j) => (v - middle[j]) / spread[j])),
-    windows = windowsOf(tidy, w),
-    scale = scaleOf(points, rows);
-  const chart = (labels: number[]) => ({
-    title: "시간 순서로 본 첫째 센서",
-    values: tidy.map((x) => x[0]),
-    labels: [...labels],
-  });
+    windows = windowsOf(tidy, w);
+  // The clusters overlap in sensor space; along time they are stretches.
+  const reach = tidy.reduce((m, x) => Math.max(m, Math.abs(x[0])), 1),
+    timeline = {
+      embedding: tidy.map((x, t) => [t / Math.max(1, n - 1), x[0] / reach / 5]),
+      embeddingTitle: "시간 순서로 본 첫째 센서",
+    };
   /** Steps without a full window follow the step before them. */
   const extend = (path: number[]) =>
     rows.map((_, t) => path[Math.min(t, path.length - 1)]);
@@ -259,7 +258,7 @@ export const ticc: MoreEngine = (points, o, r, input) => {
     "windows",
     `센서마다 평균 0, 표준편차 1로 맞추고 이어진 ${w}개 시점을 한 창으로 묶습니다.`,
     { labels, metricName: "전체 비용" },
-    { bars: chart(labels), facts: { 시점: n, 센서: sensors, 창: w } },
+    { ...timeline, facts: { 시점: n, 센서: sensors, 창: w } },
   );
   let path = mixtureStart(windows, k, o.seed);
   labels = extend(path);
@@ -269,32 +268,9 @@ export const ticc: MoreEngine = (points, o, r, input) => {
     "mixture",
     `순서를 무시한 가우시안 혼합으로 첫 배정을 합니다. 군집이 ${changes()}번 바뀝니다.`,
     { labels },
-    { bars: chart(labels), facts: { "군집이 바뀐 횟수": changes() } },
+    { ...timeline, facts: { "군집이 바뀐 횟수": changes() } },
   );
   const regimes: (Regime | undefined)[] = Array(k).fill(undefined);
-  const centers = (): Center[] =>
-    regimes.flatMap((m, c) => {
-      if (!m) return [];
-      const s = inverse(m.theta),
-        at = project(
-          m.mean.slice(0, sensors).map((v, j) => v * spread[j] + middle[j]),
-        ),
-        q = Math.min(1, sensors - 1),
-        sx = spread[0] * scale.x,
-        sy = spread[q] * scale.y;
-      return [
-        {
-          ...at,
-          id: c,
-          label: c,
-          cov: [s[0][0] * sx * sx, s[0][q] * sx * sy, s[q][q] * sy * sy] as [
-            number,
-            number,
-            number,
-          ],
-        },
-      ];
-    });
   const total = () =>
     path.reduce((s, c, t) => {
       const m = regimes[c]!;
@@ -337,7 +313,7 @@ export const ticc: MoreEngine = (points, o, r, input) => {
         "maximization",
         "toeplitz",
         `${c + 1}번 군집의 창 ${ids.length}개로 센서와 시차 사이의 직접 관계를 다시 구합니다.`,
-        { centers: centers(), focus: ids },
+        { focus: ids },
         {
           matrix: {
             title: `${c + 1}번 군집의 역공분산 (창 안의 시점과 센서)`,
@@ -373,7 +349,7 @@ export const ticc: MoreEngine = (points, o, r, input) => {
           metric: [...metric],
         },
         {
-          bars: chart(labels),
+          ...timeline,
           facts: {
             반복: round,
             "옮긴 시점": moved,
@@ -410,7 +386,7 @@ export const ticc: MoreEngine = (points, o, r, input) => {
         "revive",
         "빈 군집이 생겨 가장 넓게 퍼진 군집의 한 구간을 떼어 줍니다.",
         { labels, focus: [] },
-        { bars: chart(labels) },
+        { ...timeline },
       );
     }
   }
@@ -426,16 +402,9 @@ export const ticc: MoreEngine = (points, o, r, input) => {
     {
       labels: final,
       focus: [],
-      centers: centers()
-        .filter((c) => order.includes(c.label!))
-        .map((c) => ({
-          ...c,
-          id: order.indexOf(c.label!),
-          label: order.indexOf(c.label!),
-        })),
     },
     {
-      bars: chart(final),
+      ...timeline,
       matrix: undefined,
       facts: { "군집이 바뀐 횟수": changes(), 반복: round },
       ...(sensors > 1

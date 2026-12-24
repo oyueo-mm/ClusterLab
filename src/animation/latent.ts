@@ -4,12 +4,19 @@ import type { Algorithm } from "../engine/types";
 
 const networks: readonly string[] = [...moreIds.deep, ...moreIds.latent];
 const projections: readonly string[] = ["SubKmeans", "LDA-K-Means"];
+const alongTime: readonly string[] = ["TICC"];
 /** Methods whose clusters live in a space they learn, not in the given columns. */
 export const learnsSpace = (algorithm: Algorithm) =>
   isMore(algorithm) &&
-  (networks.includes(algorithm) || projections.includes(algorithm));
+  (networks.includes(algorithm) ||
+    projections.includes(algorithm) ||
+    alongTime.includes(algorithm));
 export const learnedSpaceName = (algorithm: Algorithm) =>
-  projections.includes(algorithm) ? "찾은 축" : "잠재 공간";
+  alongTime.includes(algorithm)
+    ? "시간 순서"
+    : projections.includes(algorithm)
+      ? "찾은 축"
+      : "잠재 공간";
 
 export interface LatentFrame {
   points: Point[];
