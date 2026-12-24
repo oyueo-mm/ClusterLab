@@ -1,0 +1,308 @@
+/*
+ * The interface is ink on paper. Colour is reserved for clusters, so anything
+ * coloured on screen is an answer an algorithm gave.
+ */
+@font-face {
+  font-family: "Pretendard";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --paper: #ffffff;
+  --sheet: #eef2f8;
+  --sheet-2: #e1e8f2;
+  --line: #d5dce8;
+  --line-strong: #8e98ab;
+  --ink: #14171f;
+  --ink-2: #434a59;
+  --ink-3: #5c6475;
+  --alert: #c2183f;
+  --alert-sheet: #fdecf0;
+  --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --radius: 8px;
+  --gutter: clamp(16px, 3.4vw, 56px);
+  --bar: 64px;
+  --target: 44px;
+  --quick: 140ms cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar) + 16px);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(26px, 2.7vw, 38px);
+  letter-spacing: -0.034em;
+  font-weight: 800;
+}
+h3 {
+  font-size: 18px;
+}
+h4 {
+  font-size: 15px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+small,
+.small {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--target);
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick),
+    transform var(--quick);
+}
+button:hover:not(:disabled),
+.button:hover {
+  border-color: var(--ink);
+}
+button:active:not(:disabled),
+.button:active {
+  transform: scale(0.98);
+}
+button:disabled {
+  color: #838b9b;
+  background: var(--sheet);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+button svg {
+  flex: none;
+}
+/* The one filled control in any view. */
+.primary,
+.primary:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background: #333a49;
+}
+.primary:disabled {
+  background: var(--sheet-2);
+  color: var(--ink-3);
+}
+button[aria-pressed="true"],
+button[aria-expanded="true"] {
+  background: var(--sheet-2);
+  border-color: var(--ink);
+}
+.full {
+  width: 100%;
+}
+input:not([type="range"], [type="checkbox"], [type="file"]),
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--target);
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+textarea {
+  width: 100%;
+  font:
+    13px/1.6 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  resize: vertical;
+}
+input::placeholder {
+  color: var(--ink-3);
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+  flex: none;
+}
+input[type="range"] {
+  appearance: none;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+input[type="file"] {
+  max-width: 100%;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  margin-right: 4px;
+  border: solid var(--ink-3);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--quick);
+}
+details[open] > summary::after {
+  transform: rotate(225deg);
+}
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+main:focus,
+section:focus {
+  outline: none;
+}
+canvas,
+svg {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+progress {
+  appearance: none;
+  height: 4px;
+  border: 0;
+  background: var(--line);
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--ink);
+}
+progress::-moz-progress-bar {
+  background: var(--ink);
+}
+[role="alert"] {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--alert-sheet);
+  color: var(--alert);
+  font-weight: 600;
+}
+@media (max-width: 800px) {
+  input:not([type="range"], [type="checkbox"], [type="file"]),
+  select {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

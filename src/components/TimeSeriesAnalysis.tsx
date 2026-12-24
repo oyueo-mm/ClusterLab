@@ -22,7 +22,7 @@ function Wave({
     <figure className="chart">
       <figcaption>{title}</figcaption>
       <svg viewBox="0 0 300 140" role="img" aria-label={title}>
-        <path d="M24 16V112H280" fill="none" stroke="#b6c8c1" />
+        <path d="M24 16V112H280" fill="none" stroke="#c3cad7" />
         {lines.map((line) => (
           <path
             key={line.label}
@@ -108,12 +108,12 @@ export function TimeSeriesAnalysisView({
   const lines = [
     {
       values: analysis.series[selectedSeries],
-      color: "#46755F",
+      color: "#2f3542",
       label: `시계열 ${selectedSeries + 1} (정규화)`,
     },
     {
       values: interpolated,
-      color: "#151c19",
+      color: "#14171f",
       label: `실제 형태 중심 ${selectedCluster + 1}`,
     },
   ];
@@ -198,7 +198,7 @@ export function TimeSeriesAnalysisView({
           lines={[
             {
               values: analysis.correlation,
-              color: "#34564D",
+              color: "#14171f",
               label: `최적 shift ${analysis.shifts?.[0] ?? 0}`,
             },
           ]}

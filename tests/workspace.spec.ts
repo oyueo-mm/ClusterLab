@@ -187,19 +187,12 @@ test("resizing independent panels and focus preserve actual Trace, edits and pla
     )
     .toBeLessThanOrEqual(1);
   await lab.getByLabel("데이터 패널 닫기", { exact: true }).click();
-  await page.getByLabel("탐색 사이드바 전환", { exact: true }).click(); // collapsed -> hidden
-  await page.getByLabel("탐색 사이드바 전환", { exact: true }).click(); // hidden -> expanded
-  const nav = page.getByRole("separator", { name: "탐색 사이드바 너비" });
-  await nav.focus();
-  await page.keyboard.press("ArrowRight");
-  const navWidth = await nav.getAttribute("aria-valuenow");
   expect(
     await page.evaluate(
       () => (window as unknown as { workspaceJobs: number }).workspaceJobs,
     ),
   ).toBe(jobs);
   await page.reload();
-  await expect(nav).toHaveAttribute("aria-valuenow", navWidth!);
   await expect(
     lab.getByRole("separator", { name: "설정 패널 너비" }),
   ).toHaveAttribute("aria-valuenow", rightWidth!);
@@ -221,23 +214,19 @@ test("search picker supports Korean, keyboard selection and long names", async (
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
 });
 
-test("catalog double click enters runnable labs while candidate cards and preview buttons remain independent", async ({
+test("one click anywhere on a catalog card opens its lab; planned candidates stay inert", async ({
   page,
 }) => {
   await page.goto("#/catalog?q=Mini-Batch%20K-Means");
-  const card = page
+  await page
     .locator(".catalog-grid article")
-    .filter({ hasText: "Mini-Batch K-Means" })
-    .first();
-  await card.locator("h2").dblclick();
+    .first()
+    .click({ position: { x: 60, y: 60 } });
   await expect(page).toHaveURL(/lab\/Mini-Batch/);
   await expect(page.getByLabel("재생", { exact: true })).toBeEnabled();
   await page.goto("#/catalog");
-  const candidate = page
-    .locator(".catalog-grid article")
-    .filter({ has: page.locator(".candidate-preview") })
-    .first();
-  await candidate.locator("h2").dblclick();
+  await page.getByText(/^아직 실행할 수 없는 후보/).click();
+  await page.locator(".planned .candidate").first().click();
   await expect(page).toHaveURL(/catalog/);
 });
 

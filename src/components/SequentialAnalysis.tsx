@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import type { SequentialAnalysis } from "../engine/sequentialTypes";
-import "./sequential.css";
 
 const format = (value: number) =>
   Number.isInteger(value) && Math.abs(value) < 1e8
@@ -228,7 +227,7 @@ export function SequentialAnalysisView({
           aria-label="순차 ND 중심 위치와 현재 원본"
           viewBox="0 0 540 250"
         >
-          <path d="M45 25V205H495" stroke="#bdcdc5" fill="none" />
+          <path d="M45 25V205H495" stroke="#c3cad7" fill="none" />
           <text x="45" y="225" fontSize="10">
             {format(bounds[0][0])}
           </text>
@@ -247,14 +246,14 @@ export function SequentialAnalysisView({
                 {current && byCluster.has(cluster) && (
                   <path
                     d={`M${px(current[x])} ${py(current[y])}L${px(center[x])} ${py(center[y])}`}
-                    stroke="#c1d0c8"
+                    stroke="#c3cad7"
                     strokeDasharray="3 4"
                   />
                 )}
                 {(afterX !== center[x] || afterY !== center[y]) && (
                   <path
                     d={`M${px(center[x])} ${py(center[y])}L${px(afterX)} ${py(afterY)}`}
-                    stroke="#78988a"
+                    stroke="#626a7c"
                     strokeDasharray="5 3"
                   />
                 )}
@@ -263,13 +262,13 @@ export function SequentialAnalysisView({
                   cy={py(center[y])}
                   r="8"
                   fill="white"
-                  stroke="#34564d"
+                  stroke="#14171f"
                 />
                 <circle
                   cx={px(visualX)}
                   cy={py(visualY)}
                   r="5"
-                  fill="#34564d"
+                  fill="#14171f"
                 />
                 {a.created === cluster && (
                   <circle
@@ -331,7 +330,7 @@ export function SequentialAnalysisView({
               x2={dx(a.threshold)}
               y1="22"
               y2={30 + centers.length * 25}
-              stroke="#34564d"
+              stroke="#14171f"
               strokeDasharray="4 3"
             />
             <text x={dx(a.threshold)} y="14" textAnchor="middle" fontSize="10">
@@ -376,7 +375,7 @@ export function SequentialAnalysisView({
                         y={32 + i * 25}
                         width={Math.max(0, dx(distance) - 75)}
                         height="14"
-                        fill="#b1c5ba"
+                        fill="#c3cad7"
                       />
                       <text x="455" y={43 + i * 25} fontSize="10">
                         {format(distance)}

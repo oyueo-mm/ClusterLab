@@ -8,22 +8,75 @@ import {
   RotateCcw,
   Repeat,
 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ActivityStrip } from "./ActivityStrip";
 import type { Experiment } from "../animation/useExperiment";
 export function Playback({
   lab,
   compact = false,
+  shortcuts = false,
 }: {
   lab: Experiment;
   compact?: boolean;
+  /** Space plays and the arrow keys step, as in any media player. */
+  shortcuts?: boolean;
 }) {
+  const root = useRef<HTMLDivElement>(null);
   const { trace, position, seek } = lab,
     max = trace?.steps.length ?? 0;
   const action = (v: number) => {
     lab.setPlaying(false);
     seek(Math.min(max, Math.max(0, v)));
   };
+  const toggle = () => {
+    if (!trace || lab.busy) return;
+    if (position >= max) seek(0);
+    lab.setPlaying(!lab.playing);
+  };
+  const command = useRef<(key: string) => void>(() => {});
+  command.current = (key) => {
+    if (key === " ") toggle();
+    else if (key === "ArrowRight") action(Math.floor(position) + 1);
+    else action(Math.ceil(position) - 1);
+  };
+  useEffect(() => {
+    if (!shortcuts) return;
+    const key = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        ![" ", "ArrowLeft", "ArrowRight"].includes(event.key) ||
+        (event.target as HTMLElement).closest?.(
+          "input,select,textarea,button,a,summary,dialog,[role=separator],[role=dialog],[contenteditable=true]",
+        ) ||
+        !root.current?.getClientRects().length ||
+        root.current.closest("[inert]")
+      )
+        return;
+      event.preventDefault();
+      command.current(event.key);
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [shortcuts]);
   return (
-    <div className={`playback ${compact ? "compact" : ""}`}>
+    <div ref={root} className={`playback ${compact ? "compact" : ""}`}>
+      <div className="timeline-track">
+        <ActivityStrip trace={trace} position={position} />
+        <input
+          className="timeline"
+          type="range"
+          aria-label="타임라인"
+          title="막대 높이는 그 단계에서 소속이 바뀐 점의 수입니다"
+          min="0"
+          max={max || 1}
+          step="0.01"
+          value={position}
+          onChange={(e) => action(+e.target.value)}
+        />
+      </div>
       <div className="transport">
         {lab.busy && (
           <button aria-label="계산 취소" onClick={lab.cancel}>
@@ -38,39 +91,36 @@ export function Playback({
           aria-label="처음으로"
           onClick={() => action(0)}
         >
-          <ChevronsLeft size={17} />
+          <ChevronsLeft size={20} />
         </button>
         <button
           title="한 단계 뒤로"
           aria-label="한 단계 뒤로"
           onClick={() => action(Math.ceil(position) - 1)}
         >
-          <ChevronLeft size={17} />
+          <ChevronLeft size={20} />
         </button>
         <button
           className="primary play"
           disabled={!trace || lab.busy}
           aria-label={lab.playing ? "일시정지" : "재생"}
-          onClick={() => {
-            if (position >= max) seek(0);
-            lab.setPlaying(!lab.playing);
-          }}
+          onClick={toggle}
         >
-          {lab.playing ? <Pause size={18} /> : <Play size={18} />}
+          {lab.playing ? <Pause size={22} /> : <Play size={22} />}
         </button>
         <button
           title="한 단계 앞으로"
           aria-label="한 단계 앞으로"
           onClick={() => action(Math.floor(position) + 1)}
         >
-          <ChevronRight size={17} />
+          <ChevronRight size={20} />
         </button>
         <button
           title="마지막으로"
           aria-label="마지막으로"
           onClick={() => action(max)}
         >
-          <ChevronsRight size={17} />
+          <ChevronsRight size={20} />
         </button>
         <span className="step-counter">
           {Math.floor(position)} <span>/ {max}</span>
@@ -80,19 +130,9 @@ export function Playback({
           aria-label="실험 초기화"
           onClick={lab.reset}
         >
-          <RotateCcw size={16} />
+          <RotateCcw size={20} />
         </button>
       </div>
-      <input
-        className="timeline"
-        type="range"
-        aria-label="타임라인"
-        min="0"
-        max={max || 1}
-        step="0.01"
-        value={position}
-        onChange={(e) => action(+e.target.value)}
-      />
       <div className="playback-options">
         <label>
           속도{" "}

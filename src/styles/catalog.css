@@ -1,0 +1,259 @@
+.catalog-page {
+  padding: 0 var(--gutter) 80px;
+}
+.catalog-search {
+  position: relative;
+}
+.catalog-search svg {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.catalog-search input:not([type="range"]) {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 20px 8px 58px;
+  border: 2px solid var(--ink);
+  font-size: 20px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.chips button {
+  border-radius: 22px;
+  color: var(--ink-2);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.chips button[aria-pressed="true"] small {
+  color: inherit;
+}
+.catalog-refine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 24px;
+  margin-top: 12px;
+}
+.capability-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.capability-filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target);
+  cursor: pointer;
+}
+.catalog-filter-disclosure[open] {
+  grid-column: 1 / -1;
+}
+.catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+.catalog-filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.catalog-count {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  color: var(--ink-2);
+}
+.shelf {
+  padding: 28px 0 44px;
+}
+.shelf > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-bottom: 18px;
+}
+.shelf > header p {
+  color: var(--ink-2);
+}
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 32px clamp(12px, 1.4vw, 24px);
+}
+.algorithm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.algorithm-preview {
+  position: relative;
+  min-width: 0;
+}
+.algorithm-card .algorithm-preview {
+  border-radius: var(--radius);
+  background: var(--sheet);
+  overflow: hidden;
+}
+.algorithm-card:hover .algorithm-preview {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.algorithm-card figcaption {
+  display: none;
+}
+.preview-status {
+  display: block;
+  padding: 0 12px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Step captions appear on demand; 57 at once would only be noise. */
+.algorithm-card .preview-status {
+  opacity: 0;
+  transition: opacity var(--quick);
+}
+.algorithm-card:is(:hover, :focus-within) .preview-status {
+  opacity: 1;
+}
+.card-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+.card-copy h3 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+/* The whole card is the target; the guide button stays above it. */
+.card-copy h3 a {
+  text-decoration: none;
+}
+.card-copy h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.card-copy h3 a:focus-visible {
+  outline: none;
+}
+.card-copy h3 a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.card-name {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.catalog-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.card-meta button {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.empty {
+  padding: 64px 0;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+.planned {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.planned summary {
+  min-height: 72px;
+  font-size: 20px;
+}
+.planned > p {
+  color: var(--ink-2);
+}
+.planned ul {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  columns: 3 300px;
+  column-gap: 32px;
+}
+.candidate {
+  break-inside: avoid;
+  padding: 10px 0;
+}
+.candidate b,
+.candidate span {
+  display: block;
+}
+.candidate span {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+@media (max-width: 800px) {
+  .chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 2px var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chips button {
+    flex: none;
+  }
+  .catalog-search input:not([type="range"]) {
+    min-height: 56px;
+    font-size: 17px;
+    padding-left: 52px;
+  }
+  .catalog-search svg {
+    left: 16px;
+  }
+  .catalog-refine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .capability-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+}

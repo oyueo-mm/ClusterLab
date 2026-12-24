@@ -106,7 +106,7 @@ export default function BiclusterAnalysis({
                   height="27"
                   fill={color(signed(i, j))}
                   stroke={
-                    rowSet.has(i) && columnSet.has(j) ? "#172b24" : "#e7ece9"
+                    rowSet.has(i) && columnSet.has(j) ? "#14171f" : "#dce3ee"
                   }
                   strokeWidth={rowSet.has(i) && columnSet.has(j) ? 1.5 : 0.5}
                 >

@@ -99,8 +99,8 @@ function CliqueGrid({ analysis: a }: { analysis: DataAnalysis }) {
           y="20"
           width="200"
           height="200"
-          fill="#f8faf9"
-          stroke="#dce4df"
+          fill="#eef2f8"
+          stroke="#dce3ee"
         />
         {shown.map((u, i) => (
           <rect
@@ -113,7 +113,7 @@ function CliqueGrid({ analysis: a }: { analysis: DataAnalysis }) {
             }
             width={200 / bins}
             height={u.coordinates.length > 1 ? 200 / bins : 100}
-            fill="#34564D"
+            fill="#14171f"
             fillOpacity={0.2 + (0.8 * u.count) / max}
             stroke="white"
             strokeWidth=".6"

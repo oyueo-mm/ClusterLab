@@ -1,13 +1,18 @@
 import { useMemo } from "react";
+import { Search } from "lucide-react";
+import { labHref } from "../router";
 import { registry } from "../engine/registry";
 import candidates from "../data/candidates.json";
 import type { Algorithm } from "../engine/types";
-import { categories, categoryOf } from "../navigation/categories";
+import {
+  categories,
+  categoryCount,
+  categoryOf,
+} from "../navigation/categories";
 import { recommendations } from "../data/recommendations";
 import { AlgorithmPreview } from "./AlgorithmPreview";
 import metadata from "../data/catalogMetadata.json";
 import { algorithmAliases, normalizeSearch } from "../data/aliases";
-import "./catalog.css";
 const validationNames: Record<string, string> = {
   "v0.6-regression": "기준 버전 회귀",
   "analytical-tests": "독립 수치 검산",
@@ -72,6 +77,18 @@ export default function Catalog({
         (key) => !filters[key] || a.capabilities?.[key as "autoK"] === true,
       ),
   );
+  const runnable = visible.filter((a) => a.engine),
+    planned = visible.filter((a) => !a.engine);
+  const capabilities = [
+    ["autoK", "군집 수 자동 결정"],
+    ["noiseLabels", "노이즈 지원"],
+    ["hierarchical", "계층 구조"],
+    ["overlap", "중첩 군집"],
+  ];
+  const advanced = ["family", "status", "input", "validation", "related"];
+  const active = Object.values(filters).some(Boolean);
+  // Without any narrowing, 57 cards are easier to take in as nine short shelves.
+  const grouped = !active;
   const select = (
     key: string,
     label: string,
@@ -94,65 +111,79 @@ export default function Catalog({
       </select>
     </label>
   );
+  const card = (a: (typeof runnable)[number]) => {
+    const id = a.engine as Algorithm;
+    return (
+      <article key={id} className="algorithm-card">
+        <AlgorithmPreview algorithm={id} />
+        <div className="card-copy">
+          <h3>
+            <a
+              href={labHref(id)}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                onRun(id);
+              }}
+            >
+              {id}
+            </a>
+          </h3>
+          <p className="card-name">{a.koreanName}</p>
+          <p className="catalog-summary">{metadata[id].summary}</p>
+          <p className="card-meta">
+            <span>
+              입력 {a.input}, {validationNames[a.validation] ?? a.validation}
+            </span>
+            <button
+              aria-label={`${id} 수학 가이드`}
+              onClick={() => onGuide(id)}
+            >
+              가이드
+            </button>
+          </p>
+        </div>
+      </article>
+    );
+  };
   return (
     <div className="catalog-page">
-      <h1>알고리즘 도감</h1>
-      <p>
-        실행 가능 {Object.keys(registry).length}개 · 신규 후보{" "}
-        {candidates.length}개 중 {candidates.filter((c) => !c.engine).length}개
-        미구현. 후보 등록과 실제 구현을 구분합니다.
-      </p>
-      <label className="catalog-search">
-        이름·한국어 계열 검색
+      <header className="page-intro">
+        <h1>도감</h1>
+        <p>카드를 누르면 바로 실험실이 열립니다.</p>
+      </header>
+      <div className="catalog-search">
+        <Search size={24} aria-hidden="true" />
         <input
+          type="search"
           aria-label="알고리즘 검색"
-          placeholder="이름, 별칭, 입력 유형 또는 학습 목표 검색"
+          placeholder="이름, 약어, 하고 싶은 일로 찾기"
           value={filters.q ?? ""}
           onChange={(e) => set("q", e.target.value, true)}
         />
-      </label>
-      <details className="catalog-filter-disclosure" open>
-        <summary>검색 필터</summary>
-        <div className="catalog-filters">
-          {select(
-            "category",
-            "카테고리",
-            categories.map((c) => c.id),
-            Object.fromEntries(categories.map((c) => [c.id, c.name])),
-          )}
-          {select("family", "계열", [...new Set(entries.map((a) => a.family))])}
-          {select("status", "구현 상태", [
-            ...new Set(entries.map((a) => a.status)),
-          ])}
-          {select("input", "입력 유형", [
-            ...new Set(entries.map((a) => a.input)),
-          ])}
-          {select(
-            "validation",
-            "검증 상태",
-            [...new Set(entries.map((a) => a.validation))],
-            validationNames,
-          )}
-          {select(
-            "feature",
-            "기능",
-            ["autoK", "noiseLabels", "hierarchical", "overlap"],
-            {
-              autoK: "사전 K 불필요",
-              noiseLabels: "노이즈 레이블",
-              hierarchical: "계층 결과",
-              overlap: "중첩 군집",
-            },
-          )}
-        </div>
-        {select("related", "관련 알고리즘", Object.keys(registry))}
+      </div>
+      <div className="chips" role="group" aria-label="계열로 좁히기">
+        <button
+          aria-pressed={!filters.category}
+          onClick={() => set("category", "")}
+        >
+          전체
+        </button>
+        {categories.map((c) => (
+          <button
+            key={c.id}
+            aria-pressed={filters.category === c.id}
+            onClick={() =>
+              set("category", filters.category === c.id ? "" : c.id)
+            }
+          >
+            {c.name} <small>{categoryCount(c.id)}</small>
+          </button>
+        ))}
+      </div>
+      <div className="catalog-refine">
         <div className="capability-filters">
-          {[
-            ["autoK", "군집 수 자동 결정"],
-            ["noiseLabels", "노이즈 지원"],
-            ["hierarchical", "계층 구조"],
-            ["overlap", "중첩 군집"],
-          ].map(([key, label]) => (
+          {capabilities.map(([key, label]) => (
             <label key={key}>
               <input
                 type="checkbox"
@@ -163,79 +194,75 @@ export default function Catalog({
             </label>
           ))}
         </div>
-      </details>
-      <div className="section-heading">
-        <p role="status">{visible.length}개 항목</p>
-        <button onClick={() => onFilter({})}>필터 초기화</button>
-      </div>
-      <div className="catalog-grid">
-        {visible.map((a) => (
-          <article
-            key={a.name}
-            className="panel algorithm-card"
-            onDoubleClick={(event) => {
-              if (
-                a.engine &&
-                !(event.target as HTMLElement).closest(
-                  "button,a,input,select,summary",
-                )
-              )
-                onRun(a.engine as Algorithm);
-            }}
-          >
-            {a.engine ? (
-              <AlgorithmPreview
-                key={a.engine}
-                algorithm={a.engine as Algorithm}
-              />
-            ) : (
-              <div className="candidate-preview">
-                준비 중 · 실행 엔진 미구현
-              </div>
+        <details
+          className="catalog-filter-disclosure"
+          open={advanced.some((key) => filters[key]) || undefined}
+        >
+          <summary>상세 필터</summary>
+          <div className="catalog-filters">
+            {select("family", "세부 계열", [
+              ...new Set(entries.map((a) => a.family)),
+            ])}
+            {select("status", "구현 상태", [
+              ...new Set(entries.map((a) => a.status)),
+            ])}
+            {select("input", "입력 유형", [
+              ...new Set(entries.map((a) => a.input)),
+            ])}
+            {select(
+              "validation",
+              "검증 상태",
+              [...new Set(entries.map((a) => a.validation))],
+              validationNames,
             )}
-            <div className="card-copy">
-              <span className="family-tag">
-                {categories.find((c) => c.id === categoryOf(a.name))?.name}
-              </span>
-              <h2>{a.koreanName || a.name}</h2>
-              {a.koreanName && <p>{a.name}</p>}
-              {a.engine && (
-                <p className="catalog-summary">
-                  {metadata[a.engine as Algorithm].summary}
-                </p>
-              )}
-              <p>{a.status}</p>
-              <p className="small">
-                {a.family} · 입력: {a.input}
-              </p>
-              <p className="small">
-                검증: {validationNames[a.validation] ?? a.validation}
-              </p>
-              {a.engine ? (
-                <div className="card-actions">
-                  <button
-                    className="primary"
-                    onClick={() => onRun(a.engine as Algorithm)}
-                  >
-                    실험실에서 실행
-                  </button>
-                  <button onClick={() => onGuide(a.engine as Algorithm)}>
-                    수학 가이드
-                  </button>
-                </div>
-              ) : (
-                <details>
-                  <summary>후보 설명</summary>
-                  <p>{a.search}</p>
-                  <p>원문·정의·입출력 계약 확인 후 구현할 후보입니다.</p>
-                </details>
-              )}
-            </div>
-          </article>
-        ))}
+            {select("related", "관련 알고리즘", Object.keys(registry))}
+          </div>
+        </details>
       </div>
+      <div className="catalog-count">
+        <p role="status">
+          실행 가능 {runnable.length}개
+          {planned.length > 0 && `, 준비 중 ${planned.length}개`}
+        </p>
+        {active && <button onClick={() => onFilter({})}>필터 초기화</button>}
+      </div>
+      {grouped ? (
+        categories.map((c) => (
+          <section className="shelf" key={c.id}>
+            <header>
+              <h2>{c.name}</h2>
+              <p>{c.description}</p>
+            </header>
+            <div className="catalog-grid">
+              {runnable.filter((a) => categoryOf(a.name) === c.id).map(card)}
+            </div>
+          </section>
+        ))
+      ) : (
+        <div className="catalog-grid">{runnable.map(card)}</div>
+      )}
       {visible.length === 0 && (
-        <p>조건에 맞는 알고리즘이 없습니다. 필터를 바꿔 보세요.</p>
+        <p className="empty">
+          조건에 맞는 알고리즘이 없습니다. 검색어를 줄이거나 필터를 초기화해
+          보세요.
+        </p>
+      )}
+      {planned.length > 0 && (
+        <details className="planned" open={!runnable.length || undefined}>
+          <summary>아직 실행할 수 없는 후보 {planned.length}개</summary>
+          <p>
+            원문과 입출력 계약을 확인한 뒤 구현할 목록입니다. 실험실에서는 열 수
+            없습니다.
+          </p>
+          <ul>
+            {planned.map((a) => (
+              <li key={a.name} className="candidate">
+                <b>{a.name}</b>
+                <span>{a.search}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </div>
   );

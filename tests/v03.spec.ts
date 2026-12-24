@@ -1,115 +1,51 @@
 import { test, expect } from "@playwright/test";
 import { homeRounds } from "../src/data/homeRounds";
-import { palette } from "../src/animation/renderer";
-test("real bundled display/UI fonts, forest tokens and aligned responsive layout", async ({
+import { field, palette } from "../src/animation/renderer";
+test("one bundled typeface, one filled action and colour reserved for clusters", async ({
   page,
 }, info) => {
-  const fonts: string[] = [];
-  page.on("response", (response) => {
-    if (response.url().includes("/fonts/") && response.status() === 200)
-      fonts.push(response.url());
-  });
   await page.goto("");
-  await page.evaluate(async () => {
-    await document.fonts.load(
-      '400 44px "Black Han Sans"',
-      "클러스터링 알고리즘",
-    );
-    await document.fonts.load(
-      "600 14px Pretendard",
-      "클러스터링 알고리즘 ClusterLab",
-    );
-    await document.fonts.ready;
-  });
+  await page.evaluate(() => document.fonts.ready);
   const result = await page.evaluate(() => {
-    const title = document.querySelector(".hero h1")!,
-      subtitle = document.querySelector(".hero-subtitle")!,
-      buttons = [...document.querySelectorAll(".hero-actions button")],
-      root = getComputedStyle(document.documentElement),
-      a = buttons[0].getBoundingClientRect(),
-      b = buttons[1].getBoundingClientRect(),
-      titleBox = title.getBoundingClientRect(),
-      container = title.parentElement!.getBoundingClientRect();
+    const filled = [...document.querySelectorAll(".hero button")].filter(
+      (n) => getComputedStyle(n).backgroundColor === "rgb(20, 23, 31)",
+    );
+    const channels = (value: string) =>
+      value.match(/\d+/g)!.slice(0, 3).map(Number);
+    const chrome = [
+      ...document.querySelectorAll(".topbar, .hero h1, .hero p, .hero button"),
+    ].flatMap((n) => {
+      const style = getComputedStyle(n);
+      return [style.color, style.backgroundColor].map(channels);
+    });
     return {
-      display: getComputedStyle(title).fontFamily,
-      ui: getComputedStyle(subtitle).fontFamily,
-      displayLoaded: document.fonts.check(
-        '400 44px "Black Han Sans"',
-        "클러스터링 알고리즘",
+      loaded: document.fonts.check("880 80px Pretendard", "같은 점"),
+      filled: filled.map((n) => n.textContent!.trim()),
+      // Ink and paper only: no interface colour carries a visible hue.
+      spread: Math.max(
+        ...chrome.map((rgb) => Math.max(...rgb) - Math.min(...rgb)),
       ),
-      uiLoaded: document.fonts.check(
-        "600 14px Pretendard",
-        "클러스터링 알고리즘 ClusterLab",
-      ),
-      primary: root.getPropertyValue("--primary-green").trim(),
-      color: getComputedStyle(title).color,
-      subtitleColor: getComputedStyle(subtitle).color,
-      titleSize: parseFloat(getComputedStyle(title).fontSize),
-      subtitleSize: parseFloat(getComputedStyle(subtitle).fontSize),
-      topDiff: Math.abs(a.top - b.top),
-      heightDiff: Math.abs(a.height - b.height),
       overflow: document.documentElement.scrollWidth > innerWidth,
-      titleFits: titleBox.right <= container.right + 1,
-      sections: [...title.parentElement!.children].map((n) => n.tagName),
     };
   });
-  expect(result.display).toContain("Black Han Sans");
-  expect(result.ui).toContain("Pretendard");
-  expect(result.displayLoaded && result.uiLoaded).toBe(true);
-  expect(fonts.some((u) => u.includes("BlackHanSans-title.ttf"))).toBe(true);
-  expect(fonts.some((u) => u.includes("PretendardVariable.woff2"))).toBe(true);
-  // The bundled display face must actually contain the title's Latin glyphs:
-  // a missing glyph falls back silently and measures the same as the fallback.
-  expect(
-    await page.evaluate(() => {
-      const ctx = document.createElement("canvas").getContext("2d")!;
-      const width = (font: string) => {
-        ctx.font = font;
-        return ctx.measureText("ClusterLab").width;
-      };
-      return (
-        width('400 80px "Black Han Sans", monospace') !==
-        width("400 80px monospace")
-      );
-    }),
-  ).toBe(true);
-  expect(result.primary.toLowerCase()).toBe("#17392d");
-  expect(result.color).toBe("rgb(255, 255, 255)");
-  expect(result.subtitleColor).toBe("rgb(191, 240, 214)");
-  expect(result.titleSize).toBeGreaterThan(result.subtitleSize);
-  expect(result.topDiff).toBeLessThan(1);
-  expect(result.heightDiff).toBeLessThan(1);
+  expect(result.loaded).toBe(true);
+  expect(result.filled).toEqual(["실험 시작하기"]);
+  expect(result.spread).toBeLessThan(30);
   expect(result.overflow).toBe(false);
-  expect(result.titleFits).toBe(true);
-  expect(result.sections).toEqual(["H1", "P", "DIV"]);
-  await expect(page.getByText("클러스터링을 이해하는 공간")).toHaveCount(0);
-  expect(palette).toEqual([
-    "#25a37e",
-    "#cc7200",
-    "#1d8ef5",
-    "#b924a1",
-    "#724de7",
-    "#f33968",
-    "#da60e6",
-    "#177820",
-  ]);
+  // Every cluster colour keeps 3:1 against the plotting sheet.
+  const luminance = (hex: string) =>
+    [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const colour of palette)
+    expect(
+      (luminance(field.ground) + 0.05) / (luminance(colour) + 0.05),
+    ).toBeGreaterThanOrEqual(3);
   await page.screenshot({
     path: `test-results/design-${info.project.name}.png`,
     fullPage: true,
   });
-  for (const width of [320, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-    const bounds = await page.locator(".hero h1").evaluate((n) => ({
-      right: n.getBoundingClientRect().right,
-      parent: n.parentElement!.getBoundingClientRect().right,
-    }));
-    expect(bounds.right).toBeLessThanOrEqual(bounds.parent + 1);
-  }
 });
 test("font failure uses fallbacks without clipping or disabling navigation", async ({
   page,
@@ -117,7 +53,7 @@ test("font failure uses fallbacks without clipping or disabling navigation", asy
   await page.route("**/fonts/*", (route) => route.abort());
   await page.goto("");
   await expect(
-    page.getByRole("heading", { name: "ClusterLab", exact: true }),
+    page.getByRole("heading", { name: "같은 점, 다른 답.", exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(

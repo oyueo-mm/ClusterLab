@@ -93,7 +93,7 @@ test("all 57 real Worker clips survive catalog scrolling and filters, with bound
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("#/catalog");
-  await expect(page.locator(".candidate-preview")).toHaveCount(75);
+  await expect(page.locator(".planned .candidate")).toHaveCount(75);
   const previews = page.locator(".catalog-grid .algorithm-preview");
   await expect(previews).toHaveCount(57);
   for (let i = 0; i < 57; i++) {
@@ -250,7 +250,7 @@ test("actual frames loop, stop offscreen/hidden, respect live reduced motion and
   await page.waitForTimeout(300);
   expect(await preview.getAttribute("data-preview-frame")).toBe(outside);
   await page.goto("");
-  const home = page.locator(".featured-grid .algorithm-preview").first();
+  const home = page.locator(".finder-answer .algorithm-preview");
   await home.scrollIntoViewIfNeeded();
   await expect(home).toHaveAttribute("data-preview-motion", "playing");
   await page.screenshot({

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
-import { algorithms, type Algorithm } from "../engine/types";
+import type { Algorithm } from "../engine/types";
 import { registry } from "../engine/registry";
 import { algorithmFamilies } from "../data/algorithmFamilies";
-import { algorithmAliases, normalizeSearch } from "../data/aliases";
+import { searchAlgorithms } from "../data/search";
 
 export function AlgorithmPicker({
   algorithm,
@@ -23,11 +23,7 @@ export function AlgorithmPicker({
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, []);
-  const visible = algorithms.filter((a) =>
-    normalizeSearch(
-      `${a} ${registry[a].koreanName} ${algorithmAliases[a] ?? ""} ${algorithmFamilies[a]}`,
-    ).includes(normalizeSearch(query)),
-  );
+  const visible = searchAlgorithms(query);
   const close = () => {
     setOpen(false);
     trigger.current?.focus();
@@ -71,7 +67,7 @@ export function AlgorithmPicker({
         }}
       >
         <span>{algorithm}</span>
-        <ChevronDown size={14} />
+        <ChevronDown size={18} />
       </button>
       {open && (
         <div className="picker-popover">

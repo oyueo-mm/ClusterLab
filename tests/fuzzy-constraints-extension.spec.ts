@@ -124,7 +124,7 @@ test("MPCKMeans real learned diagonal metrics, global maximum pairs, ND data and
     "data-preview-status",
     "computed",
   );
-  await card.locator("h2").dblclick();
+  await card.getByRole("link").click();
   const lab = page.locator(".structured-page");
   await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
   await expect(lab.locator(".workspace-settings")).toBeHidden();
@@ -292,11 +292,9 @@ test("MPCKMeans guide compares actual PCK and metric learning and transfers a me
   const ma = stateAt(m.trace, m.trace.steps.length).analysis;
   if (ma?.kind !== "metric-pairwise") throw Error();
   expect(ma.metrics.flat().some((v) => Math.abs(v - 1) > 0.1)).toBe(true);
-  const row = mini
-    .locator(".event-links > div")
-    .filter({
-      has: page.getByRole("button", { name: "maximization 보기", exact: true }),
-    });
+  const row = mini.locator(".event-links > div").filter({
+    has: page.getByRole("button", { name: "maximization 보기", exact: true }),
+  });
   await row
     .getByRole("button", { name: "maximization 보기", exact: true })
     .click();
@@ -329,7 +327,7 @@ test("FPCM real ND row U and column T, reversible trace, editable data and stabl
     "data-preview-status",
     "computed",
   );
-  await card.locator("h2").dblclick();
+  await card.getByRole("link").click();
   const lab = page.locator(".structured-page"),
     algorithm = "Fuzzy Possibilistic C-Means" as const;
   await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
@@ -512,7 +510,7 @@ test("PCM actual ND typicalities, scale controls, reversible trace, projection a
     "data-preview-status",
     "computed",
   );
-  await card.locator("h2").dblclick();
+  await card.getByRole("link").click();
   const lab = page.locator(".structured-page");
   await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
   await expect(lab.locator(".workspace-settings")).toBeHidden();
@@ -699,7 +697,7 @@ test("PCKMeans actual finite penalties, ND projection, editable relations, rewin
     "data-preview-status",
     "computed",
   );
-  await card.locator("h2").dblclick();
+  await card.getByRole("link").click();
   const lab = page.locator(".structured-page");
   await expect(lab.getByLabel("재생", { exact: true })).toBeEnabled();
   await expect(lab.locator(".workspace-settings")).toBeHidden();

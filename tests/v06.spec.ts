@@ -634,38 +634,15 @@ test("native touch add, cancelled drawing on second finger, pinch zoom and toolb
   await page.screenshot({ path: "test-results/v06-editor-touch.png" });
 });
 
-test("larger home typography and editor toolbar fit requested viewport widths", async ({
+test("editor toolbar fits requested viewport widths", async ({
   page,
 }, info) => {
   test.skip(
     info.project.name !== "chromium",
     "Explicit viewport matrix; mobile behavior is covered separately.",
   );
-  const sizes = [
-    [1920, 104, 30, 14],
-    [1440, 80.64, 27.36, 14],
-    [1024, 57.34, 24, 14],
-    [800, 48, 24, 14],
-    [768, 48, 24, 14],
-    [390, 54.6, 21.84, 14],
-    [320, 48, 20, 14],
-  ];
-  for (const [width, title, subtitle, button] of sizes) {
+  for (const width of [1920, 1440, 1024, 800, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("");
-    await page.evaluate(() => document.fonts.ready);
-    const values = await page.evaluate(() =>
-      [".hero h1", ".hero-subtitle", ".hero-actions button"].map((s) =>
-        parseFloat(getComputedStyle(document.querySelector(s)!).fontSize),
-      ),
-    );
-    values.forEach((value, i) =>
-      expect(value).toBeCloseTo([title, subtitle, button][i], 1),
-    );
-    await page.screenshot({
-      path: `test-results/v06-home-${width}.png`,
-      fullPage: true,
-    });
     await page.goto("#data");
     for (const label of ["실행 취소", "다시 실행"]) {
       const bounds = (await page

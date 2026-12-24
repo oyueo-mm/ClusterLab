@@ -29,9 +29,9 @@ import { stateAt } from "../engine/trace";
 import { Canvas } from "./Canvas";
 import { DatasetPreview } from "./DatasetPreview";
 import { Playback } from "./Playback";
+import { RunResult } from "./RunResult";
 import { Settings } from "./Settings";
 import { Analysis } from "./Analysis";
-import "./structured.css";
 import { DatasetEditor } from "./DatasetEditor";
 import { ConstraintEditor } from "./ConstraintEditor";
 import {
@@ -913,7 +913,24 @@ export default function StructuredLab({
               clock={lab.clock}
             />
           )}
-          <Playback lab={lab} />
+          <Playback lab={lab} shortcuts />
+          {lab.traceIsCurrent &&
+            !!lab.trace &&
+            lab.position >= lab.trace.steps.length && (
+              <RunResult
+                algorithm={algorithm}
+                state={state}
+                steps={lab.trace.steps.length}
+                onAnalyze={() => {
+                  setTab("analysis");
+                  window.dispatchEvent(new Event("clusterlab:analysis"));
+                }}
+                onReplay={() => {
+                  lab.seek(0);
+                  lab.setPlaying(true);
+                }}
+              />
+            )}
           <p className="step-explanation">
             {lab.busy
               ? lab.progress

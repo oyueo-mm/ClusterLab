@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
 import type { ConstraintAnalysis as Analysis } from "../engine/constraintTypes";
-import "./constraints.css";
 
 function WindowTable({
   count,
@@ -154,29 +153,29 @@ export default function ConstraintAnalysis({
               <text x="4" y={y + 4} fontSize="11">
                 군집 {c + 1}
               </text>
-              <line x1="70" x2="440" y1={y} y2={y} stroke="#dfe5e2" />
+              <line x1="70" x2="440" y1={y} y2={y} stroke="#dce3ee" />
               <line
                 x1={x}
                 x2={target}
                 y1={y}
                 y2={y}
-                stroke="#829d92"
+                stroke="#626a7c"
                 strokeDasharray="4 3"
               />
-              <circle cx={target} cy={y} r="5" fill="white" stroke="#34564d" />
+              <circle cx={target} cy={y} r="5" fill="white" stroke="#14171f" />
               <circle
                 className="constraint-interpolated"
                 cx={x + (target - x) * t}
                 cy={y}
                 r="5"
-                fill="#34564d"
+                fill="#14171f"
               />
               <circle
                 className="constraint-static"
                 cx={x}
                 cy={y}
                 r="5"
-                fill="#34564d"
+                fill="#14171f"
               />
             </g>
           );

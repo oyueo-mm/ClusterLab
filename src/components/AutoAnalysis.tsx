@@ -17,8 +17,8 @@ function EmpiricalCDF({ values, title }: { values: number[]; title: string }) {
         {title} · 실제 {values.length}개
       </figcaption>
       <svg viewBox="0 0 300 130" role="img" aria-label={title}>
-        <path d="M22 14V104H282" stroke="#b6c8c1" fill="none" />
-        <path d={path} stroke="#34564D" strokeWidth="2" fill="none" />
+        <path d="M22 14V104H282" stroke="#c3cad7" fill="none" />
+        <path d={path} stroke="#14171f" strokeWidth="2" fill="none" />
         <text x="22" y="122" fontSize="9">
           {low.toPrecision(4)}
         </text>
@@ -127,7 +127,7 @@ export function AutoAnalysisView({
           role="img"
           aria-label="실제 원본 차원의 중심 이동"
         >
-          <path d="M20 44H280" stroke="#b6c8c1" />
+          <path d="M20 44H280" stroke="#c3cad7" />
           {proposed.map((row, i) => (
             <g key={`candidate-${i}`}>
               <circle
@@ -153,7 +153,7 @@ export function AutoAnalysisView({
                 cx={project(v)}
                 cy={35 + (i % 2) * 18}
                 r="4"
-                fill="#34564D"
+                fill="#14171f"
               />
               <text x={project(v)} y={74} fontSize="9" textAnchor="middle">
                 {i + 1}

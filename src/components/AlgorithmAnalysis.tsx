@@ -2,7 +2,6 @@ import { memo, useState } from "react";
 import type { State } from "../engine/types";
 import { ease } from "../engine/trace";
 import { palette } from "../animation/renderer";
-import "./structured.css";
 import { StreamAnalysis } from "./StreamAnalysis";
 import { AutoAnalysisView } from "./AutoAnalysis";
 import CommunityAnalysis from "./CommunityAnalysis";
@@ -155,7 +154,7 @@ function Scatter({
           : ""}
       </p>
       <svg viewBox="0 0 600 250" role="img" aria-label={title}>
-        <path d="M35 10 V220 H590" fill="none" stroke="#dce5e0" />
+        <path d="M35 10 V220 H590" fill="none" stroke="#dce3ee" />
         {rows
           .filter((_, i) => i % stride === 0)
           .map(([x, y], j) => {

@@ -10,13 +10,15 @@ test("catalog distinguishes all candidates from executable engines and filters w
   page.on("pageerror", (e) => errors.push(e.message));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("#catalog");
-  await expect(page.locator(".catalog-grid article")).toHaveCount(132);
+  await expect(page.locator(".catalog-grid article")).toHaveCount(57);
+  await expect(page.locator(".planned .candidate")).toHaveCount(75);
+  await page.getByText("상세 필터", { exact: true }).click();
   await page.getByLabel("도감 구현 상태").selectOption("실행 가능");
   await expect(page.locator(".catalog-grid article")).toHaveCount(
     algorithms.length,
   );
   await page.getByLabel("도감 입력 유형").selectOption("numeric-or-graph");
-  await expect(page.locator(".catalog-grid article h2")).toHaveText(
+  await expect(page.locator(".catalog-grid .card-name")).toHaveText(
     algorithms
       .filter((a) => registry[a].input === "numeric-or-graph")
       .map((a) => registry[a].koreanName),
@@ -25,13 +27,13 @@ test("catalog distinguishes all candidates from executable engines and filters w
   await page.getByLabel("도감 입력 유형").selectOption("");
   await expect(page.locator(".catalog-grid article")).toHaveCount(2);
   await page.getByLabel("도감 검증 상태").selectOption("");
-  await page.getByLabel("도감 기능").selectOption("hierarchical");
-  await expect(page.locator(".catalog-grid article h2")).toContainText([
+  await page.getByLabel("계층 구조", { exact: true }).check();
+  await expect(page.locator(".catalog-grid .card-name")).toContainText([
     registry.CURE.koreanName,
   ]);
-  await page.getByLabel("도감 기능").selectOption("");
+  await page.getByLabel("계층 구조", { exact: true }).uncheck();
   await page.getByLabel("알고리즘 검색", { exact: true }).fill("이분할");
-  await expect(page.locator(".catalog-grid article h2")).toHaveText(
+  await expect(page.locator(".catalog-grid .card-name")).toHaveText(
     registry["Bisecting K-Means"].koreanName,
   );
   await page.getByLabel("알고리즘 검색", { exact: true }).fill("Fuzzy C-Means");
@@ -48,7 +50,7 @@ test("catalog distinguishes all candidates from executable engines and filters w
     path: `test-results/catalog-${info.project.name}.png`,
     fullPage: true,
   });
-  await page.getByRole("button", { name: "실험실에서 실행" }).click();
+  await page.locator(".catalog-grid article").getByRole("link").click();
   await expect(page.getByLabel("알고리즘 선택", { exact: true })).toHaveText(
     "Fuzzy C-Means",
   );

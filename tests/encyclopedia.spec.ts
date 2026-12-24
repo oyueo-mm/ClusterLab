@@ -2,15 +2,17 @@ import { openData, expectAlgorithm } from "./workspace-helpers";
 import { test, expect } from "@playwright/test";
 import { algorithms } from "../src/engine/types";
 import { structuredAlgorithms } from "../src/engine/registry";
-test("home, category sidebar and shareable independent catalog filters", async ({
+test("home offers one finder and nine families, and catalog filters are shareable", async ({
   page,
 }) => {
   await page.goto("");
-  await expect(page.locator(".hero h1")).toHaveText("ClusterLab");
+  await expect(page.locator(".hero h1")).toHaveText("같은 점, 다른 답.");
   await expect(page.locator(".home-demo")).toHaveCount(4);
-  await expect(page.locator(".featured-grid .algorithm-card")).toHaveCount(6);
+  await expect(page.getByRole("radio")).toHaveCount(6);
+  await expect(page.locator(".category-card")).toHaveCount(9);
   await page.getByRole("button", { name: "알고리즘 둘러보기" }).click();
-  await page.getByLabel("도감 카테고리").selectOption("density");
+  await expect(page.locator(".shelf")).toHaveCount(9);
+  await page.getByRole("button", { name: /^밀도 기반/ }).click();
   await page.getByLabel("노이즈 지원", { exact: true }).check();
   await page.getByLabel("알고리즘 검색", { exact: true }).fill("DBSCAN");
   // DenStream's textbook summary also explicitly discusses static DBSCAN.
@@ -22,7 +24,8 @@ test("home, category sidebar and shareable independent catalog filters", async (
   );
   await expect(page.getByLabel("노이즈 지원", { exact: true })).toBeChecked();
   await page.getByRole("button", { name: "필터 초기화" }).click();
-  await expect(page.locator(".catalog-grid .algorithm-card")).toHaveCount(132);
+  await expect(page.locator(".catalog-grid .algorithm-card")).toHaveCount(57);
+  await expect(page.locator(".planned .candidate")).toHaveCount(75);
 });
 test("each engine opens by ID and runs its actual recommended original data", async ({
   page,
@@ -61,9 +64,7 @@ test("each engine opens by ID and runs its actual recommended original data", as
   }
   expect(errors).toEqual([]);
 });
-test("sidebar state, viewport layouts and screenshots", async ({
-  page,
-}, info) => {
+test("home viewport layouts and screenshots", async ({ page }, info) => {
   for (const width of [1920, 1440, 1024, 800, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("");

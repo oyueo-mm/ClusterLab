@@ -24,27 +24,27 @@ export function interpolateCenters(
   });
 }
 export const palette = [
-  "#25a37e",
-  "#cc7200",
-  "#1d8ef5",
+  "#12946d",
+  "#d06200",
+  "#1677e0",
   "#b924a1",
-  "#724de7",
-  "#f33968",
-  "#da60e6",
+  "#6a45e0",
+  "#e5264f",
+  "#c94fd6",
   "#177820",
 ];
-/** Every plotting surface shares one deep field; `palette` keeps 3:1 on it and on white. */
+/** Every plotting surface is one pale sheet; each `palette` colour keeps 3:1 on it. */
 export const field = {
-  ground: "#0d1f19",
-  grid: "#1a3229",
-  axis: "#7b978b",
-  text: "#d5e6dd",
-  signal: "#9fe0c4",
-  edge: "#4f7365",
-  noise: "#647a70",
-  unassigned: "#91a89d",
-  warn: "#ffb454",
-  alert: "#ff7d9c",
+  ground: "#eef2f8",
+  grid: "#dce3ee",
+  axis: "#626a7c",
+  text: "#14171f",
+  signal: "#14171f",
+  edge: "#8e98ab",
+  noise: "#7b8496",
+  unassigned: "#7b8496",
+  warn: "#a35200",
+  alert: "#c2183f",
 } as const;
 const rgb = (hex: string) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -59,73 +59,61 @@ const color = (label: number) =>
     : label < 0
       ? field.unassigned
       : palette[label % palette.length];
-const glows = new Map<string, HTMLCanvasElement>();
-function glow(hex: string) {
-  let sprite = glows.get(hex);
-  if (!sprite) {
-    sprite = document.createElement("canvas");
-    sprite.width = sprite.height = 96;
-    const g = sprite.getContext("2d")!,
-      fade = g.createRadialGradient(48, 48, 0, 48, 48, 48);
-    fade.addColorStop(0, hex);
-    fade.addColorStop(0.45, hex + "70");
-    fade.addColorStop(1, hex + "00");
-    g.fillStyle = fade;
-    g.fillRect(0, 0, 96, 96);
-    glows.set(hex, sprite);
-  }
-  return sprite;
+const tints = new Map<string, string>();
+/** Opaque pastel of a cluster colour, so overlapping discs never build up. */
+const tint = (hex: string, amount: number) => {
+  const key = hex + amount;
+  let value = tints.get(key);
+  if (!value) tints.set(key, (value = blend(field.ground, hex, amount)));
+  return value;
+};
+export interface TerritoryPoint {
+  x: number;
+  y: number;
+  from: number;
+  to: number;
 }
-/** The light is blurry anyway, so it is painted at quarter size and scaled up. */
-const LIGHT_SCALE = 4;
-let lightLayer: HTMLCanvasElement | undefined;
-/** Soft light around assigned points. Decoration of real labels, not a computed boundary. */
-function drawTerritory(
+/**
+ * Political-map regions around assigned points, in pixels. Large discs are painted
+ * first and small ones last, so contested ground goes to the nearer cluster.
+ * This decorates real labels; it is not a decision boundary the algorithm computed.
+ */
+export function drawTerritory(
   ctx: CanvasRenderingContext2D,
-  w: number,
-  h: number,
-  points: Point[],
-  from: number[],
-  to: number[],
+  points: TerritoryPoint[],
   progress: number,
-  xy: (p: Point) => number[],
-  scale: number,
+  radius: number,
 ) {
-  if (typeof document === "undefined" || !points.length || points.length > 600)
-    return;
-  lightLayer ??= document.createElement("canvas");
-  // Setting the size also clears the previous frame.
-  lightLayer.width = Math.ceil(w / LIGHT_SCALE);
-  lightLayer.height = Math.ceil(h / LIGHT_SCALE);
-  const layer = lightLayer.getContext("2d")!,
-    size = Math.min(240, scale * 0.25) / LIGHT_SCALE,
-    // Accumulate strongly, then dim once: faint 8-bit layers would shift the hue.
-    strength = Math.min(0.5, 40 / points.length);
-  let painted = false;
-  const light = (label: number, x: number, y: number, amount: number) => {
-    if (!(label >= 0) || amount <= 0) return;
-    layer.globalAlpha = strength * amount;
-    layer.drawImage(glow(color(label)), x - size / 2, y - size / 2, size, size);
-    painted = true;
+  if (points.length > 1500) return;
+  const groups = new Map<number, [number, number, number][]>();
+  const add = (label: number, x: number, y: number, size: number) => {
+    if (!(label >= 0) || size <= 0) return;
+    const group = groups.get(label);
+    if (group) group.push([x, y, size]);
+    else groups.set(label, [[x, y, size]]);
   };
-  points.forEach((p, i) => {
-    const [x, y] = xy(p).map((v) => v / LIGHT_SCALE);
-    if (from[i] === to[i]) light(to[i], x, y, 1);
+  for (const p of points) {
+    if (p.from === p.to) add(p.to, p.x, p.y, 1);
     else {
-      light(from[i], x, y, 1 - progress);
-      light(to[i], x, y, progress);
+      add(p.from, p.x, p.y, 1 - progress);
+      add(p.to, p.x, p.y, progress);
     }
-  });
-  if (!painted) return;
-  ctx.globalAlpha = 0.4;
-  ctx.drawImage(
-    lightLayer,
-    0,
-    0,
-    lightLayer.width * LIGHT_SCALE,
-    lightLayer.height * LIGHT_SCALE,
-  );
-  ctx.globalAlpha = 1;
+  }
+  const layer = (grow: number, share: number, amount: number) => {
+    for (const [label, discs] of groups) {
+      ctx.fillStyle = tint(color(label), amount);
+      ctx.beginPath();
+      for (const [x, y, size] of discs) {
+        const r = radius * share * size + (size > 0.05 ? grow : 0);
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+  };
+  layer(1.5, 1, 0.55);
+  for (const share of points.length > 600 ? [1, 0.6] : [1, 0.8, 0.6, 0.4])
+    layer(0, share, 0.2);
 }
 export interface View {
   zoom: number;
@@ -163,6 +151,15 @@ export function draw(
   ctx.clearRect(0, 0, w, h);
   ctx.fillStyle = field.ground;
   ctx.fillRect(0, 0, w, h);
+  drawTerritory(
+    ctx,
+    points.map((p, i) => {
+      const [x, y] = xy(p);
+      return { x, y, from: from.labels[i], to: to.labels[i] };
+    }),
+    e,
+    scale * (options.minimal ? 0.075 : 0.055),
+  );
   ctx.lineWidth = 1;
   ctx.font = "11px Pretendard, sans-serif";
   // Thin the tick labels when the grid is tight, and keep both axes clear of corners.
@@ -241,7 +238,6 @@ export function draw(
       }
     ctx.globalAlpha = 1;
   }
-  drawTerritory(ctx, w, h, points, from.labels, to.labels, e, xy, scale);
   const focus = to.focus[0];
   if (
     options.algorithm !== "Mean Shift" &&
@@ -267,7 +263,7 @@ export function draw(
     }
     ctx.beginPath();
     ctx.arc(x, y, 10 + 2 * Math.sin(options.time / 240), 0, Math.PI * 2);
-    ctx.strokeStyle = "#ffffff";
+    ctx.strokeStyle = field.text;
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -343,13 +339,13 @@ export function draw(
           [px, py] = xy(c);
         ctx.beginPath();
         ctx.arc(px, py, 5 + 10 * h, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(159,224,196,${h * 0.65})`;
+        ctx.strokeStyle = `rgba(20,23,31,${h * 0.55})`;
         ctx.stroke();
       });
     }
     ctx.beginPath();
     ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-    ctx.strokeStyle = "#ffffff";
+    ctx.strokeStyle = field.text;
     ctx.stroke();
   }
   const edgeKey = (a: number, b: number, source = from.centers) =>
@@ -383,9 +379,9 @@ export function draw(
     ctx.moveTo(x, y);
     ctx.lineTo(x + (bx - x) * progress, y + (by - y) * progress);
     ctx.strokeStyle = neuron
-      ? "#5fa88c"
+      ? "#4b5261"
       : options.algorithm === "HDBSCAN"
-        ? "#6d9484"
+        ? "#626a7c"
         : field.edge;
     ctx.lineWidth = neuron ? 1.8 : 1.2;
     ctx.globalAlpha = options.algorithm === "ROCK" ? 0.3 : 0.7;
@@ -591,7 +587,7 @@ export function draw(
     ctx.fill();
     ctx.globalAlpha = 1;
     ctx.lineWidth = 1;
-    ctx.strokeStyle = field.ground;
+    ctx.strokeStyle = "#ffffff";
     ctx.stroke();
     if (to.roles[i] === "core") {
       ctx.beginPath();
@@ -600,7 +596,7 @@ export function draw(
       ctx.stroke();
     }
     if (to.labels[i] === -1) {
-      ctx.strokeStyle = "#b9cbc2";
+      ctx.strokeStyle = "#ffffff";
       ctx.beginPath();
       ctx.moveTo(x - 2, y - 2);
       ctx.lineTo(x + 2, y + 2);
@@ -609,7 +605,7 @@ export function draw(
       ctx.stroke();
     }
     if (selectedPoints.has(i)) {
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = field.text;
       ctx.lineWidth = 2;
       ctx.strokeRect(x - 8, y - 8, 16, 16);
     }
@@ -653,12 +649,12 @@ export function draw(
               ? color(previous.label)
               : previous?.id === from.activeCenter
                 ? field.signal
-                : "#5b7a6d",
+                : "#7b8496",
             c.label !== undefined
               ? color(c.label)
               : c.id === to.activeCenter
                 ? field.signal
-                : "#5b7a6d",
+                : "#7b8496",
             e,
           )
         : color(c.label ?? i);

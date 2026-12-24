@@ -3,58 +3,24 @@
   "cases": [
     {
       "values": [
-        [
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0.1
-        ],
-        [
-          0,
-          0,
-          3
-        ],
-        [
-          0,
-          0,
-          3.1
-        ]
+        [0, 0, 0],
+        [0, 0, 0.1],
+        [0, 0, 3],
+        [0, 0, 3.1]
       ],
       "k": 2,
       "seed": 42,
-      "mustLink": [
-        [
-          0,
-          1
-        ]
-      ],
-      "cannotLink": [
-        [
-          1,
-          2
-        ]
-      ],
+      "mustLink": [[0, 1]],
+      "cannotLink": [[1, 2]],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        2,
-        0
-      ],
+      "tolerance": 1e-9,
+      "initialization": [2, 0],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -67,12 +33,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 1,
-          "labels": [
-            1,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [1, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -85,12 +46,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 2,
-          "labels": [
-            1,
-            1,
-            -2,
-            -2
-          ],
+          "labels": [1, 1, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -103,12 +59,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 3,
-          "labels": [
-            1,
-            1,
-            0,
-            -2
-          ],
+          "labels": [1, 1, 0, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -120,23 +71,10 @@
         {
           "phase": "move",
           "iteration": 1,
-          "labels": [
-            1,
-            1,
-            0,
-            0
-          ],
+          "labels": [1, 1, 0, 0],
           "centroids": [
-            [
-              0.0,
-              0.0,
-              3.05
-            ],
-            [
-              0.0,
-              0.0,
-              0.05
-            ]
+            [0.0, 0.0, 3.05],
+            [0.0, 0.0, 0.05]
           ],
           "objective": 0.010000000000000009,
           "movement": 0.05
@@ -145,12 +83,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -163,12 +96,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 1,
-          "labels": [
-            1,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [1, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -181,12 +109,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 2,
-          "labels": [
-            1,
-            1,
-            -2,
-            -2
-          ],
+          "labels": [1, 1, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -199,12 +122,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 3,
-          "labels": [
-            1,
-            1,
-            0,
-            -2
-          ],
+          "labels": [1, 1, 0, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -216,23 +134,10 @@
         {
           "phase": "move",
           "iteration": 2,
-          "labels": [
-            1,
-            1,
-            0,
-            0
-          ],
+          "labels": [1, 1, 0, 0],
           "centroids": [
-            [
-              0.0,
-              0.0,
-              3.05
-            ],
-            [
-              0.0,
-              0.0,
-              0.05
-            ]
+            [0.0, 0.0, 3.05],
+            [0.0, 0.0, 0.05]
           ],
           "objective": 0.010000000000000009,
           "movement": 0.0
@@ -242,84 +147,38 @@
       "stopReason": "labels-stable",
       "feasible": [
         {
-          "labels": [
-            0,
-            0,
-            1,
-            0
-          ],
+          "labels": [0, 0, 1, 0],
           "sse": 6.206666666666666
         },
         {
-          "labels": [
-            0,
-            0,
-            1,
-            1
-          ],
+          "labels": [0, 0, 1, 1],
           "sse": 0.010000000000000009
         },
         {
-          "labels": [
-            1,
-            1,
-            0,
-            0
-          ],
+          "labels": [1, 1, 0, 0],
           "sse": 0.010000000000000009
         },
         {
-          "labels": [
-            1,
-            1,
-            0,
-            1
-          ],
+          "labels": [1, 1, 0, 1],
           "sse": 6.206666666666666
         }
       ]
     },
     {
-      "values": [
-        [
-          0
-        ],
-        [
-          10
-        ],
-        [
-          0
-        ],
-        [
-          10
-        ]
-      ],
+      "values": [[0], [10], [0], [10]],
       "k": 2,
       "seed": 8,
-      "mustLink": [
-        [
-          0,
-          1
-        ]
-      ],
+      "mustLink": [[0, 1]],
       "cannotLink": [],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        0,
-        3
-      ],
+      "tolerance": 1e-9,
+      "initialization": [0, 3],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -332,12 +191,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 1,
-          "labels": [
-            0,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [0, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -355,12 +209,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 2,
-          "labels": [
-            0,
-            0,
-            -2,
-            -2
-          ],
+          "labels": [0, 0, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -373,12 +222,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 3,
-          "labels": [
-            0,
-            0,
-            0,
-            -2
-          ],
+          "labels": [0, 0, 0, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -390,20 +234,8 @@
         {
           "phase": "move",
           "iteration": 1,
-          "labels": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "centroids": [
-            [
-              3.3333333333333335
-            ],
-            [
-              10.0
-            ]
-          ],
+          "labels": [0, 0, 0, 1],
+          "centroids": [[3.3333333333333335], [10.0]],
           "objective": 66.66666666666666,
           "movement": 3.3333333333333335
         },
@@ -411,12 +243,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -429,12 +256,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 1,
-          "labels": [
-            0,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [0, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -452,12 +274,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 2,
-          "labels": [
-            0,
-            0,
-            -2,
-            -2
-          ],
+          "labels": [0, 0, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -470,12 +287,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 3,
-          "labels": [
-            0,
-            0,
-            0,
-            -2
-          ],
+          "labels": [0, 0, 0, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -487,20 +299,8 @@
         {
           "phase": "move",
           "iteration": 2,
-          "labels": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "centroids": [
-            [
-              3.3333333333333335
-            ],
-            [
-              10.0
-            ]
-          ],
+          "labels": [0, 0, 0, 1],
+          "centroids": [[3.3333333333333335], [10.0]],
           "objective": 66.66666666666666,
           "movement": 0.0
         }
@@ -509,128 +309,58 @@
       "stopReason": "labels-stable",
       "feasible": [
         {
-          "labels": [
-            0,
-            0,
-            0,
-            0
-          ],
+          "labels": [0, 0, 0, 0],
           "sse": 100.0
         },
         {
-          "labels": [
-            0,
-            0,
-            0,
-            1
-          ],
+          "labels": [0, 0, 0, 1],
           "sse": 66.66666666666666
         },
         {
-          "labels": [
-            0,
-            0,
-            1,
-            0
-          ],
+          "labels": [0, 0, 1, 0],
           "sse": 66.66666666666667
         },
         {
-          "labels": [
-            0,
-            0,
-            1,
-            1
-          ],
+          "labels": [0, 0, 1, 1],
           "sse": 100.0
         },
         {
-          "labels": [
-            1,
-            1,
-            0,
-            0
-          ],
+          "labels": [1, 1, 0, 0],
           "sse": 100.0
         },
         {
-          "labels": [
-            1,
-            1,
-            0,
-            1
-          ],
+          "labels": [1, 1, 0, 1],
           "sse": 66.66666666666667
         },
         {
-          "labels": [
-            1,
-            1,
-            1,
-            0
-          ],
+          "labels": [1, 1, 1, 0],
           "sse": 66.66666666666666
         },
         {
-          "labels": [
-            1,
-            1,
-            1,
-            1
-          ],
+          "labels": [1, 1, 1, 1],
           "sse": 100.0
         }
       ]
     },
     {
-      "values": [
-        [
-          0
-        ],
-        [
-          0.05
-        ],
-        [
-          3
-        ],
-        [
-          3.05
-        ]
-      ],
+      "values": [[0], [0.05], [3], [3.05]],
       "k": 2,
       "seed": 42,
       "mustLink": [],
       "cannotLink": [
-        [
-          0,
-          2
-        ],
-        [
-          2,
-          3
-        ],
-        [
-          3,
-          1
-        ]
+        [0, 2],
+        [2, 3],
+        [3, 1]
       ],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        2,
-        0
-      ],
+      "tolerance": 1e-9,
+      "initialization": [2, 0],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -643,12 +373,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 1,
-          "labels": [
-            1,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [1, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -661,12 +386,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 2,
-          "labels": [
-            1,
-            1,
-            -2,
-            -2
-          ],
+          "labels": [1, 1, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -679,12 +399,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 3,
-          "labels": [
-            1,
-            1,
-            0,
-            -2
-          ],
+          "labels": [1, 1, 0, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -703,70 +418,34 @@
       "stopReason": "greedy-failure",
       "feasible": [
         {
-          "labels": [
-            0,
-            1,
-            1,
-            0
-          ],
+          "labels": [0, 1, 1, 0],
           "sse": 9.0025
         },
         {
-          "labels": [
-            1,
-            0,
-            0,
-            1
-          ],
+          "labels": [1, 0, 0, 1],
           "sse": 9.0025
         }
       ]
     },
     {
-      "values": [
-        [
-          0
-        ],
-        [
-          1
-        ],
-        [
-          2
-        ]
-      ],
+      "values": [[0], [1], [2]],
       "k": 2,
       "seed": 42,
       "mustLink": [],
       "cannotLink": [
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          2
-        ],
-        [
-          0,
-          2
-        ]
+        [0, 1],
+        [1, 2],
+        [0, 2]
       ],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        1,
-        0
-      ],
+      "tolerance": 1e-9,
+      "initialization": [1, 0],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -779,11 +458,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 1,
-          "labels": [
-            1,
-            -2,
-            -2
-          ],
+          "labels": [1, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -796,11 +471,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 2,
-          "labels": [
-            1,
-            0,
-            -2
-          ],
+          "labels": [1, 0, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -820,51 +491,24 @@
       "feasible": []
     },
     {
-      "values": [
-        [
-          0
-        ],
-        [
-          0
-        ],
-        [
-          0
-        ]
-      ],
+      "values": [[0], [0], [0]],
       "k": 3,
       "seed": 7,
       "mustLink": [],
       "cannotLink": [
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          2
-        ],
-        [
-          0,
-          2
-        ]
+        [0, 1],
+        [1, 2],
+        [0, 2]
       ],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        0,
-        1,
-        2
-      ],
+      "tolerance": 1e-9,
+      "initialization": [0, 1, 2],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -877,11 +521,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 1,
-          "labels": [
-            0,
-            -2,
-            -2
-          ],
+          "labels": [0, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -899,11 +539,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 2,
-          "labels": [
-            0,
-            1,
-            -2
-          ],
+          "labels": [0, 1, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -925,22 +561,8 @@
         {
           "phase": "move",
           "iteration": 1,
-          "labels": [
-            0,
-            1,
-            2
-          ],
-          "centroids": [
-            [
-              0.0
-            ],
-            [
-              0.0
-            ],
-            [
-              0.0
-            ]
-          ],
+          "labels": [0, 1, 2],
+          "centroids": [[0.0], [0.0], [0.0]],
           "objective": 0.0,
           "movement": 0.0
         }
@@ -949,109 +571,49 @@
       "stopReason": "center-tolerance",
       "feasible": [
         {
-          "labels": [
-            0,
-            1,
-            2
-          ],
+          "labels": [0, 1, 2],
           "sse": 0.0
         },
         {
-          "labels": [
-            0,
-            2,
-            1
-          ],
+          "labels": [0, 2, 1],
           "sse": 0.0
         },
         {
-          "labels": [
-            1,
-            0,
-            2
-          ],
+          "labels": [1, 0, 2],
           "sse": 0.0
         },
         {
-          "labels": [
-            1,
-            2,
-            0
-          ],
+          "labels": [1, 2, 0],
           "sse": 0.0
         },
         {
-          "labels": [
-            2,
-            0,
-            1
-          ],
+          "labels": [2, 0, 1],
           "sse": 0.0
         },
         {
-          "labels": [
-            2,
-            1,
-            0
-          ],
+          "labels": [2, 1, 0],
           "sse": 0.0
         }
       ]
     },
     {
-      "values": [
-        [
-          0
-        ],
-        [
-          0.2
-        ],
-        [
-          0.4
-        ],
-        [
-          0.6
-        ],
-        [
-          2
-        ]
-      ],
+      "values": [[0], [0.2], [0.4], [0.6], [2]],
       "k": 2,
       "seed": 19,
       "mustLink": [
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          2
-        ]
+        [0, 1],
+        [1, 2]
       ],
-      "cannotLink": [
-        [
-          2,
-          4
-        ]
-      ],
+      "cannotLink": [[2, 4]],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        0,
-        4
-      ],
+      "tolerance": 1e-9,
+      "initialization": [0, 4],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1064,13 +626,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 1,
-          "labels": [
-            0,
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [0, -2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1083,13 +639,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 2,
-          "labels": [
-            0,
-            0,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [0, 0, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1102,13 +652,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 3,
-          "labels": [
-            0,
-            0,
-            0,
-            -2,
-            -2
-          ],
+          "labels": [0, 0, 0, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1121,13 +665,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 4,
-          "labels": [
-            0,
-            0,
-            0,
-            0,
-            -2
-          ],
+          "labels": [0, 0, 0, 0, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -1139,21 +677,8 @@
         {
           "phase": "move",
           "iteration": 1,
-          "labels": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "centroids": [
-            [
-              0.30000000000000004
-            ],
-            [
-              2.0
-            ]
-          ],
+          "labels": [0, 0, 0, 0, 1],
+          "centroids": [[0.30000000000000004], [2.0]],
           "objective": 0.19999999999999998,
           "movement": 0.30000000000000004
         },
@@ -1161,13 +686,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1180,13 +699,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 1,
-          "labels": [
-            0,
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [0, -2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1199,13 +712,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 2,
-          "labels": [
-            0,
-            0,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [0, 0, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1218,13 +725,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 3,
-          "labels": [
-            0,
-            0,
-            0,
-            -2,
-            -2
-          ],
+          "labels": [0, 0, 0, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1237,13 +738,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 4,
-          "labels": [
-            0,
-            0,
-            0,
-            0,
-            -2
-          ],
+          "labels": [0, 0, 0, 0, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -1255,21 +750,8 @@
         {
           "phase": "move",
           "iteration": 2,
-          "labels": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "centroids": [
-            [
-              0.30000000000000004
-            ],
-            [
-              2.0
-            ]
-          ],
+          "labels": [0, 0, 0, 0, 1],
+          "centroids": [[0.30000000000000004], [2.0]],
           "objective": 0.19999999999999998,
           "movement": 0.0
         }
@@ -1278,72 +760,38 @@
       "stopReason": "labels-stable",
       "feasible": [
         {
-          "labels": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
+          "labels": [0, 0, 0, 0, 1],
           "sse": 0.19999999999999998
         },
         {
-          "labels": [
-            0,
-            0,
-            0,
-            1,
-            1
-          ],
+          "labels": [0, 0, 0, 1, 1],
           "sse": 1.06
         },
         {
-          "labels": [
-            1,
-            1,
-            1,
-            0,
-            0
-          ],
+          "labels": [1, 1, 1, 0, 0],
           "sse": 1.06
         },
         {
-          "labels": [
-            1,
-            1,
-            1,
-            1,
-            0
-          ],
+          "labels": [1, 1, 1, 1, 0],
           "sse": 0.19999999999999998
         }
       ]
     },
     {
-      "values": [
-        [
-          1,
-          2,
-          3
-        ]
-      ],
+      "values": [[1, 2, 3]],
       "k": 1,
       "seed": 42,
       "mustLink": [],
       "cannotLink": [],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        0
-      ],
+      "tolerance": 1e-9,
+      "initialization": [0],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2
-          ],
+          "labels": [-2],
           "candidates": [
             {
               "cluster": 0,
@@ -1355,16 +803,8 @@
         {
           "phase": "move",
           "iteration": 1,
-          "labels": [
-            0
-          ],
-          "centroids": [
-            [
-              1.0,
-              2.0,
-              3.0
-            ]
-          ],
+          "labels": [0],
+          "centroids": [[1.0, 2.0, 3.0]],
           "objective": 0.0,
           "movement": 0.0
         }
@@ -1373,63 +813,29 @@
       "stopReason": "center-tolerance",
       "feasible": [
         {
-          "labels": [
-            0
-          ],
+          "labels": [0],
           "sse": 0.0
         }
       ]
     },
     {
-      "values": [
-        [
-          0
-        ],
-        [
-          2
-        ],
-        [
-          3
-        ],
-        [
-          5
-        ]
-      ],
+      "values": [[0], [2], [3], [5]],
       "k": 2,
       "seed": 42,
-      "mustLink": [
-        [
-          0,
-          3
-        ]
-      ],
+      "mustLink": [[0, 3]],
       "cannotLink": [
-        [
-          0,
-          1
-        ],
-        [
-          0,
-          2
-        ]
+        [0, 1],
+        [0, 2]
       ],
       "iterations": 10,
-      "tolerance": 1e-09,
-      "initialization": [
-        2,
-        0
-      ],
+      "tolerance": 1e-9,
+      "initialization": [2, 0],
       "states": [
         {
           "phase": "test-row",
           "iteration": 1,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 1,
@@ -1442,12 +848,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 1,
-          "labels": [
-            1,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [1, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1460,12 +861,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 2,
-          "labels": [
-            1,
-            0,
-            -2,
-            -2
-          ],
+          "labels": [1, 0, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1478,12 +874,7 @@
           "phase": "test-row",
           "iteration": 1,
           "row": 3,
-          "labels": [
-            1,
-            0,
-            0,
-            -2
-          ],
+          "labels": [1, 0, 0, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1500,20 +891,8 @@
         {
           "phase": "move",
           "iteration": 1,
-          "labels": [
-            1,
-            0,
-            0,
-            1
-          ],
-          "centroids": [
-            [
-              2.5
-            ],
-            [
-              2.5
-            ]
-          ],
+          "labels": [1, 0, 0, 1],
+          "centroids": [[2.5], [2.5]],
           "objective": 13.0,
           "movement": 2.5
         },
@@ -1521,12 +900,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 0,
-          "labels": [
-            -2,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [-2, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1539,12 +913,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 1,
-          "labels": [
-            0,
-            -2,
-            -2,
-            -2
-          ],
+          "labels": [0, -2, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1562,12 +931,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 2,
-          "labels": [
-            0,
-            1,
-            -2,
-            -2
-          ],
+          "labels": [0, 1, -2, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1585,12 +949,7 @@
           "phase": "test-row",
           "iteration": 2,
           "row": 3,
-          "labels": [
-            0,
-            1,
-            1,
-            -2
-          ],
+          "labels": [0, 1, 1, -2],
           "candidates": [
             {
               "cluster": 0,
@@ -1602,20 +961,8 @@
         {
           "phase": "move",
           "iteration": 2,
-          "labels": [
-            0,
-            1,
-            1,
-            0
-          ],
-          "centroids": [
-            [
-              2.5
-            ],
-            [
-              2.5
-            ]
-          ],
+          "labels": [0, 1, 1, 0],
+          "centroids": [[2.5], [2.5]],
           "objective": 13.0,
           "movement": 0.0
         }
@@ -1624,21 +971,11 @@
       "stopReason": "center-tolerance",
       "feasible": [
         {
-          "labels": [
-            0,
-            1,
-            1,
-            0
-          ],
+          "labels": [0, 1, 1, 0],
           "sse": 13.0
         },
         {
-          "labels": [
-            1,
-            0,
-            0,
-            1
-          ],
+          "labels": [1, 0, 0, 1],
           "sse": 13.0
         }
       ]

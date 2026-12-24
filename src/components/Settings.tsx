@@ -1,5 +1,6 @@
 import type { Algorithm, Params } from "../engine/types";
 import { fields } from "../engine/parameters";
+import { NumberField } from "./NumberField";
 export function Settings({
   algorithm,
   value,
@@ -17,10 +18,10 @@ export function Settings({
             !f.visibleWhen ||
             String(value[f.visibleWhen.key]) === f.visibleWhen.value,
         )
-        .map((f) => (
-          <label className="field" key={f.key}>
-            <span>{f.label}</span>
-            {f.options ? (
+        .map((f) =>
+          f.options ? (
+            <label className="field" key={f.key}>
+              <span>{f.label}</span>
               <select
                 aria-label={f.label}
                 value={String(value[f.key])}
@@ -34,36 +35,27 @@ export function Settings({
                   </option>
                 ))}
               </select>
-            ) : (
-              <input
-                aria-label={f.label}
-                type="number"
-                min={f.min}
-                max={f.max}
-                step={f.step ?? 1}
-                value={
-                  Number.isFinite(Number(value[f.key]))
-                    ? Number(value[f.key])
-                    : ""
-                }
-                onChange={(e) => {
-                  if (e.target.value === "") {
-                    if (f.key === "bandwidth")
-                      onChange({ ...value, bandwidth: NaN });
-                    return;
-                  }
-                  const n = +e.target.value;
-                  if (
-                    f.key === "bandwidth" ||
-                    (n >= (f.min ?? 0) && n <= (f.max ?? Infinity))
-                  )
-                    onChange({ ...value, [f.key]: n });
-                }}
-              />
-            )}
-            <small>{f.hint}</small>
-          </label>
-        ))}
+              <small>{f.hint}</small>
+            </label>
+          ) : (
+            <NumberField
+              key={f.key}
+              label={f.label}
+              hint={f.hint}
+              min={f.min}
+              max={f.max}
+              step={f.step ?? 1}
+              value={Number(value[f.key])}
+              allowAny={f.key === "bandwidth"}
+              onClear={
+                f.key === "bandwidth"
+                  ? () => onChange({ ...value, bandwidth: NaN })
+                  : undefined
+              }
+              onChange={(n) => onChange({ ...value, [f.key]: n })}
+            />
+          ),
+        )}
       {algorithm === "BIRCH" && (
         <label className="check">
           <input

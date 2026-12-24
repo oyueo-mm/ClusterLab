@@ -215,12 +215,15 @@ export default function CompareWorkbench({
       : comparisonPresets[preset];
   return (
     <section aria-label="원본 데이터 비교 실험실">
-      <h2>추천 비교 실험</h2>
-      <p>
-        같은 원본을 공유하고, 각 알고리즘의 파라미터와 Trace를 독립적으로
-        비교합니다.
-      </p>
       <div className="compare-controls">
+        <button
+          className="primary"
+          onClick={() =>
+            setSync((s) => ({ id: s.id + 1, playing: !s.playing }))
+          }
+        >
+          {sync.playing ? "동시 일시정지" : "동시 재생"}
+        </button>
         <label>
           추천 조합
           <select
@@ -278,13 +281,6 @@ export default function CompareWorkbench({
             ))}
           </select>
         </label>
-        <button
-          onClick={() =>
-            setSync((s) => ({ id: s.id + 1, playing: !s.playing }))
-          }
-        >
-          {sync.playing ? "동시 일시정지" : "동시 재생"}
-        </button>
       </div>
       <div className="compare-grid">
         {Array.from({ length: count }, (_, i) => (

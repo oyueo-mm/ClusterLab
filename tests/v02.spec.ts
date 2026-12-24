@@ -41,10 +41,10 @@ test("four real home Workers share exactly the same source data and stop when no
   });
   await page.goto("");
   await expect(
-    page.getByRole("heading", { name: "ClusterLab", exact: true }),
+    page.getByRole("heading", { name: "같은 점, 다른 답.", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".hero-subtitle")).toHaveText(
-    "인터랙티브 군집화 알고리즘 백과사전",
+    /군집화 알고리즘 57가지/,
   );
   await page.locator(".home-cycle").scrollIntoViewIfNeeded();
   await page.waitForFunction(
@@ -121,40 +121,24 @@ test("four real home Workers share exactly the same source data and stop when no
     "Mean Shift 데이터 및 실제 연산 시각화",
   );
 });
-test("simplified chrome, forest navigation, mobile menu and dynamic parameters", async ({
+test("four-item navigation, thumb-zone tabs and dynamic parameters", async ({
   page,
 }, info) => {
   await page.goto("");
-  const forbidden = [
-    "INTERACTIVE CLUSTERING LAB",
-    "점들이 모이는 순간",
-    "EXPlORE THE LAB",
-    "LIVE DEMO",
-    "WORKSPACE",
-    "브라우저에서 실행",
-    "작은 점에서 시작하는 발견",
-    "ClusterLab · Interactive ML Lab",
-  ];
-  for (const text of forbidden)
-    await expect(page.getByText(text, { exact: false })).toHaveCount(0);
-  expect(
-    await page
-      .locator(".sidebar")
-      .evaluate((n) => getComputedStyle(n).backgroundColor),
-  ).toBe("rgb(13, 31, 25)");
-  if (info.project.name === "mobile") {
-    await page.getByLabel("메뉴 열기").click();
-    await page
-      .locator(".sidebar")
-      .getByRole("button", { name: "알고리즘 도감", exact: true })
-      .click();
-    await page.goto("#/lab/K-Means");
-  } else {
-    await page.getByLabel("사이드바 접기").click();
-    await expect(page.locator(".app")).toHaveClass(/nav-collapsed/);
-    await page.getByLabel("사이드바 펼치기").click();
-    await page.getByRole("button", { name: "실험 시작하기" }).click();
-  }
+  const nav = page.getByRole("navigation", { name: "주 메뉴", exact: true });
+  const mobile = info.project.name === "mobile";
+  await expect(nav.getByRole("button")).toHaveCount(mobile ? 4 : 3);
+  const box = (await nav.boundingBox())!;
+  if (mobile) {
+    expect(box.y).toBeGreaterThan(page.viewportSize()!.height - 120);
+    for (const tab of await nav.getByRole("button").all())
+      expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  } else expect(box.y).toBe(0);
+  await nav.getByRole("button", { name: "도감", exact: true }).click();
+  await expect(
+    nav.getByRole("button", { name: "도감", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await page.goto("#/lab/K-Means");
   await expect(page.locator(".lab-page>.page-heading")).toHaveCount(0);
   await expect(page.locator(".workspace-toolbar")).toBeVisible();
   await expect(page.getByRole("button", { name: /^(일반|고속)$/ })).toHaveCount(

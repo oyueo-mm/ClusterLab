@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { CommunityAnalysis as GraphState } from "../engine/communityTypes";
 import { palette } from "../animation/renderer";
-import "./community.css";
 
 function Transition({
   state,
@@ -152,7 +151,7 @@ function MetaGraph({ state }: { state: GraphState }) {
                   cy={a.y - 7}
                   r={8}
                   fill="none"
-                  stroke="#8ca39b"
+                  stroke="#8e98ab"
                 />
               );
             return (
@@ -162,7 +161,7 @@ function MetaGraph({ state }: { state: GraphState }) {
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke="#8ca39b"
+                stroke="#8e98ab"
                 strokeWidth={1.5}
               >
                 <title>{e.weight?.toPrecision(5)}</title>
@@ -398,7 +397,7 @@ function WalktrapDetail({
                     key={`${m.id}-${child}`}
                     d={`M${q.x},${q.y} V${p.y} H${p.x}`}
                     fill="none"
-                    stroke="#8ca39b"
+                    stroke="#8e98ab"
                   >
                     <title>
                       병합 {m.id - n + 1}, Δσ={m.increase}, Q={m.modularity}
@@ -411,7 +410,7 @@ function WalktrapDetail({
               const p = position.get(id)!;
               return (
                 <g key={id}>
-                  <circle cx={p.x} cy={p.y} r={3} fill="#34564d" />
+                  <circle cx={p.x} cy={p.y} r={3} fill="#14171f" />
                   <text x={p.x} y={p.y + 11} textAnchor="middle">
                     {id + 1}
                   </text>
@@ -532,7 +531,7 @@ function CliqueDetail({ state }: { state: GraphState }) {
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke="#8ca39b"
+                stroke="#8e98ab"
               />
             );
           })}

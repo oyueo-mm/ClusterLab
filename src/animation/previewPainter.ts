@@ -1,7 +1,7 @@
 import { displayPoints, type Dataset } from "../engine/dataset";
 import type { PreviewFrame } from "../engine/preview";
 import type { Point } from "../engine/types";
-import { palette, field, interpolateCenters } from "./renderer";
+import { palette, field, interpolateCenters, drawTerritory } from "./renderer";
 
 const color = (label: number) =>
   label < 0 ? field.unassigned : palette[label % palette.length];
@@ -157,6 +157,15 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
         centersAt(frame),
         t,
         true,
+      );
+      drawTerritory(
+        ctx,
+        positions.map((p, i) => {
+          const [x, y] = xy(p);
+          return { x, y, from: from.labels[i], to: frame.labels[i] };
+        }),
+        t,
+        13,
       );
       const edgePoints = frame.neuronEdges ? centers : positions;
       edges.forEach((e) => {

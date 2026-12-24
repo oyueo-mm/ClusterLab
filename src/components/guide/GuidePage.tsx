@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  algorithms,
   algorithmDefaults,
   type Algorithm,
   type EventKind,
@@ -8,13 +7,14 @@ import {
 } from "../../engine/types";
 import type { PresetId } from "../../data/presets";
 import { presets } from "../../data/presets";
+import { searchAlgorithms } from "../../data/search";
+import { categories, categoryOf } from "../../navigation/categories";
 import { guides } from "../../data/guides";
 import { lessons } from "../../data/lessons";
 import { Formula } from "./Formula";
 import { TraceLesson } from "./TraceLesson";
 import type { Dataset } from "../../engine/dataset";
 import { supportsLegacyPoints } from "../../engine/registry";
-import "./guide.css";
 const sections = [
   ["overview", "개요"],
   ["intuition", "직관적인 작동 원리"],
@@ -46,6 +46,8 @@ export default function GuidePage({
 }) {
   const [advanced, setAdvanced] = useState(false),
     [active, setActive] = useState("overview");
+  const [query, setQuery] = useState("");
+  const found = searchAlgorithms(query);
   const article = useRef<HTMLElement>(null);
   const lesson = lessons[algorithm],
     guide = guides[algorithm];
@@ -60,7 +62,7 @@ export default function GuidePage({
           )[0];
         if (top) setActive(top.target.id.replace("lesson-", ""));
       },
-      { rootMargin: "-5% 0px -55% 0px", threshold: 0 },
+      { rootMargin: "-84px 0px -55% 0px", threshold: 0 },
     );
     article.current
       ?.querySelectorAll("section[id]")
@@ -94,19 +96,40 @@ export default function GuidePage({
     <div className="guide-page textbook">
       <div className="guide-layout">
         <nav className="guide-nav" aria-label="알고리즘 가이드 목록">
-          {algorithms.map((a) => (
-            <button
-              key={a}
-              className={algorithm === a ? "active" : ""}
-              aria-current={algorithm === a ? "page" : undefined}
-              onClick={() => {
-                onSelect(a);
-                window.scrollTo({ top: 0 });
-              }}
-            >
-              {a}
-            </button>
-          ))}
+          <input
+            type="search"
+            aria-label="가이드 검색"
+            placeholder="가이드 찾기"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <div>
+            {categories.map((category) => {
+              const members = found.filter(
+                (a) => categoryOf(a) === category.id,
+              );
+              return (
+                members.length > 0 && (
+                  <section key={category.id} aria-label={category.name}>
+                    <p>{category.name}</p>
+                    {members.map((a) => (
+                      <button
+                        key={a}
+                        aria-current={algorithm === a ? "page" : undefined}
+                        onClick={() => {
+                          onSelect(a);
+                          window.scrollTo({ top: 0 });
+                        }}
+                      >
+                        {a}
+                      </button>
+                    ))}
+                  </section>
+                )
+              );
+            })}
+            {!found.length && <p>맞는 가이드가 없습니다.</p>}
+          </div>
         </nav>
         <article ref={article} className="guide-article" key={algorithm}>
           <header className="lesson-header">

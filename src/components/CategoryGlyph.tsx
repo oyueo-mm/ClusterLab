@@ -44,6 +44,9 @@ const centers = [
 const drawings: Record<CategoryId, ReactNode> = {
   centroid: (
     <>
+      {centers.map(([x, y, c]) => (
+        <circle key={c} cx={x} cy={y} r="24" fill={c} opacity=".22" />
+      ))}
       {spots.map(([x, y, c], i) => {
         const [cx, cy] = centers[Math.floor(i / 3)];
         return (

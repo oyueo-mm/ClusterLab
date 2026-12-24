@@ -20,9 +20,9 @@ function Spark({ values, label }: { values: number[]; label: string }) {
         <span>{finite.at(-1)?.toFixed(4) ?? "—"}</span>
       </div>
       <svg viewBox="0 0 600 130" role="img" aria-label={label}>
-        <path d="M20 15 V110 H580" fill="none" stroke="#e1e8e3" />
-        <path d={path} fill="none" stroke="#6a9f88" strokeWidth="2" />
-        <text x="22" y="126" fontSize="9" fill="#87988e">
+        <path d="M20 15 V110 H580" fill="none" stroke="#dce3ee" />
+        <path d={path} fill="none" stroke="#14171f" strokeWidth="2" />
+        <text x="22" y="126" fontSize="9" fill="#626a7c">
           실제 연산 이벤트 →
         </text>
       </svg>
@@ -124,7 +124,7 @@ function Tree({
               {parent && (
                 <path
                   d={`M${parent.x} ${parent.y} V${(parent.y + pos.y) / 2} H${pos.x} V${pos.y}`}
-                  stroke="#b8cabf"
+                  stroke="#c3cad7"
                   fill="none"
                 />
               )}
@@ -132,10 +132,10 @@ function Tree({
                 cx={pos.x}
                 cy={pos.y}
                 r={n.selected ? 6 : 3.5}
-                fill={n.selected ? "#5b9d81" : "#ccdacf"}
+                fill={n.selected ? "#14171f" : "#c3cad7"}
               />
               {nodes.length < 80 && (
-                <text x={pos.x + 5} y={pos.y - 5} fontSize="8" fill="#7a8c80">
+                <text x={pos.x + 5} y={pos.y - 5} fontSize="8" fill="#626a7c">
                   {n.n !== undefined
                     ? `N=${n.n}`
                     : `${n.size} · ${n.height.toFixed(2)}`}
@@ -189,7 +189,7 @@ export function Analysis({
                     {row.map((u, j) => (
                       <td
                         key={j}
-                        style={{ background: `rgba(52,86,77,${u * 0.35})` }}
+                        style={{ background: `rgba(20,23,31,${u * 0.35})` }}
                       >
                         {u.toFixed(3)}
                       </td>
@@ -240,7 +240,7 @@ export function Analysis({
                   fill={
                     state.labels[i] >= 0
                       ? palette[state.labels[i] % 8]
-                      : "#b9c8be"
+                      : "#c3cad7"
                   }
                 >
                   <title>
@@ -291,7 +291,7 @@ export function Analysis({
                 <span
                   key={i}
                   style={{
-                    background: `rgba(83,139,113,${Math.min(1, 0.12 + u * 3)})`,
+                    background: `rgba(20,23,31,${Math.min(1, 0.12 + u * 3)})`,
                   }}
                   title={`뉴런 ${i + 1}: ${u}`}
                 >
@@ -304,7 +304,7 @@ export function Analysis({
       )}
       {algorithm === "HDBSCAN" && (
         <p className="small muted">
-          MST는 주 캔버스에, 축약된 밀도 계층은 여기에 표시됩니다. 초록 노드는
+          MST는 주 캔버스에, 축약된 밀도 계층은 여기에 표시됩니다. 진한 노드는
           선택된 군집입니다.
         </p>
       )}

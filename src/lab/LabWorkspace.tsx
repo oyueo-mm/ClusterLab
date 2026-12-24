@@ -5,8 +5,9 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { BookOpen, Database, Focus, Menu, Settings2, X } from "lucide-react";
+import { BookOpen, Database, Focus, Settings2, X } from "lucide-react";
 import type { Algorithm } from "../engine/types";
+import { registry } from "../engine/registry";
 import { AlgorithmPicker } from "./AlgorithmPicker";
 import { FullscreenButton } from "./FullscreenButton";
 import { ResizeHandle, usePanelWidth } from "./ResizeHandle";
@@ -140,10 +141,21 @@ export function LabWorkspace({
         setRightOpen(false);
       }
     };
+    const analysisEvent = () => {
+      setFocus(false);
+      if (
+        matchMedia("(max-width: 800px)").matches ||
+        root.current!.clientWidth <= 900
+      )
+        setDataOpen(false);
+      setRightOpen(true);
+    };
     window.addEventListener("clusterlab:data", dataEvent);
+    window.addEventListener("clusterlab:analysis", analysisEvent);
     window.addEventListener("keydown", key);
     return () => {
       window.removeEventListener("clusterlab:data", dataEvent);
+      window.removeEventListener("clusterlab:analysis", analysisEvent);
       window.removeEventListener("keydown", key);
     };
   }, [guide, focus, active]);
@@ -165,17 +177,8 @@ export function LabWorkspace({
       }
     >
       <div className="workspace-toolbar" inert={guide}>
-        <button
-          title="탐색 사이드바 전환"
-          aria-label="탐색 사이드바 전환"
-          onClick={() => {
-            setFocus(false);
-            window.dispatchEvent(new Event("clusterlab:navigation"));
-          }}
-        >
-          <Menu size={18} />
-        </button>
         <AlgorithmPicker algorithm={algorithm} onChange={onAlgorithmChange} />
+        <span className="workspace-name">{registry[algorithm].koreanName}</span>
         <div className="workspace-tools">
           <button
             title="데이터셋 편집"
@@ -183,7 +186,8 @@ export function LabWorkspace({
             aria-expanded={dataOpen && !focus}
             onClick={openData}
           >
-            <Database size={18} />
+            <Database size={20} aria-hidden="true" />
+            <span>데이터</span>
           </button>
           <button
             title="설정·분석 패널"
@@ -199,7 +203,8 @@ export function LabWorkspace({
               setRightOpen((v) => focus || !v);
             }}
           >
-            <Settings2 size={18} />
+            <Settings2 size={20} aria-hidden="true" />
+            <span>설정</span>
           </button>
           <button
             title="상세 설명·수학 가이드"
@@ -207,7 +212,8 @@ export function LabWorkspace({
             aria-expanded={guide}
             onClick={() => setGuide(!guide)}
           >
-            <BookOpen size={18} />
+            <BookOpen size={20} aria-hidden="true" />
+            <span>가이드</span>
           </button>
           <button
             title={focus ? "집중 모드 종료" : "시각화 집중 모드"}
@@ -215,7 +221,7 @@ export function LabWorkspace({
             aria-pressed={focus}
             onClick={() => setFocus(!focus)}
           >
-            <Focus size={18} />
+            <Focus size={20} aria-hidden="true" />
           </button>
           <FullscreenButton />
         </div>

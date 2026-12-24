@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { State } from "../engine/types";
 import type { DiscreteMixtureAnalysis } from "../engine/mixtureTypes";
-import "./discrete-mixture.css";
 
 export function DiscreteMixtureAnalysisView({
   analysis: a,
@@ -132,7 +131,7 @@ export function DiscreteMixtureAnalysisView({
                     y="35"
                     width="28"
                     height="130"
-                    fill="#e3eae7"
+                    fill="#dce3ee"
                   />
                 )}
                 <rect
@@ -140,7 +139,7 @@ export function DiscreteMixtureAnalysisView({
                   y={165 - (130 * visual) / maximum}
                   width="28"
                   height={(130 * visual) / maximum}
-                  fill="#34564d"
+                  fill="#14171f"
                 />
                 <text x={8 + i * 66} y="184" fontSize="10">
                   {p[d].toPrecision(4)}
@@ -189,7 +188,7 @@ export function DiscreteMixtureAnalysisView({
                 y={110 - (85 * v) / maxCount}
                 width="23"
                 height={(85 * v) / maxCount}
-                fill="#789a8e"
+                fill="#626a7c"
               />
               <text x={8 + i * 33} y="127" fontSize="8">
                 {countStart + i}

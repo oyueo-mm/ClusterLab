@@ -60,10 +60,7 @@ const deck = rounds
       `| ${i + 1} | ${names.get(r.preset)} | ${r.algorithms.join(" · ")} | ${r.seed} |`,
   )
   .join("\n");
-const fonts = [
-  ["Black Han Sans", "public/fonts/BlackHanSans-title.ttf"],
-  ["Pretendard Variable", "public/fonts/PretendardVariable.woff2"],
-]
+const fonts = [["Pretendard Variable", "public/fonts/PretendardVariable.woff2"]]
   .map(
     ([name, path]) =>
       `| ${name} | ${path} | ${statSync(path).size.toLocaleString("en-US")} | SIL OFL 1.1 |`,

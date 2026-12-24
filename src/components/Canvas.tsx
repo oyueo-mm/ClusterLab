@@ -18,8 +18,8 @@ function fitView(points: Point[], w: number, h: number): View {
       0.5,
       Math.min(
         2,
-        (w - 104) / Math.max(0.1, right - left) / base,
-        (h - 104) / Math.max(0.1, top - bottom) / base,
+        (w - Math.min(104, w * 0.36)) / Math.max(0.1, right - left) / base,
+        (h - Math.min(112, h * 0.44)) / Math.max(0.1, top - bottom) / base,
       ),
     );
   return {

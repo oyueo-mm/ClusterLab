@@ -1,14 +1,11 @@
 import { LabWorkspace } from "./lab/LabWorkspace";
-import { ResizeHandle, usePanelWidth } from "./lab/ResizeHandle";
-import type { CSSProperties } from "react";
 import { LabTabs } from "./lab/LabTabs";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Check,
-  Database,
   Download,
-  Menu,
+  Hand,
   MousePointer2,
   Move,
   Plus,
@@ -61,7 +58,11 @@ import { Home } from "./pages/Home";
 import { CompareCard } from "./compare/LegacyCompareCard";
 import { useEditorHistory } from "./editor/useEditorHistory";
 import { historyShortcut, type EditorSnapshot } from "./editor/history";
-import { Sidebar } from "./components/Sidebar";
+import { TopBar } from "./components/TopBar";
+import { CommandSearch } from "./components/CommandSearch";
+import { NumberField } from "./components/NumberField";
+import { RunResult } from "./components/RunResult";
+import metadata from "./data/catalogMetadata.json";
 import { Recommendations } from "./components/Recommendations";
 import { LabDetails } from "./components/LabDetails";
 import { parseHash, useRoute, labHref, type Page } from "./router";
@@ -91,17 +92,7 @@ export default function App() {
   const route = useRoute();
   const initialPage = () => parseHash(location.hash).page;
   const [page, setPage] = useState<Page>(initialPage),
-    [collapsed, setCollapsed] = useState(() => {
-      try {
-        const saved = localStorage.getItem("clusterlab:sidebar");
-        return saved === null
-          ? ["lab", "structured"].includes(initialPage())
-          : saved === "true";
-      } catch {
-        return false;
-      }
-    }),
-    [mobileNav, setMobileNav] = useState(false),
+    [searching, setSearching] = useState(false),
     [algorithm, setAlgorithm] = useState<Algorithm>(
       route.algorithm ?? "K-Means",
     ),
@@ -149,33 +140,13 @@ export default function App() {
     writePreference("panel-tab", labTab);
   }, [labTab]);
   const [dataEditing, setDataEditing] = useState(false);
-  const [navHidden, setNavHidden] = useState(() =>
-    readPreference("nav-hidden", false),
-  );
   const [focused, setFocused] = useState(false);
-  const [navWidth, setNavWidth] = usePanelWidth("nav-width", 222, 180, 380);
   const isLab = page === "lab" || page === "structured";
   useEffect(() => {
-    const toggle = () => {
-      if (matchMedia("(max-width: 800px)").matches) setMobileNav((v) => !v);
-      else if (focused) setFocused(false);
-      else if (navHidden) {
-        setNavHidden(false);
-        setCollapsed(false);
-      } else if (collapsed) setNavHidden(true);
-      else setCollapsed(true);
-    };
     const focus = (e: Event) => setFocused((e as CustomEvent<boolean>).detail);
-    window.addEventListener("clusterlab:navigation", toggle);
     window.addEventListener("clusterlab:focus", focus);
-    return () => {
-      window.removeEventListener("clusterlab:navigation", toggle);
-      window.removeEventListener("clusterlab:focus", focus);
-    };
-  }, [focused, navHidden, collapsed]);
-  useEffect(() => {
-    writePreference("nav-hidden", navHidden);
-  }, [navHidden]);
+    return () => window.removeEventListener("clusterlab:focus", focus);
+  }, []);
   const [modernCompare, setModernCompare] = useState(
     () => location.hash !== "#compare",
   );
@@ -184,15 +155,22 @@ export default function App() {
     data: Dataset;
   }>();
   useEffect(() => {
-    try {
-      localStorage.setItem("clusterlab:sidebar", String(collapsed));
-    } catch {
-      /* Private browsing can disable storage. */
-    }
-  }, [collapsed]);
-  useEffect(() => {
     const key = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileNav(false);
+      const shortcut =
+        event.key === "/" ||
+        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k");
+      if (
+        !shortcut ||
+        event.defaultPrevented ||
+        (event.key === "/" &&
+          (event.target as HTMLElement).closest?.(
+            "input,select,textarea,[contenteditable=true]",
+          )) ||
+        document.querySelector("[aria-modal=true]")
+      )
+        return;
+      event.preventDefault();
+      setSearching(true);
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -278,7 +256,6 @@ export default function App() {
     );
   useEffect(() => {
     setPage(route.page);
-    setMobileNav(false);
     if (route.page === "compare")
       setModernCompare(location.hash !== "#compare");
     if (route.algorithm && algorithmRef.current !== route.algorithm) {
@@ -308,7 +285,6 @@ export default function App() {
             : "")
         : `#/${next === "home" ? "" : next}`;
     setPage(next);
-    setMobileNav(false);
   };
   const choose = (id: string, options = dataOptions) => {
     if (!id) return;
@@ -422,7 +398,7 @@ export default function App() {
         ]
       : clusters
         ? [...new Set(state.labels.filter((l) => l >= 0))]
-        : [0, 1, 2]
+        : []
   )
     .sort((a, b) => a - b)
     .slice(0, 8);
@@ -457,10 +433,122 @@ export default function App() {
     lab.seek,
     lab.setPlaying,
   ]);
+  const tools = [
+    { id: "move", label: "점 이동", icon: Move },
+    { id: "add", label: "점 추가", icon: Plus },
+    { id: "delete", label: "점 삭제", icon: Trash2 },
+    { id: "select", label: "영역 선택", icon: MousePointer2 },
+    { id: "pan", label: "화면 이동", icon: Hand },
+  ];
+  const presetOptions = (
+    <>
+      {!preset && (
+        <option value="" disabled>
+          사용자 데이터
+        </option>
+      )}
+      {preset && !presetAliases[preset] && (
+        <option value={preset}>
+          {datasetRegistry[preset]?.name ?? preset}
+        </option>
+      )}
+      {presets.map((p) => (
+        <option key={p[0]} value={p[0]}>
+          {p[1]}
+        </option>
+      ))}
+    </>
+  );
+  const generatorFields = (
+    <>
+      {(
+        [
+          { key: "count", label: "데이터 수", min: 10, step: 10 },
+          { key: "noise", label: "노이즈", min: 0, max: 0.1, step: 0.005 },
+          {
+            key: "spread",
+            label: "분산 (표준편차)",
+            min: 0.01,
+            max: 0.2,
+            step: 0.005,
+          },
+          {
+            key: "separation",
+            label: "군집 간 거리",
+            min: 0.05,
+            max: 0.4,
+            step: 0.01,
+          },
+          { key: "seed", label: "난수 시드", min: 0, max: 999999, step: 1 },
+        ] as {
+          key: "count" | "noise" | "spread" | "separation" | "seed";
+          label: string;
+          min: number;
+          max?: number;
+          step: number;
+        }[]
+      ).map(({ key, ...field }) => (
+        <NumberField
+          key={key}
+          {...field}
+          value={dataOptions[key]}
+          onChange={(n) => setDataOptions({ ...dataOptions, [key]: n })}
+        />
+      ))}
+      <button
+        className="full"
+        disabled={!preset}
+        onClick={() => choose(preset)}
+      >
+        <RefreshCw size={16} />
+        현재 프리셋 다시 생성
+      </button>
+    </>
+  );
+  // A notice reports what already happened, so it leaves on its own.
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(""), 6000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+  const fileActions = (
+    <>
+      <div className="file-actions">
+        <button onClick={() => file.current?.click()}>
+          <Upload size={16} />
+          가져오기
+        </button>
+        <button
+          onClick={() =>
+            download("clusterlab-data.csv", exportData(points, "csv"))
+          }
+        >
+          <Download size={16} />
+          CSV
+        </button>
+        <button
+          onClick={() =>
+            download("clusterlab-data.json", exportData(points, "json"))
+          }
+        >
+          <Download size={16} />
+          JSON
+        </button>
+      </div>
+      <p className="small">
+        CSV 열은 x, y, label, features입니다. 범주형 속성은 세미콜론으로
+        구분하고, 라벨과 속성은 자동으로 만들지 않습니다.
+      </p>
+    </>
+  );
+  const finished =
+    lab.traceIsCurrent && !!lab.trace && lab.position >= lab.trace.steps.length;
+  const suggestion = (metadata[algorithm].related as Algorithm[]).find(
+    supportsLegacyPoints,
+  );
   return (
     <div
-      className={`app ${collapsed ? "nav-collapsed" : ""} ${isLab ? "workspace-app" : ""} ${isLab && (navHidden || focused) ? "nav-hidden" : ""}`}
-      style={{ "--nav-width": `${navWidth}px` } as CSSProperties}
+      className={`app ${isLab ? "workspace-app" : ""} ${isLab && focused ? "nav-hidden" : ""}`}
     >
       <a
         className="skip-link"
@@ -472,46 +560,18 @@ export default function App() {
       >
         본문으로 이동
       </a>
-      <Sidebar
-        page={page}
-        category={route.filters.category}
-        collapsed={collapsed}
-        mobileNav={mobileNav}
-        onToggle={() => {
-          setNavHidden(false);
-          setCollapsed(!collapsed);
-        }}
-        onClose={() => setMobileNav(false)}
-        go={(next) => {
-          if (next === "data" && isLab) {
-            window.dispatchEvent(new Event("clusterlab:data"));
-            setMobileNav(false);
-          } else go(next);
-        }}
-      />
-      {isLab && !collapsed && !navHidden && !focused && (
-        <div className="nav-resizer">
-          <ResizeHandle
-            label="탐색 사이드바 너비"
-            width={navWidth}
-            onChange={setNavWidth}
-            initial={222}
-            min={180}
-            max={380}
-          />
-        </div>
+      <TopBar page={page} go={go} onSearch={() => setSearching(true)} />
+      {searching && (
+        <CommandSearch
+          onClose={() => setSearching(false)}
+          onChoose={(id) => {
+            setSearching(false);
+            changeAlgorithm(id);
+          }}
+        />
       )}
       <div className="workspace">
-        <header className="mobile-header">
-          <button
-            className="mobile-menu"
-            aria-label="메뉴 열기"
-            onClick={() => setMobileNav(true)}
-          >
-            <Menu size={20} />
-          </button>
-        </header>
-        <main id="main" tabIndex={-1} inert={mobileNav}>
+        <main id="main" tabIndex={-1}>
           {editor.storageError && <p role="status">{editor.storageError}</p>}
           {route.unknown && (
             <p role="alert">
@@ -601,8 +661,56 @@ export default function App() {
               onDataOpen={setDataEditing}
               data={
                 <>
-                  {" "}
-                  <div>
+                  <section className="panel-section">
+                    <h3>데이터 고르기</h3>
+                    <div className="preset-row">
+                      <select
+                        aria-label="실험 프리셋"
+                        value={preset}
+                        onChange={(e) => choose(e.target.value)}
+                      >
+                        {presetOptions}
+                      </select>
+                      <button
+                        title="시드로 데이터 재생성"
+                        aria-label="데이터 재생성"
+                        disabled={!preset}
+                        onClick={() => choose(preset)}
+                      >
+                        <RefreshCw size={18} />
+                      </button>
+                    </div>
+                    <p className="small">
+                      지금 {points.length}개 점 ·{" "}
+                      {preset
+                        ? (datasetRegistry[preset]?.name ?? preset)
+                        : "사용자 데이터"}
+                    </p>
+                  </section>
+                  <section className="panel-section">
+                    <h3>캔버스에서 직접 고치기</h3>
+                    <div className="tool-grid">
+                      {tools.map((t) => (
+                        <button
+                          key={t.id}
+                          aria-pressed={tool === t.id}
+                          onClick={() => setTool(t.id)}
+                        >
+                          <t.icon size={18} aria-hidden="true" />
+                          {t.label}
+                        </button>
+                      ))}
+                      <button
+                        disabled={!selection.length}
+                        onClick={() =>
+                          setPoints(
+                            points.filter((_, i) => !selection.includes(i)),
+                          )
+                        }
+                      >
+                        선택 삭제
+                      </button>
+                    </div>
                     <div className="lab-panel-links">
                       <button
                         aria-label="실험실 실행 취소"
@@ -620,235 +728,48 @@ export default function App() {
                         <Redo2 size={16} />
                         다시 실행
                       </button>
+                      <button onClick={() => setPoints([])}>전체 지우기</button>
                     </div>
-                    <p>
-                      {points.length}개 ·{" "}
-                      {preset
-                        ? (datasetRegistry[preset]?.name ?? preset)
-                        : "사용자 데이터"}
-                    </p>
-                    <label>
-                      <Database size={14} />
-                      <select
-                        aria-label="실험 프리셋"
-                        value={preset}
-                        onChange={(e) => choose(e.target.value)}
-                      >
-                        {!preset && (
-                          <option value="" disabled>
-                            사용자 데이터
-                          </option>
-                        )}
-                        {preset && !presetAliases[preset] && (
-                          <option value={preset}>
-                            {datasetRegistry[preset]?.name ?? preset}
-                          </option>
-                        )}
-                        {presets.map((p) => (
-                          <option key={p[0]} value={p[0]}>
-                            {p[1]}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-
-                    <button
-                      title="시드로 데이터 재생성"
-                      aria-label="데이터 재생성"
-                      disabled={!preset}
-                      onClick={() => choose(preset)}
-                    >
-                      <RefreshCw size={14} />
-                    </button>
-
-                    <div className="lab-panel-links">
-                      <button onClick={() => go("data")}>
-                        고급 데이터 편집
-                      </button>
-                      <button onClick={() => file.current?.click()}>
-                        CSV/JSON 가져오기
-                      </button>
-                      <button
-                        onClick={() =>
-                          download(
-                            "clusterlab-data.json",
-                            exportData(points, "json"),
-                          )
-                        }
-                      >
-                        JSON 내보내기
-                      </button>
-                    </div>
-                    <p className="small">
-                      캔버스에서 편집합니다. 드래그·연속 추가·영역
-                      선택·확대·우클릭 이동을 지원합니다.
-                    </p>
-                    <div className="lab-panel-links">
-                      {[
-                        ["move", "점 이동"],
-                        ["add", "점 추가"],
-                        ["delete", "점 삭제"],
-                        ["select", "영역 선택"],
-                        ["pan", "화면 이동"],
-                      ].map(([id, name]) => (
-                        <button
-                          key={id}
-                          aria-pressed={tool === id}
-                          onClick={() => setTool(id)}
-                        >
-                          {name}
-                        </button>
-                      ))}
-                      <button
-                        disabled={!selection.length}
-                        onClick={() =>
-                          setPoints(
-                            points.filter((_, i) => !selection.includes(i)),
-                          )
-                        }
-                      >
-                        선택 삭제
-                      </button>
-                    </div>
-                    <Recommendations
-                      key={algorithm}
-                      algorithm={algorithm}
-                      onApply={(id, data, suggested) => {
-                        if (data.kind !== "numeric" || !data.display) return;
-                        ownPoints();
-                        const options = {
-                          ...dataDefaults,
-                          seed: datasetRegistry[id].seed,
-                          count: data.display.length,
-                        };
-                        editor.commit({
-                          points: data.display,
-                          preset: id,
-                          options,
-                        });
-                        setDataOptions(options);
-                        if (suggested) setParams(suggested);
-                        setNotice(
-                          `${id} 데이터셋을 적용했습니다. 데이터 편집에서 실행 취소할 수 있습니다.`,
-                        );
-                      }}
+                    <NumberField
+                      label="새 점 클래스"
+                      min={0}
+                      max={9}
+                      value={label}
+                      onChange={setLabel}
                     />
-                    {(
-                      [
-                        {
-                          key: "count",
-                          label: "데이터 수",
-                          min: 10,
-                          max: undefined,
-                          step: 10,
-                        },
-                        {
-                          key: "noise",
-                          label: "노이즈",
-                          min: 0,
-                          max: 0.1,
-                          step: 0.005,
-                        },
-                        {
-                          key: "spread",
-                          label: "분산 (표준편차)",
-                          min: 0.01,
-                          max: 0.2,
-                          step: 0.005,
-                        },
-                        {
-                          key: "separation",
-                          label: "군집 간 거리",
-                          min: 0.05,
-                          max: 0.4,
-                          step: 0.01,
-                        },
-                        {
-                          key: "seed",
-                          label: "난수 시드",
-                          min: 0,
-                          max: 999999,
-                          step: 1,
-                        },
-                      ] as const
-                    ).map((f) => (
-                      <label className="field" key={f.key}>
-                        <span>{f.label}</span>
-                        <input
-                          type="number"
-                          min={f.min}
-                          max={f.max}
-                          step={f.step}
-                          value={dataOptions[f.key]}
-                          onChange={(e) => {
-                            const n = +e.target.value;
-                            if (
-                              Number.isFinite(n) &&
-                              n >= f.min &&
-                              n <= (f.max ?? Infinity)
-                            )
-                              setDataOptions({ ...dataOptions, [f.key]: n });
-                          }}
-                        />
-                      </label>
-                    ))}
-                    <button
-                      className="primary full"
-                      disabled={!preset}
-                      onClick={() => choose(preset)}
-                    >
-                      <RefreshCw size={15} />
-                      현재 프리셋 다시 생성
-                    </button>
-                    <div className="file-actions">
-                      <button onClick={() => file.current?.click()}>
-                        <Upload size={14} />
-                        가져오기
-                      </button>
-                      <button
-                        onClick={() =>
-                          download(
-                            "clusterlab-data.csv",
-                            exportData(points, "csv"),
-                          )
-                        }
-                      >
-                        <Download size={14} />
-                        CSV
-                      </button>
-                      <button
-                        onClick={() =>
-                          download(
-                            "clusterlab-data.json",
-                            exportData(points, "json"),
-                          )
-                        }
-                      >
-                        JSON
-                      </button>
-                    </div>
-                    <p className="muted small">
-                      CSV: x,y,label,features
-                      <br />
-                      범주형 속성은 세미콜론으로 구분합니다.
-                      <br />
-                      라벨과 속성은 자동 생성하지 않습니다.
-                    </p>
-                    <label>
-                      새 점 클래스
-                      <input
-                        aria-label="새 점 클래스"
-                        type="number"
-                        min="0"
-                        max="9"
-                        value={label}
-                        onChange={(e) =>
-                          setLabel(Math.max(0, Math.min(9, +e.target.value)))
-                        }
-                      />
-                    </label>
-                    <button onClick={() => setPoints([])}>전체 지우기</button>
-                  </div>
+                  </section>
+                  <Recommendations
+                    key={algorithm}
+                    algorithm={algorithm}
+                    onApply={(id, data, suggested) => {
+                      if (data.kind !== "numeric" || !data.display) return;
+                      ownPoints();
+                      const options = {
+                        ...dataDefaults,
+                        seed: datasetRegistry[id].seed,
+                        count: data.display.length,
+                      };
+                      editor.commit({
+                        points: data.display,
+                        preset: id,
+                        options,
+                      });
+                      setDataOptions(options);
+                      if (suggested) setParams(suggested);
+                      setNotice(
+                        `${id} 데이터셋을 적용했습니다. 데이터 편집에서 실행 취소할 수 있습니다.`,
+                      );
+                    }}
+                  />
+                  <details className="panel-section">
+                    <summary>생성 옵션</summary>
+                    {generatorFields}
+                  </details>
+                  <details className="panel-section">
+                    <summary>파일로 주고받기</summary>
+                    {fileActions}
+                    <button onClick={() => go("data")}>고급 데이터 편집</button>
+                  </details>
                 </>
               }
               settings={
@@ -1011,8 +932,28 @@ export default function App() {
                   </span>
                 </div>
                 <div className="playback-dock">
-                  <Playback lab={lab} />
+                  <Playback lab={lab} shortcuts />
                 </div>
+                {finished && (
+                  <RunResult
+                    algorithm={algorithm}
+                    state={state}
+                    steps={lab.trace!.steps.length}
+                    suggestion={suggestion}
+                    onSuggestion={(next) => {
+                      ownPoints();
+                      changeAlgorithm(next);
+                    }}
+                    onAnalyze={() => {
+                      setLabTab("analysis");
+                      window.dispatchEvent(new Event("clusterlab:analysis"));
+                    }}
+                    onReplay={() => {
+                      lab.seek(0);
+                      lab.setPlaying(true);
+                    }}
+                  />
+                )}
                 <div className="step-explanation">
                   <span className="step-label">
                     STEP {Math.floor(lab.position).toString().padStart(3, "0")}
@@ -1040,8 +981,15 @@ export default function App() {
           </div>
           {page === "data" && (
             <div className="data-page">
+              <header className="page-intro">
+                <h1>데이터</h1>
+                <p>
+                  프리셋을 고르거나 캔버스에 직접 점을 찍으세요. 여기서 만든
+                  데이터는 실험실과 비교 화면에 그대로 이어집니다.
+                </p>
+              </header>
               <div className="data-editor-layout">
-                <section className="editor-stage panel">
+                <section className="editor-stage">
                   <div className="editor-toolbar">
                     <button
                       className="primary editor-experiment"
@@ -1071,13 +1019,7 @@ export default function App() {
                         <Redo2 size={17} />
                       </button>
                     </div>
-                    {[
-                      { id: "move", label: "점 이동", icon: Move },
-                      { id: "add", label: "점 추가", icon: Plus },
-                      { id: "delete", label: "점 삭제", icon: Trash2 },
-                      { id: "select", label: "영역 선택", icon: MousePointer2 },
-                      { id: "pan", label: "화면 이동", icon: Menu },
-                    ].map((t) => (
+                    {tools.map((t) => (
                       <button
                         key={t.id}
                         title={t.label}
@@ -1140,110 +1082,10 @@ export default function App() {
                     </label>
                   </div>
                 </section>
-                <aside className="generator panel">
-                  <div className="section-kicker">GENERATOR</div>
-                  <h3>데이터 생성</h3>
-                  {(
-                    [
-                      {
-                        key: "count",
-                        label: "데이터 수",
-                        min: 10,
-                        max: undefined,
-                        step: 10,
-                      },
-                      {
-                        key: "noise",
-                        label: "노이즈",
-                        min: 0,
-                        max: 0.1,
-                        step: 0.005,
-                      },
-                      {
-                        key: "spread",
-                        label: "분산 (표준편차)",
-                        min: 0.01,
-                        max: 0.2,
-                        step: 0.005,
-                      },
-                      {
-                        key: "separation",
-                        label: "군집 간 거리",
-                        min: 0.05,
-                        max: 0.4,
-                        step: 0.01,
-                      },
-                      {
-                        key: "seed",
-                        label: "난수 시드",
-                        min: 0,
-                        max: 999999,
-                        step: 1,
-                      },
-                    ] as const
-                  ).map((f) => (
-                    <label className="field" key={f.key}>
-                      <span>{f.label}</span>
-                      <input
-                        type="number"
-                        min={f.min}
-                        max={f.max}
-                        step={f.step}
-                        value={dataOptions[f.key]}
-                        onChange={(e) => {
-                          const n = +e.target.value;
-                          if (
-                            Number.isFinite(n) &&
-                            n >= f.min &&
-                            n <= (f.max ?? Infinity)
-                          )
-                            setDataOptions({ ...dataOptions, [f.key]: n });
-                        }}
-                      />
-                    </label>
-                  ))}
-                  <button
-                    className="primary full"
-                    disabled={!preset}
-                    onClick={() => choose(preset)}
-                  >
-                    <RefreshCw size={15} />
-                    현재 프리셋 다시 생성
-                  </button>
-                  <div className="file-actions">
-                    <button onClick={() => file.current?.click()}>
-                      <Upload size={14} />
-                      가져오기
-                    </button>
-                    <button
-                      onClick={() =>
-                        download(
-                          "clusterlab-data.csv",
-                          exportData(points, "csv"),
-                        )
-                      }
-                    >
-                      <Download size={14} />
-                      CSV
-                    </button>
-                    <button
-                      onClick={() =>
-                        download(
-                          "clusterlab-data.json",
-                          exportData(points, "json"),
-                        )
-                      }
-                    >
-                      JSON
-                    </button>
-                  </div>
-                  <p className="muted small">
-                    CSV: x,y,label,features
-                    <br />
-                    범주형 속성은 세미콜론으로 구분합니다.
-                    <br />
-                    라벨과 속성은 자동 생성하지 않습니다.
-                  </p>
+                <aside className="generator">
+                  <h2>새로 만들기</h2>
+                  {generatorFields}
+                  {fileActions}
                 </aside>
               </div>
               <div className="section-heading">
@@ -1299,19 +1141,25 @@ export default function App() {
           )}
           {page === "compare" && (
             <div className="compare-page">
-              <h1>알고리즘 비교</h1>
-              <div className="lab-panel-links">
+              <header className="page-intro">
+                <h1>비교</h1>
+                <p>
+                  같은 데이터를 나란히 놓고 동시에 재생해 보세요. 어디서 답이
+                  갈리는지 바로 보입니다.
+                </p>
+              </header>
+              <div className="segmented">
                 <button
                   aria-pressed={modernCompare}
                   onClick={() => setModernCompare(true)}
                 >
-                  추천 조합 · 원본 데이터 비교
+                  추천 조합으로 비교
                 </button>
                 <button
                   aria-pressed={!modernCompare}
                   onClick={() => setModernCompare(false)}
                 >
-                  2D 공통 데이터 비교
+                  내 2D 데이터로 비교
                 </button>
               </div>
               {modernCompare ? (
@@ -1327,12 +1175,12 @@ export default function App() {
                 </Suspense>
               ) : (
                 <>
-                  <div className="compare-controls panel">
+                  <div className="compare-controls">
                     <button
                       className="primary"
                       onClick={() => setCompareStart((s) => s + 1)}
                     >
-                      모두 처음부터 재생 <ArrowRight size={16} />
+                      모두 처음부터 재생
                     </button>
 
                     <label>
@@ -1352,21 +1200,7 @@ export default function App() {
                         value={preset}
                         onChange={(e) => choose(e.target.value)}
                       >
-                        {!preset && (
-                          <option value="" disabled>
-                            사용자 데이터
-                          </option>
-                        )}
-                        {preset && !presetAliases[preset] && (
-                          <option value={preset}>
-                            {datasetRegistry[preset]?.name ?? preset}
-                          </option>
-                        )}
-                        {presets.map((p) => (
-                          <option key={p[0]} value={p[0]}>
-                            {p[1]}
-                          </option>
-                        ))}
+                        {presetOptions}
                       </select>
                     </label>
                     <span>{points.length} points · 실험실과 데이터 공유</span>
@@ -1478,7 +1312,12 @@ function MiniPlot({ id }: { id: string }) {
           height="24"
           patternUnits="userSpaceOnUse"
         >
-          <path d="M24 0H0V24" fill="none" stroke={field.grid} strokeWidth=".7" />
+          <path
+            d="M24 0H0V24"
+            fill="none"
+            stroke={field.grid}
+            strokeWidth=".7"
+          />
         </pattern>
       </defs>
       <rect width="240" height="125" fill={`url(#grid-${id})`} />

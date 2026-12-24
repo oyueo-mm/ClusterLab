@@ -115,7 +115,7 @@ test("catalog entry selects the algorithm default until a user owns the point da
   await page
     .locator(".catalog-grid article")
     .filter({ has: page.getByText("DBSCAN", { exact: true }) })
-    .getByRole("button", { name: "실험실에서 실행", exact: true })
+    .getByRole("link")
     .click();
   await expect(page.getByLabel("실험 프리셋", { exact: true })).toHaveValue(
     "moons",
@@ -131,7 +131,7 @@ test("catalog entry selects the algorithm default until a user owns the point da
   await page
     .locator(".catalog-grid article")
     .filter({ has: page.getByText("GMM", { exact: true }) })
-    .getByRole("button", { name: "실험실에서 실행", exact: true })
+    .getByRole("link")
     .click();
   await expect(page.locator(".point-count")).toHaveText("4 points");
 });
@@ -192,10 +192,11 @@ test("an alternate recommendation keeps its seed when regenerated", async ({
     .getByRole("button", { name: "이 데이터셋 적용", exact: true })
     .click();
   const exported = async () => {
+    const save = lab.getByRole("button", { name: "JSON", exact: true });
+    if (!(await save.isVisible()))
+      await lab.getByText("파일로 주고받기", { exact: true }).click();
     const pending = page.waitForEvent("download");
-    await lab
-      .getByRole("button", { name: "JSON 내보내기", exact: true })
-      .click();
+    await save.click();
     const file = await pending;
     return JSON.parse(await readFile((await file.path())!, "utf8"));
   };

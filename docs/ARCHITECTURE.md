@@ -34,7 +34,7 @@ PCM은 원본 전체 ND에서 별도 FCM 초기화·양수 고정 Ω·1993 목�
 
 ## UI·추천 데이터셋 개편 구조 (2026-11-02 공개 배포 완료)
 
-최신 UI 작업은 [UI_DATASET_PLAN](UI_DATASET_PLAN.md)을 따른다. `router.ts`의 ID 해시와 기존 페이지 별칭, `Sidebar`, `pages/Home`, lazy `Catalog`, 기존 점/원본 실험실, 공통 `lab/LabTabs`·`FullscreenButton`·`LabDetails`, `compare/CompareWorkbench`로 역할을 나눈다. 원본 비교는 유형별 공통 Dataset과 독립 파라미터/Trace를 사용하며, 기존 2D 비교는 호환 경로에 보존한다. 아래 과거의 “typed 비교 UI 미구현”은 이번 개편 전 체크포인트 설명이다. 유형별 공통 품질 지표/3D/PCA 등 마스터 후속은 여전히 별도 미완료다.
+최신 UI 작업은 [UI_DATASET_PLAN](UI_DATASET_PLAN.md)을 따른다. `router.ts`의 ID 해시와 기존 페이지 별칭, `TopBar`·`CommandSearch`, `pages/Home`(`ShapeFinder`), lazy `Catalog`, 기존 점/원본 실험실, 공통 `lab/LabTabs`·`FullscreenButton`·`LabDetails`, `compare/CompareWorkbench`로 역할을 나눈다. 원본 비교는 유형별 공통 Dataset과 독립 파라미터/Trace를 사용하며, 기존 2D 비교는 호환 경로에 보존한다. 아래 과거의 “typed 비교 UI 미구현”은 이번 개편 전 체크포인트 설명이다. 유형별 공통 품질 지표/3D/PCA 등 마스터 후속은 여전히 별도 미완료다.
 
 `data/recommendations.ts`는 엔진53개를 명시적으로 연결하고 기존32프리셋/원본 생성기를 재사용한다. 교재의 요약·실제 관련 알고리즘만 `catalogMetadata.json`으로 추출해 전체 수학 교재가 초기 로드되지 않게 한다. 신규 엔진은 추천 등록 및 메타데이터 동기화 검사를 통과해야 한다. `DatasetPreview`는 형식별 원본 표현을 공유하고 `AlgorithmPreview`는 최대2 Worker·화면 밖 취소·최종 요약 캐시를 사용한다. 썸네일 예산48행은 사용자 실행 데이터 상한이 아니다.
 

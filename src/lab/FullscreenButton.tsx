@@ -53,7 +53,7 @@ export function FullscreenButton() {
         }
       }}
     >
-      {expanded ? <Minimize size={18} /> : <Maximize size={18} />}
+      {expanded ? <Minimize size={20} /> : <Maximize size={20} />}
     </button>
   );
 }
