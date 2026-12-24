@@ -1,5 +1,7 @@
 import type { Algorithm, Params } from "./types";
 import { nextFields } from "./nextParameters";
+import { moreAlgorithms, type MoreId } from "./more/ids";
+import { moreSpecs } from "./more/specs";
 export interface Field {
   key: keyof Params;
   label: string;
@@ -12,6 +14,11 @@ export interface Field {
   hint: string;
 }
 export const fields: Record<Algorithm, Field[]> = {
+  ...(Object.fromEntries(
+    moreAlgorithms
+      .filter((id) => moreSpecs[id])
+      .map((id) => [id, moreSpecs[id].fields]),
+  ) as Record<MoreId, Field[]>),
   ...nextFields,
   "K-Medians": [
     {

@@ -1,3 +1,5 @@
+import { moreAlgorithms, isMore, type MoreId } from "./more/ids";
+import { moreSpecs } from "./more/specs";
 export const legacyAlgorithms = [
   "K-Means",
   "DBSCAN",
@@ -13,7 +15,7 @@ export const legacyAlgorithms = [
   "BIRCH",
   "Mean Shift",
 ] as const;
-export const algorithms = [
+export const firstVolume = [
   ...legacyAlgorithms,
   "Fuzzy C-Means",
   "Possibilistic C-Means",
@@ -60,7 +62,12 @@ export const algorithms = [
   "MBSAS",
   "TTSAS",
 ] as const;
-export type Algorithm = (typeof algorithms)[number];
+export type Algorithm = (typeof firstVolume)[number] | MoreId;
+export const algorithms: readonly Algorithm[] = [
+  ...firstVolume,
+  // While a group is being written, only finished entries are listed.
+  ...moreAlgorithms.filter((id) => moreSpecs[id]),
+];
 export interface Point {
   x: number;
   y: number;
@@ -116,6 +123,7 @@ export interface State {
 }
 /** Algorithm state is separate from display points and restored by Recorder patches. */
 export type AlgorithmAnalysis =
+  | import("./more/stepsTypes").StepsAnalysis
   | import("./autoTypes").AutoAnalysis
   | import("./communityTypes").CommunityAnalysis
   | import("./dataTypes").DataAnalysis
@@ -266,6 +274,20 @@ export interface Trace {
   algorithm: Algorithm;
 }
 export interface Params {
+  alpha: number;
+  delta: number;
+  fraction: number;
+  level: number;
+  runs: number;
+  epsilon2: number;
+  dof: number;
+  hidden: number;
+  latent: number;
+  pretrainEpochs: number;
+  vigilance: number;
+  outliers: number;
+  cost: number;
+  weightExponent: number;
   typicalityExponent: number;
   scaleCoefficient: number;
   pcmScaleMode: string;
@@ -342,6 +364,20 @@ export interface Params {
   bandwidth: number;
 }
 export const defaults: Params = {
+  alpha: 0.5,
+  delta: 0.1,
+  fraction: 0.1,
+  level: 1,
+  runs: 10,
+  epsilon2: 0.1,
+  dof: 4,
+  hidden: 16,
+  latent: 2,
+  pretrainEpochs: 30,
+  vigilance: 0.7,
+  outliers: 5,
+  cost: 1,
+  weightExponent: 1,
   typicalityExponent: 2,
   scaleCoefficient: 1,
   pcmScaleMode: "fcm",
@@ -454,12 +490,15 @@ export function algorithmDefaults(algorithm: Algorithm): Params {
     ...(algorithm === "Bimax" || algorithm === "Cheng–Church Biclustering"
       ? { minSize: 2, minPts: 2 }
       : {}),
+    ...(isMore(algorithm) ? moreSpecs[algorithm].defaults : {}),
   };
 }
 export const isPrototypeAlgorithm = (algorithm: Algorithm) =>
-  ["SOM", "Neural Gas", "Growing Neural Gas"].includes(algorithm);
+  ["SOM", "Neural Gas", "Growing Neural Gas"].includes(algorithm) ||
+  (isMore(algorithm) && !!moreSpecs[algorithm].neurons);
 export const supportsEuclideanSilhouette = (algorithm: Algorithm) =>
   !isPrototypeAlgorithm(algorithm) &&
+  !(isMore(algorithm) && moreSpecs[algorithm].silhouette === false) &&
   ![
     "LVQ",
     "PCKMeans",

@@ -1,5 +1,7 @@
 import type { Algorithm, Point, Params } from "./types";
 import { fields } from "./parameters";
+import { isMore } from "./more/ids";
+import { moreSpecs } from "./more/specs";
 export function validateParameters(algorithm: Algorithm, params: Params) {
   if (!fields[algorithm]) throw new Error("지원하지 않는 알고리즘입니다.");
   for (const f of fields[algorithm]) {
@@ -30,26 +32,28 @@ export function validateRun(
   params: Params,
 ) {
   validateParameters(algorithm, params);
-  const minimum = [
-    "Possibilistic C-Means",
-    "Fuzzy Possibilistic C-Means",
-    "Bimax",
-    "Cheng–Church Biclustering",
-    "K-Shape",
-    "COP-KMeans",
-    "PCKMeans",
-    "MPCKMeans",
-    "Bernoulli Mixture",
-    "Poisson Mixture",
-    "Multinomial Mixture",
-    "Walktrap",
-    "Clique Percolation",
-    "BSAS",
-    "MBSAS",
-    "TTSAS",
-  ].includes(algorithm)
-    ? 1
-    : 2;
+  const minimum = isMore(algorithm)
+    ? (moreSpecs[algorithm].minimum ?? 2)
+    : [
+          "Possibilistic C-Means",
+          "Fuzzy Possibilistic C-Means",
+          "Bimax",
+          "Cheng–Church Biclustering",
+          "K-Shape",
+          "COP-KMeans",
+          "PCKMeans",
+          "MPCKMeans",
+          "Bernoulli Mixture",
+          "Poisson Mixture",
+          "Multinomial Mixture",
+          "Walktrap",
+          "Clique Percolation",
+          "BSAS",
+          "MBSAS",
+          "TTSAS",
+        ].includes(algorithm)
+      ? 1
+      : 2;
   if (points.length < minimum)
     throw new Error(`데이터는 ${minimum}개 이상을 사용하세요.`);
   if (points.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y)))

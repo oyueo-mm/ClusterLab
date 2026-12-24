@@ -169,3 +169,19 @@
     display: block;
   }
 }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.facts dt {
+  font-size: 13px;
+  color: var(--muted, #626a7c);
+}
+.facts dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

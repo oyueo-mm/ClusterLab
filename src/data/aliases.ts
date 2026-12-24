@@ -1,5 +1,12 @@
 import type { Algorithm } from "../engine/types";
+import { moreAlgorithms } from "../engine/more/ids";
+import { moreSpecs } from "../engine/more/specs";
 export const algorithmAliases: Partial<Record<Algorithm, string>> = {
+  ...Object.fromEntries(
+    moreAlgorithms
+      .filter((id) => moreSpecs[id])
+      .map((id) => [id, moreSpecs[id].aliases]),
+  ),
   "Fuzzy Possibilistic C-Means": "FPCM 퍼지 가능성 혼합 씨 평균 mixed c means",
   "Possibilistic C-Means": "PCM 가능성 전형성 씨 평균 possibilistic c means",
   MPCKMeans: "Metric Pairwise Constrained K-Means 메트릭 학습 대각 제약 평균",

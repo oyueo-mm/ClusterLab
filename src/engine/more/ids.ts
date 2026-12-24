@@ -1,0 +1,87 @@
+/** The second volume of the encyclopedia, grouped by the module that implements it. */
+export const moreIds = {
+  centroid: [
+    "Spherical K-Means",
+    "Kernel K-Means",
+    "Balanced K-Means",
+    "K-Means--",
+    "K-Center",
+    "Hartigan–Wong K-Means",
+    "PAMSIL",
+    "PAMMEDSIL",
+    "Constrained Spectral Clustering",
+  ],
+  density: [
+    "SNN Clustering",
+    "DENCLUE",
+    "LSDBC",
+    "DeLiClu",
+    "Generalized DBSCAN",
+    "GriDBSCAN",
+    "ST-DBSCAN",
+    "D-Stream",
+    "CluStream",
+    "StreamKM++",
+    "Support Vector Clustering",
+  ],
+  hierarchy: [
+    "CHAMELEON",
+    "FINCH",
+    "HACAM",
+    "COBWEB",
+    "SLINK",
+    "CLINK",
+    "NN-Chain HAC",
+    "Evidence Accumulation Clustering",
+    "Leader",
+    "Canopy",
+  ],
+  graph: [
+    "Chinese Whispers",
+    "Infomap",
+    "BigCLAM",
+    "Stochastic Block Model",
+    "OSLOM",
+    "Spectral Co-Clustering",
+    "Spectral Biclustering",
+    "Plaid Model",
+  ],
+  grid: [
+    "STING",
+    "WaveCluster",
+    "BANG",
+    "ORCLUS",
+    "SUBCLU",
+    "PreDeCon",
+    "DOC",
+    "P3C",
+  ],
+  correlation: ["DiSH", "HiSC", "4C", "CASH", "LMCLUS", "COPAC", "ERiC"],
+  mixture: [
+    "Bayesian GMM / DP-GMM",
+    "Student-t Mixture",
+    "Mixture of Factor Analyzers",
+    "von Mises–Fisher Mixture",
+    "Latent Class Analysis",
+    "Gaussian–Uniform Mixture",
+    "Beta Mixture",
+    "Mixture of Probabilistic PCA",
+  ],
+  neural: ["ART1", "Fuzzy ART", "SOM-SC", "SyncNet", "HSyncNet", "Sync-SOM"],
+  deep: [
+    "DEC",
+    "IDEC",
+    "VaDE",
+    "DeepCluster",
+    "Deep K-Means (DKM)",
+    "N2D",
+    "DipDECK",
+    "DeepECT",
+  ],
+} as const;
+export type MoreGroup = keyof typeof moreIds;
+export type MoreId<G extends MoreGroup = MoreGroup> =
+  (typeof moreIds)[G][number];
+export const moreAlgorithms = Object.values(moreIds).flat() as MoreId[];
+const members = new Set<string>(moreAlgorithms);
+export const isMore = (id: string): id is MoreId => members.has(id);

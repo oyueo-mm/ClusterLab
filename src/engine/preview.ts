@@ -1,6 +1,9 @@
 import { applyStep } from "./trace";
 import type { Trace, State, Center, Edge, Point, EventKind } from "./types";
 import type { Bicluster } from "./matrixTypes";
+import type { StepsAnalysis } from "./more/stepsTypes";
+import { isMore } from "./more/ids";
+import { moreSpecs } from "./more/specs";
 
 export const PREVIEW_COUNT = 48;
 export const MAX_PREVIEW_FRAMES = 36;
@@ -13,6 +16,7 @@ export interface PreviewFrame {
   centers: Center[];
   edges: Edge[];
   neuronEdges?: boolean;
+  overlay?: Pick<StepsAnalysis, "cells" | "curves">;
   aggregateMembers?: number[][];
   aggregateEdges?: Edge[];
   focus: number[];
@@ -167,6 +171,22 @@ export function previewFrame(
           ),
         }
       : {}),
+    ...(a?.kind === "steps"
+      ? {
+          ...(a.cells || a.curves
+            ? { overlay: { cells: a.cells, curves: a.curves } }
+            : {}),
+          ...(a.embedding
+            ? {
+                embedding: a.embedding.map((row) => ({
+                  x: row[0],
+                  y: row[1] ?? 0,
+                })),
+                centers: [],
+              }
+            : {}),
+        }
+      : {}),
     ...(a?.kind === "spectral" && a.embedding
       ? { embedding: a.embedding.map((row) => ({ x: row[0], y: row[1] ?? 0 })) }
       : {}),
@@ -254,7 +274,10 @@ export function compactPreview(trace: Trace): PreviewClip {
     if (selected.has(i + 1))
       frames.push(previewFrame(state, i + 1, s.kind, s.description));
   });
-  if (["SOM", "Growing Neural Gas"].includes(trace.algorithm))
+  if (
+    ["SOM", "Growing Neural Gas"].includes(trace.algorithm) ||
+    (isMore(trace.algorithm) && moreSpecs[trace.algorithm].neurons)
+  )
     frames.forEach((frame) => {
       frame.neuronEdges = true;
     });

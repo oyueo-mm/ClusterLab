@@ -1,5 +1,11 @@
 import type { Algorithm, Params, Point } from "./types";
-import { algorithmDefaults, legacyAlgorithms } from "./types";
+import { algorithmDefaults, algorithms, legacyAlgorithms } from "./types";
+import { isMore, moreAlgorithms } from "./more/ids";
+import { moreSpecs } from "./more/specs";
+const fromSpecs = <T>(pick: (id: (typeof moreAlgorithms)[number]) => T) =>
+  Object.fromEntries(
+    moreAlgorithms.filter((id) => moreSpecs[id]).map((id) => [id, pick(id)]),
+  ) as Record<(typeof moreAlgorithms)[number], T>;
 import type { Dataset } from "./dataset";
 import type { Recorder } from "./trace";
 import type { ExperimentPreset } from "../data/structuredPresets";
@@ -13,6 +19,7 @@ export type Engine = (
   input?: Dataset,
 ) => void;
 const koreanNames: Record<Algorithm, string> = {
+  ...fromSpecs((id) => moreSpecs[id].koreanName),
   "K-Means": "K-평균",
   DBSCAN: "밀도 기반 공간 군집화",
   HDBSCAN: "계층적 밀도 기반 군집화",
@@ -72,6 +79,7 @@ const koreanNames: Record<Algorithm, string> = {
   TTSAS: "두 임계값 순차 군집화",
 };
 export const loaders: Record<Algorithm, () => Promise<Engine>> = {
+  ...fromSpecs<() => Promise<Engine>>((id) => moreSpecs[id].load),
   "K-Means": () => import("./algorithms/kmeans").then((m) => m.kmeans),
   DBSCAN: () => import("./algorithms/dbscan").then((m) => m.dbscan),
   HDBSCAN: () => import("./algorithms/hdbscan").then((m) => m.hdbscan),
@@ -147,7 +155,7 @@ export const loaders: Record<Algorithm, () => Promise<Engine>> = {
   MBSAS: () => import("./algorithms/mbsas").then((m) => m.mbsas),
   TTSAS: () => import("./algorithms/ttsas").then((m) => m.ttsas),
 };
-export const structuredAlgorithms = [
+export const structuredAlgorithms: readonly Algorithm[] = [
   "Spectral Clustering",
   "Affinity Propagation",
   "Density Peaks / CFSFDP",
@@ -183,7 +191,8 @@ export const structuredAlgorithms = [
   "Possibilistic C-Means",
   "Fuzzy Possibilistic C-Means",
   "MPCKMeans",
-] as const;
+  ...moreAlgorithms.filter((id) => moreSpecs[id]?.inputs.length),
+];
 export const communityAlgorithms: readonly Algorithm[] = [
   "Louvain",
   "Leiden",
@@ -197,6 +206,7 @@ export const communityAlgorithms: readonly Algorithm[] = [
 ];
 /** Native matrix/time-series engines cannot consume the point editor input. */
 export function supportsLegacyPoints(algorithm: Algorithm) {
+  if (isMore(algorithm)) return moreSpecs[algorithm].points !== false;
   return ![
     "Possibilistic C-Means",
     "Fuzzy Possibilistic C-Means",
@@ -215,6 +225,7 @@ export function supportsLegacyPoints(algorithm: Algorithm) {
   ].includes(algorithm);
 }
 export function supportsDataset(algorithm: Algorithm, kind: Dataset["kind"]) {
+  if (isMore(algorithm)) return moreSpecs[algorithm].inputs.includes(kind);
   if (kind === "constrained")
     return (
       algorithm === "COP-KMeans" ||
@@ -248,9 +259,60 @@ export function supportsDataset(algorithm: Algorithm, kind: Dataset["kind"]) {
     ].includes(algorithm)
   );
 }
+const examples: Record<Dataset["kind"], ExperimentPreset> = {
+  numeric: "numeric",
+  categorical: "categorical",
+  mixed: "mixed",
+  graph: "graph",
+  matrix: "matrix",
+  timeseries: "timeseries",
+  stream: "stream",
+  constrained: "constrained",
+};
+const inputNames: Record<Dataset["kind"], string> = {
+  ...examples,
+  numeric: "numeric-nd",
+};
+/** Same shape as the hand-written entries below. */
+function moreEntry(id: (typeof moreAlgorithms)[number]) {
+  const spec = moreSpecs[id];
+  return {
+    id,
+    name: id,
+    koreanName: spec.koreanName,
+    family: spec.family,
+    classification: spec.classification ?? "algorithm",
+    input: spec.inputs.length
+      ? spec.inputs.includes("graph") && spec.inputs.includes("numeric")
+        ? "numeric-or-graph"
+        : inputNames[spec.inputs[0]]
+      : "points2d",
+    output: "algorithm-state",
+    capabilities: {
+      autoK: !!spec.autoK,
+      noiseLabels: !!spec.noiseLabels,
+      hierarchical: !!spec.hierarchical,
+      overlap: !!spec.overlap,
+    },
+    details: spec.detail,
+    parameters: spec.fields,
+    defaults: algorithmDefaults(id),
+    unassignedLabel: spec.unassignedLabel ?? "노이즈",
+    examplePreset: examples[spec.inputs[0] ?? "numeric"],
+    resetParametersOnSelect: true,
+    seeded: spec.seeded,
+    backend: "typescript-worker",
+    parallelism: "independent-jobs",
+    implementation: "implemented",
+    validation: spec.detail.validation,
+    limitations: spec.detail.limitations,
+    references: spec.detail.references,
+    load: spec.load,
+  };
+}
 export const registry = Object.fromEntries(
-  Object.keys(loaders).map((name) => {
-    const id = name as Algorithm;
+  algorithms.map((id) => {
+    if (isMore(id)) return [id, moreEntry(id)];
     return [
       id,
       {

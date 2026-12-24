@@ -3,6 +3,9 @@ import type { LabelFlow } from "./labelFlow";
 import { ease } from "../engine/trace";
 import type { Point, State, Algorithm, Center } from "../engine/types";
 import { projectedCenters } from "../engine/ndMath";
+import { isMore } from "../engine/more/ids";
+import { moreSpecs } from "../engine/more/specs";
+import type { StepsAnalysis } from "../engine/more/stepsTypes";
 export function interpolateCenters(
   from: Center[],
   to: Center[],
@@ -111,6 +114,44 @@ export function drawTerritory(
   for (const share of points.length > 600 ? [1, 0.6] : [1, 0.8, 0.6, 0.4])
     layer(0, share, 0.2);
 }
+/** Grid cells and curves recorded by an engine; `at` maps data to pixels. */
+export function drawOverlay(
+  ctx: CanvasRenderingContext2D,
+  a: Pick<StepsAnalysis, "cells" | "curves">,
+  layer: "cells" | "curves",
+  at: (p: Point) => number[],
+  thickness = 1.6,
+) {
+  if (layer === "cells")
+    for (const c of a.cells ?? []) {
+      const [x, y] = at({ x: c.x, y: c.y + c.h }),
+        [x2, y2] = at({ x: c.x + c.w, y: c.y });
+      const assigned = c.label !== undefined && c.label >= 0;
+      ctx.fillStyle = assigned
+        ? tint(color(c.label!), 0.42)
+        : blend(field.ground, "#14171f", 0.3 * Math.min(1, c.weight ?? 0));
+      ctx.fillRect(x, y, x2 - x, y2 - y);
+      ctx.strokeStyle = assigned ? color(c.label!) + "88" : "#c3cad7";
+      ctx.lineWidth = 0.7;
+      ctx.strokeRect(x, y, x2 - x, y2 - y);
+    }
+  else {
+    for (const c of a.curves ?? []) {
+      ctx.beginPath();
+      c.points.forEach((p, i) => {
+        const [x, y] = at(p);
+        if (i) ctx.lineTo(x, y);
+        else ctx.moveTo(x, y);
+      });
+      ctx.strokeStyle =
+        c.label !== undefined && c.label >= 0 ? color(c.label) : field.signal;
+      ctx.lineWidth = thickness;
+      ctx.setLineDash(c.dashed ? [5, 4] : []);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+}
 export interface View {
   zoom: number;
   panX: number;
@@ -197,6 +238,8 @@ export function draw(
         ctx.fillText((1 - v).toFixed(1), 8, y - 5);
     }
   }
+  const steps = to.analysis?.kind === "steps" ? to.analysis : undefined;
+  if (steps) drawOverlay(ctx, steps, "cells", xy);
   const nativeCenters = (state: State) =>
     (state.analysis?.kind === "pairwise" ||
       state.analysis?.kind === "metric-pairwise" ||
@@ -278,6 +321,7 @@ export function draw(
   const neuron = options.algorithm === "SOM";
   const networkNeuron =
     neuron ||
+    (isMore(options.algorithm) && !!moreSpecs[options.algorithm].neurons) ||
     options.algorithm === "Neural Gas" ||
     options.algorithm === "Growing Neural Gas";
   if (options.algorithm === "Mean Shift") {
@@ -509,7 +553,7 @@ export function draw(
       ctx.stroke();
     });
   }
-  if (options.algorithm === "GMM")
+  if (options.algorithm === "GMM" || steps)
     centers.forEach((c, j) => {
       if (!c.cov) return;
       const [a, b, d] = c.cov,
@@ -630,6 +674,7 @@ export function draw(
       ctx.fillText(String(points[i].label), x + 6, y - 5);
     }
   }
+  if (steps) drawOverlay(ctx, steps, "curves", xy);
   if (stride > 1) {
     ctx.fillStyle = field.text;
     ctx.fillText(

@@ -25,6 +25,9 @@ import {
   mpckRecommendations,
 } from "./mpckRecommendations";
 import { random } from "../engine/math";
+import { moreAlgorithms, type MoreId } from "../engine/more/ids";
+import { moreSpecs } from "../engine/more/specs";
+import { moreDatasets } from "./more";
 import {
   registerPairwiseDatasets,
   pairwiseRecommendations,
@@ -272,9 +275,11 @@ datasetRegistry.ordered = {
   },
 };
 
+for (const definition of moreDatasets)
+  datasetRegistry[definition.id] = definition;
 // Every runnable engine must explicitly declare its learning goals and examples.
 type Spec = [string, string, string, string, string, Partial<Params>?];
-const specifications: Record<Algorithm, Spec> = {
+const specifications: Record<Exclude<Algorithm, MoreId>, Spec> = {
   "Fuzzy Possibilistic C-Means": [
     "fpcm-separated",
     "fpcm-overlap",
@@ -729,7 +734,51 @@ export function recommendationCount(
   };
   return costs[algorithm] ?? 240;
 }
-export const recommendations = Object.fromEntries(
+/** The primary dataset under another seed. */
+function alternateOf(primary: string) {
+  const id = `${primary}-alternate`;
+  datasetRegistry[id] ??= {
+    ...datasetRegistry[primary],
+    id,
+    name: `${datasetRegistry[primary].name} · 다른 표본`,
+    seed: 137,
+    description:
+      "같은 가정에서 시드와 표본이 바뀔 때 결과의 안정성을 비교합니다.",
+  };
+  return id;
+}
+function moreRecommendations(id: MoreId): Recommendation[] {
+  const r = moreSpecs[id].recommend,
+    { purpose, observe, count, params = {} } = r;
+  return [
+    { datasetId: r.primary, role: "default", purpose, observe, params, count },
+    {
+      datasetId: r.extra,
+      role: "additional",
+      purpose: `${purpose} · 다른 구조 비교`,
+      observe,
+      params: { ...params, ...r.extraParams },
+      count,
+    },
+    {
+      datasetId: alternateOf(r.primary),
+      role: "additional",
+      purpose: `${purpose} · 표본 안정성`,
+      observe: "시드 42와 137의 결과를 비교합니다.",
+      params,
+      count,
+    },
+    {
+      datasetId: r.limit,
+      role: "limit",
+      purpose: "가정과 한계 실험",
+      observe,
+      params: { ...params, ...r.limitParams },
+      count: r.limitCount ?? count,
+    },
+  ];
+}
+const firstRecommendations = Object.fromEntries(
   Object.entries(specifications).map(
     ([algorithm, [primary, extra, limit, purpose, observe, params = {}]]) => {
       if (algorithm === "Fuzzy Possibilistic C-Means")
@@ -738,16 +787,7 @@ export const recommendations = Object.fromEntries(
       if (algorithm === "PCKMeans") return [algorithm, pairwiseRecommendations];
       if (algorithm === "Possibilistic C-Means")
         return [algorithm, possibilisticRecommendations];
-      const alternateId = `${primary}-alternate`;
-      if (!datasetRegistry[alternateId])
-        datasetRegistry[alternateId] = {
-          ...datasetRegistry[primary],
-          id: alternateId,
-          name: `${datasetRegistry[primary].name} · 다른 표본`,
-          seed: 137,
-          description:
-            "같은 가정에서 시드와 표본이 바뀔 때 결과의 안정성을 비교합니다.",
-        };
+      const alternateId = alternateOf(primary);
       return [
         algorithm,
         [
@@ -787,14 +827,23 @@ export const recommendations = Object.fromEntries(
       ];
     },
   ),
-) as Record<Algorithm, Recommendation[]>;
-for (const [algorithm, entries] of Object.entries(recommendations))
+) as Record<Exclude<Algorithm, MoreId>, Recommendation[]>;
+for (const [algorithm, entries] of Object.entries(firstRecommendations))
   for (const entry of entries)
     entry.count = recommendationCount(
       algorithm as Algorithm,
       entry.datasetId,
       entry.role,
     );
+
+export const recommendations = {
+  ...firstRecommendations,
+  ...Object.fromEntries(
+    moreAlgorithms
+      .filter((id) => moreSpecs[id])
+      .map((id) => [id, moreRecommendations(id)]),
+  ),
+} as Record<Algorithm, Recommendation[]>;
 
 export function generateForRecommendation(
   algorithm: Algorithm,

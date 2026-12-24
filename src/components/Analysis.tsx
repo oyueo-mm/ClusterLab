@@ -2,6 +2,7 @@ import type { Algorithm, Point, State, TreeNode } from "../engine/types";
 import { palette } from "../animation/renderer";
 import { distance } from "../engine/math";
 import { ease } from "../engine/trace";
+import { isMore } from "../engine/more/ids";
 import { AlgorithmAnalysis } from "./AlgorithmAnalysis";
 function Spark({ values, label }: { values: number[]; label: string }) {
   const finite = values.filter(Number.isFinite),
@@ -39,7 +40,7 @@ function treeLayout(nodes: TreeNode[], algorithm: Algorithm) {
     walk = (node: TreeNode, left: number, right: number, depth: number) => {
       const maximum = Math.max(1e-12, ...nodes.map((n) => n.height));
       const y =
-        algorithm === "AGNES" || algorithm === "DIANA"
+        algorithm === "AGNES" || algorithm === "DIANA" || isMore(algorithm)
           ? 25 + (1 - node.height / maximum) * 220
           : 25 + depth * 45;
       layout.set(node.id, { x: (left + right) / 2, y });

@@ -28,9 +28,11 @@ import { minibatch } from "./algorithms/minibatch";
 import { clara } from "./algorithms/clara";
 import { clarans } from "./algorithms/clarans";
 import { nextEngines } from "./nextEngines";
+import { moreEngines } from "./more/engines";
 import { prepareDataset } from "./datasetExecution";
 import type { Dataset } from "./dataset";
 const engines = {
+  ...moreEngines,
   ...nextEngines,
   "K-Medians": kmedians,
   "Mini-Batch K-Means": minibatch,

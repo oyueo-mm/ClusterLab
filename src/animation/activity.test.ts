@@ -1,3 +1,4 @@
+import { algorithms } from "../engine/types";
 import { describe, expect, it } from "vitest";
 import type { Step, Trace } from "../engine/types";
 import { searchAlgorithms } from "../data/search";
@@ -34,6 +35,6 @@ describe("algorithm search", () => {
     expect(searchAlgorithms("K-평균")[0]).toBe("K-Means");
     expect(searchAlgorithms("kmns")).toContain("K-Means");
     expect(searchAlgorithms("qq")).toEqual([]);
-    expect(searchAlgorithms(" ")).toHaveLength(57);
+    expect(searchAlgorithms(" ")).toHaveLength(algorithms.length);
   });
 });

@@ -2,7 +2,13 @@ import { displayPoints, type Dataset } from "../engine/dataset";
 import type { PreviewFrame } from "../engine/preview";
 import type { Point } from "../engine/types";
 import type { LabelFlow } from "./labelFlow";
-import { palette, field, interpolateCenters, drawTerritory } from "./renderer";
+import {
+  palette,
+  field,
+  interpolateCenters,
+  drawTerritory,
+  drawOverlay,
+} from "./renderer";
 
 const color = (label: number) =>
   label < 0 ? field.unassigned : palette[label % palette.length];
@@ -196,6 +202,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
         t,
         13,
       );
+      if (frame.overlay) drawOverlay(ctx, frame.overlay, "cells", xy);
       const edgePoints = frame.neuronEdges ? centers : positions;
       edges.forEach((e) => {
         if (edgePoints[e.a] && edgePoints[e.b])
@@ -273,6 +280,7 @@ export function previewPainter(canvas: HTMLCanvasElement, data: Dataset) {
         )
           dot(p, 4, field.alert, true);
       });
+      if (frame.overlay) drawOverlay(ctx, frame.overlay, "curves", xy, 1.2);
       const query =
         (frame.activeCenter >= 0 ? centers[frame.activeCenter] : undefined) ??
         positions[frame.focus[0]];

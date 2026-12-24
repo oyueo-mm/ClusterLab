@@ -1,7 +1,7 @@
+/** Regenerate the light catalog text: npx vite-node scripts/catalog-metadata.ts */
 import { writeFileSync } from "node:fs";
 import { algorithms } from "../src/engine/types";
 import { lessons } from "../src/data/lessons";
-// Generate lightweight discovery metadata without shipping the textbook in the home chunk.
 writeFileSync(
   "src/data/catalogMetadata.json",
   JSON.stringify(

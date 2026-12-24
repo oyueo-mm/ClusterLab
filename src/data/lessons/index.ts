@@ -8,7 +8,9 @@ import { som, lvq } from "./competitive";
 import { pam, rock } from "./representatives";
 import { birch, meanshift } from "./modes";
 import { nextLessons } from "./next";
+import { moreLessons } from "./more";
 export const lessons: Record<Algorithm, Lesson> = {
+  ...moreLessons,
   ...nextLessons,
   "K-Medians": kmedians,
   "Mini-Batch K-Means": minibatch,

@@ -15,6 +15,7 @@ import { FpcmAnalysisView } from "./FpcmAnalysis";
 import { PossibilisticAnalysisView } from "./PossibilisticAnalysis";
 import { DiscreteMixtureAnalysisView } from "./DiscreteMixtureAnalysis";
 import { SequentialAnalysisView } from "./SequentialAnalysis";
+import { StepsAnalysisView } from "./StepsAnalysis";
 
 function MatrixViewer({
   title,
@@ -113,8 +114,8 @@ function MatrixViewer({
     </details>
   );
 }
-const Matrix = memo(MatrixViewer);
-function Scatter({
+export const Matrix = memo(MatrixViewer);
+export function Scatter({
   rows,
   labels,
   title,
@@ -215,6 +216,8 @@ export function AlgorithmAnalysis({
     ? 0
     : progress;
   if (!a) return null;
+  if (a.kind === "steps")
+    return <StepsAnalysisView analysis={a} state={state} />;
   if (a.kind === "sequential")
     return (
       <SequentialAnalysisView

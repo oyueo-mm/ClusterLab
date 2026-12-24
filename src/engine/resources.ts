@@ -1,4 +1,6 @@
 import type { Algorithm, Params } from "./types";
+import { isMore } from "./more/ids";
+import { moreSpecs } from "./more/specs";
 
 // Byte budgets are configurable execution policies, never a global point count.
 export const DEFAULT_WORKING_BYTES = 256 * 1024 * 1024;
@@ -10,6 +12,8 @@ export function estimateResources(
   graphEdges?: number,
 ) {
   let workingBytes = n * 192;
+  if (isMore(algorithm))
+    workingBytes += moreSpecs[algorithm].workingBytes?.(n, o) ?? 0;
   let work = n * Math.min(n, o.k) * o.iterations;
   if (["BSAS", "MBSAS", "TTSAS"].includes(algorithm)) {
     const prototypes = algorithm === "TTSAS" ? n : Math.min(n, o.maxClusters);

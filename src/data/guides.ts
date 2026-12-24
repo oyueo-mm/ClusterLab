@@ -1,5 +1,6 @@
 import type { Algorithm } from "../engine/types";
 import { nextLessons } from "./lessons/next";
+import { moreLessons } from "./lessons/more";
 import { algorithmFamilies } from "./algorithmFamilies";
 /** Brief introductions; full structured textbook lives in lessons/. */
 export interface Guide {
@@ -11,7 +12,7 @@ export interface Guide {
 }
 export const guides: Record<Algorithm, Guide> = {
   ...(Object.fromEntries(
-    Object.entries(nextLessons).map(([id, lesson]) => [
+    Object.entries({ ...nextLessons, ...moreLessons }).map(([id, lesson]) => [
       id,
       {
         family: algorithmFamilies[id as Algorithm],
@@ -21,7 +22,7 @@ export const guides: Record<Algorithm, Guide> = {
         cons: lesson.complexity.cost,
       },
     ]),
-  ) as Record<keyof typeof nextLessons, Guide>),
+  ) as Record<keyof typeof nextLessons | keyof typeof moreLessons, Guide>),
   "K-Medians": {
     family: "중앙값·L1",
     intro:

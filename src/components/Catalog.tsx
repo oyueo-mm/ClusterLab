@@ -11,7 +11,7 @@ import {
 } from "../navigation/categories";
 import { recommendations } from "../data/recommendations";
 import { AlgorithmPreview } from "./AlgorithmPreview";
-import metadata from "../data/catalogMetadata.json";
+import { metadata } from "../data/metadata";
 import { algorithmAliases, normalizeSearch } from "../data/aliases";
 const validationNames: Record<string, string> = {
   "v0.6-regression": "기준 버전 회귀",

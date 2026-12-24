@@ -63,7 +63,7 @@ import { CommandSearch } from "./components/CommandSearch";
 import { NumberField } from "./components/NumberField";
 import { StepCaption } from "./components/StepCaption";
 import { RunResult } from "./components/RunResult";
-import metadata from "./data/catalogMetadata.json";
+import { metadata } from "./data/metadata";
 import { Recommendations } from "./components/Recommendations";
 import { LabDetails } from "./components/LabDetails";
 import { parseHash, useRoute, labHref, type Page } from "./router";
@@ -549,9 +549,7 @@ export default function App() {
   );
   const finished =
     lab.traceIsCurrent && !!lab.trace && lab.position >= lab.trace.steps.length;
-  const suggestion = (metadata[algorithm].related as Algorithm[]).find(
-    supportsLegacyPoints,
-  );
+  const suggestion = metadata[algorithm].related.find(supportsLegacyPoints);
   return (
     <div
       className={`app ${isLab ? "workspace-app" : ""} ${isLab && focused ? "nav-hidden" : ""}`}

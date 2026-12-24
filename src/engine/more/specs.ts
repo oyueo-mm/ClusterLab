@@ -1,0 +1,22 @@
+import { centroidSpecs } from "./centroid/specs";
+import { densitySpecs } from "./density/specs";
+import { hierarchySpecs } from "./hierarchy/specs";
+import { graphSpecs } from "./graph/specs";
+import { gridSpecs } from "./grid/specs";
+import { correlationSpecs } from "./correlation/specs";
+import { mixtureSpecs } from "./mixture/specs";
+import { neuralSpecs } from "./neural/specs";
+import { deepSpecs } from "./deep/specs";
+import type { MoreId } from "./ids";
+import type { MoreSpec } from "./spec";
+export const moreSpecs: Record<MoreId, MoreSpec> = {
+  ...centroidSpecs,
+  ...densitySpecs,
+  ...hierarchySpecs,
+  ...graphSpecs,
+  ...gridSpecs,
+  ...correlationSpecs,
+  ...mixtureSpecs,
+  ...neuralSpecs,
+  ...deepSpecs,
+};
